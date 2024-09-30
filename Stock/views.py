@@ -3,7 +3,7 @@ from .models import Piece, Category
 from .forms import PieceForm, CategoryForm
 
 def home(request):
-    return print('Hello World')
+    return render(request, 'main/home.html', {'title': 'Accueil'})
 
 # Category views
 def category_list(request):
