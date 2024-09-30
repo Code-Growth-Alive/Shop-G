@@ -48,3 +48,8 @@ def category_update(request, id):
         return render(request, 'category_form.html', {'form': form, 'error': e, 'title': title})
     
     return render(request, 'category_form.html', {'form': form, 'title': title})
+
+def category_delete(request, id):
+    category = Category.objects.get(id=id)
+    category.delete()
+    return redirect('category_list')
