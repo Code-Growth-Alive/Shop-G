@@ -1,5 +1,4 @@
 {% load static %}
-
 <!doctype html>
 <html lang="fr">
     <head>
@@ -7,25 +6,25 @@
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
         <meta name="description" content="">
         <meta name="author" content="">
-        <link rel="icon" href="{% static 'images/logo.ico' %}">
+        <link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
         <title>Shop-G - {{ title }}</title>
         <!-- Simple bar CSS -->
-        <link rel="stylesheet" href="css/simplebar.css">
+        <link rel="stylesheet" href="{% static 'css/simplebar.css' %}">
         <!-- Fonts CSS -->
         <link href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,100;0,200;0,300;0,400;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
         <!-- Icons CSS -->
-        <link rel="stylesheet" href="css/feather.css">
-        <link rel="stylesheet" href="css/select2.css">
-        <link rel="stylesheet" href="css/dropzone.css">
-        <link rel="stylesheet" href="css/uppy.min.css">
-        <link rel="stylesheet" href="css/jquery.steps.css">
-        <link rel="stylesheet" href="css/jquery.timepicker.css">
-        <link rel="stylesheet" href="css/quill.snow.css">
+        <link rel="stylesheet" href="{% static 'css/feather.css' %}">
+        <link rel="stylesheet" href="{% static 'css/select2.css' %}">
+        <link rel="stylesheet" href="{% static 'css/dropzone.css' %}">
+        <link rel="stylesheet" href="{% static 'css/uppy.min.css' %}">
+        <link rel="stylesheet" href="{% static 'css/jquery.steps.css' %}">
+        <link rel="stylesheet" href="{% static 'css/jquery.timepicker.css' %}">
+        <link rel="stylesheet" href="{% static 'css/quill.snow.css' %}">
         <!-- Date Range Picker CSS -->
-        <link rel="stylesheet" href="css/daterangepicker.css">
+        <link rel="stylesheet" href="{% static 'css/daterangepicker.css' %}">
         <!-- App CSS -->
-        <link rel="stylesheet" href="css/app-light.css" id="lightTheme">
-        <link rel="stylesheet" href="css/app-dark.css" id="darkTheme" disabled>
+        <link rel="stylesheet" href="{% static 'css/app-light.css' %}" id="lightTheme">
+        <link rel="stylesheet" href="{% static 'css/app-dark.css' %}" id="darkTheme" disabled>
     </head>
     <body class="vertical  light  ">
         <div class="wrapper">
@@ -70,7 +69,7 @@
                     <!-- nav bar -->
                     <div class="w-100 mb-4 d-flex">
                       <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href="#">
-                        <img src="assets/logo.ico" style="height: 40px; width: 40px;">
+                        <img src="{% static 'images/logo.png' %}" style="height: 40px; width: 40px;">
                       </a>
                     </div>
                     <ul class="navbar-nav flex-fill w-100 mb-2">
@@ -114,34 +113,34 @@
             {% block content %}
             {% endblock %}
         </div> 
-        <script src="js/jquery.min.js"></script>
-        <script src="js/popper.min.js"></script>
-        <script src="js/moment.min.js"></script>
-        <script src="js/bootstrap.min.js"></script>
-        <script src="js/simplebar.min.js"></script>
-        <script src='js/daterangepicker.js'></script>
-        <script src='js/jquery.stickOnScroll.js'></script>
-        <script src="js/tinycolor-min.js"></script>
-        <script src="js/config.js"></script>
-        <script src="js/d3.min.js"></script>
-        <script src="js/topojson.min.js"></script>
-        <script src="js/datamaps.all.min.js"></script>
-        <script src="js/datamaps-zoomto.js"></script>
-        <script src="js/datamaps.custom.js"></script>
-        <script src="js/Chart.min.js"></script>
+        <script src="{% static 'js/jquery.min.js' %}"></script>
+        <script src="{% static 'js/popper.min.js' %}"></script>
+        <script src="{% static 'js/moment.min.js' %}"></script>
+        <script src="{% static 'js/bootstrap.min.js' %}"></script>
+        <script src="{% static 'js/simplebar.min.js' %}"></script>
+        <script src="{% static 'js/daterangepicker.js' %}"></script>
+        <script src="{% static 'js/jquery.stickOnScroll.js' %}"></script>
+        <script src="{% static 'js/tinycolor-min.js' %}"></script>
+        <script src="{% static 'js/config.js' %}"></script>
+        <script src="{% static 'js/d3.min.js' %}"></script>
+        <script src="{% static 'js/topojson.min.js' %}"></script>
+        <script src="{% static 'js/datamaps.all.min.js' %}"></script>
+        <script src="{% static 'js/datamaps-zoomto.js' %}"></script>
+        <script src="{% static 'js/datamaps.custom.js' %}"></script>
+        <script src="{% static 'js/Chart.min.js' %}"></script>
 
-        <script src="js/gauge.min.js"></script>
-        <script src="js/jquery.sparkline.min.js"></script>
-        <script src="js/apexcharts.min.js"></script>
-        <script src="js/apexcharts.custom.js"></script>
-        <script src='js/jquery.mask.min.js'></script>
-        <script src='js/select2.min.js'></script>
-        <script src='js/jquery.steps.min.js'></script>
-        <script src='js/jquery.validate.min.js'></script>
-        <script src='js/jquery.timepicker.js'></script>
-        <script src='js/dropzone.min.js'></script>
-        <script src='js/uppy.min.js'></script>
-        <script src='js/quill.min.js'></script>
+        <script src="{% static 'js/gauge.min.js' %}"></script>
+        <script src="{% static 'js/jquery.sparkline.min.js' %}"></script>
+        <script src="{% static 'js/apexcharts.min.js' %}"></script>
+        <script src="{% static 'js/apexcharts.custom.js' %}"></script>
+        <script src="{% static 'js/jquery.mask.min.js' %}"></script>
+        <script src="{% static 'js/select2.min.js' %}"></script>
+        <script src="{% static 'js/jquery.steps.min.js' %}"></script>
+        <script src="{% static 'js/jquery.validate.min.js' %}"></script>
+        <script src="{% static 'js/jquery.timepicker.js' %}"></script>
+        <script src="{% static 'js/dropzone.min.js' %}"></script>
+        <script src="{% static 'js/uppy.min.js' %}"></script>
+        <script src="{% static 'js/quill.min.js' %}"></script>
         <script>
           $('.select2').select2(
           {
@@ -345,6 +344,6 @@
             });
           }
         </script>
-        <script src="js/apps.js"></script>
+        <script src="{% static 'js/apps.js' %}"></script>
     </body>
 </html>
