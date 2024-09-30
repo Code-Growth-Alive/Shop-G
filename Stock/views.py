@@ -53,3 +53,47 @@ def category_delete(request, id):
     category = Category.objects.get(id=id)
     category.delete()
     return redirect('category_list')
+
+# Piece views
+def piece_list(request):
+    title = 'Liste des pièces'
+    pieces = Piece.objects.all()
+    return render(request, 'piece_list.html', {'pieces': pieces, 'title': title})
+
+def piece_detail(request, id):
+    title = 'Détail de la pièce'
+    piece = Piece.objects.get(id=id)
+    return render(request, 'piece_detail.html', {'piece': piece, 'title': title})
+
+def piece_create(request):
+    title = 'Ajouter une pièce'
+    form = PieceForm(request.POST)
+    try:
+        if request.method == 'POST':
+            if form.is_valid():
+                piece = form.save()
+                return redirect('piece_detail', id=piece.id) 
+        else:
+            form = PieceForm()
+    except Exception as e:
+        print(e)
+        return render(request, 'piece_form.html', {'form': form, 'error': e, 'title': title})
+    
+    return render(request, 'piece_form.html', {'form': form, 'title': title})
+
+def piece_update(request, id):
+    title = 'Modifier une pièce'
+    piece = Piece.objects.get(id=id)
+    form = PieceForm(request.POST, instance=piece)
+    try:
+        if request.method == 'POST':
+            if form.is_valid():
+                piece = form.save()
+                return redirect('piece_detail', id=piece.id)
+        else:
+            form = PieceForm(instance=piece)
+    except Exception as e:
+        print(e)
+        return render(request, 'piece_form.html', {'form': form, 'error': e, 'title': title})
+    
+    return render(request, 'piece_form.html', {'form': form, 'title': title})
