@@ -97,3 +97,24 @@ def piece_update(request, id):
         return render(request, 'piece_form.html', {'form': form, 'error': e, 'title': title})
     
     return render(request, 'piece_form.html', {'form': form, 'title': title})
+
+def piece_delete(request, id):
+    piece = Piece.objects.get(id=id)
+    piece.delete()
+    return redirect('piece_list')
+
+def add_stock(request, id):
+    piece = Piece.objects.get(id=id)
+    piece.add_stock()
+    return redirect('piece_detail', id=id)
+
+def remove_stock(request, id):
+    piece = Piece.objects.get(id=id)
+    piece.remove_stock()
+    return redirect('piece_detail', id=id)
+
+def add_category_piece(request, id):
+    piece = Piece.objects.get(id=id)
+    category = Category.objects.get(id=request.POST['category'])
+    piece.add_category(category)
+    return redirect('piece_detail', id=id)
