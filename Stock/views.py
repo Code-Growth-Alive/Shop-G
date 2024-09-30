@@ -13,3 +13,4 @@ def category_detail(request, id):
     category = Category.objects.get(id=id)
     return render(request, 'category_detail.html', {'category': category})
 
+
