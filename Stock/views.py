@@ -7,14 +7,17 @@ def home(request):
 
 # Category views
 def category_list(request):
+    title = 'Liste des catégories'
     categories = Category.objects.all()
-    return render(request, 'category_list.html', {'categories': categories})
+    return render(request, 'category_list.html', {'categories': categories, 'title': title})
 
 def category_detail(request, id):
+    title = 'Détail de la catégorie'
     category = Category.objects.get(id=id)
-    return render(request, 'category_detail.html', {'category': category})
+    return render(request, 'category_detail.html', {'category': category, 'title': title})
 
 def category_create(request):
+    title = 'Ajouter une catégorie'
     form = CategoryForm(request.POST)
     try:
         if request.method == 'POST':
@@ -25,6 +28,23 @@ def category_create(request):
             form = CategoryForm()
     except Exception as e:
         print(e)
-        return render(request, 'category_form.html', {'form': form, 'error': e})
+        return render(request, 'category_form.html', {'form': form, 'error': e, 'title': title})
     
-    return render(request, 'category_form.html', {'form': form})
+    return render(request, 'category_form.html', {'form': form, 'title': title})
+
+def category_update(request, id):
+    title = 'Modifier une catégorie'
+    category = Category.objects.get(id=id)
+    form = CategoryForm(request.POST, instance=category)
+    try:
+        if request.method == 'POST':
+            if form.is_valid():
+                category = form.save()
+                return redirect('category_detail', id=category.id)
+        else:
+            form = CategoryForm(instance=category)
+    except Exception as e:
+        print(e)
+        return render(request, 'category_form.html', {'form': form, 'error': e, 'title': title})
+    
+    return render(request, 'category_form.html', {'form': form, 'title': title})
