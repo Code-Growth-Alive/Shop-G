@@ -58,12 +58,12 @@ def category_delete(request, id):
 def piece_list(request):
     title = 'Liste des pièces'
     pieces = Piece.objects.all()
-    return render(request, 'piece_list.html', {'pieces': pieces, 'title': title})
+    return render(request, 'stock/stock.html', {'pieces': pieces, 'title': title})
 
 def piece_detail(request, id):
     title = 'Détail de la pièce'
     piece = Piece.objects.get(id=id)
-    return render(request, 'piece_detail.html', {'piece': piece, 'title': title})
+    return render(request, 'stock/stock.html', {'piece': piece, 'title': title})
 
 def piece_create(request):
     title = 'Ajouter une pièce'
