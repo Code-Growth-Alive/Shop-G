@@ -7,6 +7,7 @@ class Piece(models.Model):
     description = models.TextField()
     qte = models.IntegerField()
     category = models.ForeignKey('Category', on_delete=models.CASCADE, related_name='pieces', blank=True, null=True)
+    thumbnail = models.ImageField(upload_to='thumbnails/', blank=True, null=True)
     
     def __str__(self):
         return f'{self.category.name} - {self.name}'
