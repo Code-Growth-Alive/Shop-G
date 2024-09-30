@@ -104,8 +104,9 @@ USE_I18N = True
 USE_TZ = True
 
 
+STATICFILES_DIRS = [os.path.join(BASE_DIR, "static/"),]
+STATIC_ROOT = os.path.join(BASE_DIR,'staticfiles')
 STATIC_URL = 'static/'
-STATIC_ROOT = os.path.join(BASE_DIR, 'static/')
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "media/")
@@ -119,5 +120,5 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # Whitenoises
 
 WHITENOISE_USE_FINDERS = True
-WHITENOISE_AUTOREFRESH = False  
+WHITENOISE_AUTOREFRESH = True
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
