@@ -9,19 +9,33 @@
           <!-- Small table -->
           <div class="col-md-12 my-4">
             <h2 class="h4 mb-1">{{ title }}</h2>
-            <p class="mb-3">
-              Additional table rendering with vertical border, rich content
-              formatting for cell
-            </p>
+            {% if cat %}
+              <p class="mb-3">
+                {{ cat.description }}
+              </p>              
+            {% else %}
+              <p class="mb-3">
+                La liste complete des pièces se trouvant dans le stock
+              </p>              
+            {% endif %}
             <div class="card shadow">
               <div class="card-body">
                 <div class="toolbar">
                   <form class="form">
                     <div class="form-row">
                       <div class="form-group col-auto mr-auto">
-                        {% for cat in categories %}
-                        <a href="{% url '' %}">
-                          <p class="badge badge-secondary m-2 p-2">{{ cat }}</p>
+                        {% if cat %}
+                        <a href="{% url 'piece_list' %}">
+                          <p class="badge badge-secondary m-2 p-2">Tous</p>
+                        </a>
+                        {% endif %}
+                        {% for cate in categories %}
+                        <a href="{% url 'piece_cat' cate.id %}">
+                          {% if cat and cat == cate %}
+                            <p class="badge badge-primary m-2 p-2">{{ cate }}</p>
+                          {% else %}
+                            <p class="badge badge-secondary m-2 p-2">{{ cate }}</p>
+                          {% endif %}
                         </a>
                         {% endfor %}
                       </div>
