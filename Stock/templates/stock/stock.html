@@ -109,18 +109,18 @@
                 <span aria-hidden="true">&times;</span>
               </button>
             </div>
-            <div class="modal-body">
-              <div class="col-4">
+            <div class="modal-body row">
+              <div class="col-2">
                 <i class="fe fe-alert-octagon fe-32 text-danger"></i>
               </div>
-              <div class="col-8">
+              <div class="col-10">
                 Etez-vous sûr de vouloir supprimer {{ piece.name }} ?
               </div>
             </div>
             <div class="modal-footer">
               <button type="button" class="btn mb-2 btn-secondary" data-dismiss="modal">Non</button>
               {% if piece.id %}
-              <a href="{% url 'piece_delete' piece.id %}" class="btn mb-2 btn-primary">Effacer</a>
+              <a href="{% url 'piece_delete' piece.id %}" class="btn mb-2 btn-danger">Effacer</a>
               {% endif %}
             </div>
           </div>
