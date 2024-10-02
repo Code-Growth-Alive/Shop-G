@@ -147,3 +147,14 @@ def add_category_piece(request, id):
     piece.add_category(category)
     return redirect('piece_detail', id=id)
 
+def inventaire(request):
+    pieces_data = Piece.objects.all()
+    cats = Category.objects.all()
+    paginator_1 = Paginator(cats, 10)
+    page_number = request.GET.get('page')
+    categories = paginator_1.get_page(page_number)
+    
+    paginator_2 = Paginator(pieces_data, 10)
+    page_number = request.GET.get('page')
+    pieces = paginator_2.get_page(page_number)
+    return render(request, 'stock/inventaire.html', {'pieces': pieces, 'categories': categories})
