@@ -86,7 +86,7 @@ def piece_cat(request, id):
     return render(request, 'stock/stock.html', {'pieces': page_obj, 'title': title, 'categories': categories, 'cat': cat})
 
 def piece_detail(request, id):
-    title = 'Détail de la pièce'
+    title = 'Détail'
     piece = Piece.objects.get(id=id)
     return render(request, 'stock/stock.html', {'piece': piece, 'title': title})
 

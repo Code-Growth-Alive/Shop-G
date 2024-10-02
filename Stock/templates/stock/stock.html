@@ -6,90 +6,159 @@
 <main role="main" class="main-content">
   <div class="container-fluid">
     <div class="row justify-content-center">
-      <div class="col-12">
-          <h1>{{ title }}</h1>
-          
-          <!-- Filtre par catégorie -->
-          <div class="row m-1">
-            <h6 class="mr-1 p-1">Filtrer par catégorie: </h6>
-            {% if cat %}
-              <a href="{% url 'piece_list' %}">
-                <p class="badge m-1 p-2 badge-secondary">Tous</p>
-              </a>
-            {% endif %}
-            {% for category in categories %}
-              <a href="{% url 'piece_cat' category.id %}">
-                <p class="badge mx-1 p-2 {% if cat and category.id == cat.id %}badge-primary{% else %}badge-secondary{% endif %}">{{ category.name }}</p>
-              </a>
-            {% endfor %}
+      {% if title == 'Détail' %}
+      <div class="col-12 row">
+        <div class="col-md-12">
+          <h2 class="h3 mb-4 page-title">{{ title }}</h2>
+          <div class="row mt-5 align-items-center">
+            <div class="col-md-3 text-center mb-5">
+              <div class="avatar avatar-xl">
+                <img src="{{ piece.thumbnail.url }}" alt="..." class="avatar-img rounded">
+              </div>
+            </div>
+            <div class="col">
+              <div class="row align-items-center">
+                <div class="col-md-7">
+                  <h4 class="mb-1">{{ piece.name }}</h4>
+                  <p class="small mb-3"><span class="badge badge-dark p-2">{{ piece.category }}</span></p>
+                </div>
+              </div>
+              <div class="row mb-4">
+                <div class="col-md-7">
+                  <p class="text-muted"> {{ piece.description }} </p>
+                </div>
+              </div>
+            </div>
           </div>
-      
-          <!-- Champ de recherche en temps réel -->
-          <div class="search-bar">
-              <input type="text" id="searchInput" placeholder="Rechercher une pièce..." class="form-control mb-3">
+        </div>
+        <div class="col-md-6">
+          <h3>Etat stock</h3>
+          <div class="card-deck my-4">
+            <div class="card mb-4">
+              <div class="card-body text-center my-4">
+                <h3 class="h5 mt-4 mb-0">Quantité en stock</h3>
+                <p class="text-muted"><i class="fe fe-calendar m-1 text-success"></i>Dernière modification: {{ piece.update_at }}</p>
+                <p class="text-muted"></p>
+                <span class="h1 mb-0">{{ piece.qte }}</span>
+                <ul class="list-unstyled">
+                  {% if piece.qte > 5 %}
+                  <li class="text-success"><i class="fe fe-check-circle fe-24 m-1"></i>La quantité actuelle est bonne ! </li>
+                  {% elif piece.qte <= 0 %}
+                  <li class="text-danger"><i class="fe fe-help-circle fe-24 m-1"></i>La quantité est epuissée. Veuillez approvisionner ! </li>
+                  {% else %}
+                  <li class="text-warning"><i class="fe fe-alert-triangle fe-24 m-1"></i>La quantité actuelle est inférieure à 5 pièces</li>
+                  {% endif %}
+                </ul>
+                <a href="{% url 'add_stock' piece.id %}" class="btn mb-2 btn-primary btn-lg">Ajouter le stock</a>
+              </div> <!-- .card-body -->
+            </div> <!-- .card -->
           </div>
-      
-          <!-- Tableau des pièces -->
-          <table class="table table-striped" id="piecesTable">
-              <thead>
-                  <tr>
-                      <th>N°</th>
-                      <th>Nom</th>
-                      <th>Description</th>
-                      <th>Quantité</th>
-                      <th>Catégorie</th>
-                      <th>Actions</th>
-                  </tr>
-              </thead>
-              <tbody>
-                  {% for piece in pieces %}
-                  <tr>
-                      <td>{{ forloop.counter }}</td>
-                      <td>{{ piece.name|truncatewords:3 }}</td>
-                      <td>{{ piece.description|truncatewords:5 }}</td>
-                      <td>{{ piece.qte }}</td>
-                      <td>{{ piece.category.name|truncatewords:2 }}</td>
-                      <td>
-                          <a href="{% url 'piece_detail' piece.id %}" class="btn btn-primary">Voir détails</a>
-                          <a href="{% url 'add_stock' piece.id %}" class="btn btn-success">Ajouter stock</a>
-                          <a href="{% url 'piece_update' piece.id %}" class="btn btn-warning">Modifier</a>
-                      </td>
-                  </tr>
-                  {% endfor %}
-              </tbody>
-          </table>
-      
-          <!-- Pagination -->
-          <div class="pagination">
-              <nav aria-label="Page navigation">
-                  <ul class="pagination justify-content-center">
-                      {% if pieces.has_previous %}
-                      <li class="page-item">
-                          <a class="page-link" href="?page=1">&laquo; Première</a>
-                      </li>
-                      <li class="page-item">
-                          <a class="page-link" href="?page={{ pieces.previous_page_number }}">Précédente</a>
-                      </li>
-                      {% endif %}
-      
-                      <li class="page-item active">
-                          <span class="page-link">
-                              Page {{ pieces.number }} sur {{ pieces.paginator.num_pages }}
-                          </span>
-                      </li>
-      
-                      {% if pieces.has_next %}
-                      <li class="page-item">
-                          <a class="page-link" href="?page={{ pieces.next_page_number }}">Suivante</a>
-                      </li>
-                      <li class="page-item">
-                          <a class="page-link" href="?page={{ pieces.paginator.num_pages }}">Dernière &raquo;</a>
-                      </li>
-                      {% endif %}
-                  </ul>
-              </nav>
+        </div>
+        <div class="col-md-6">
+          <h3>Actions</h3>
+          <div class="card-deck my-4">
+            <div class="card mb-4">
+              <div class="card-body text-center my-4">
+                <a href="{% url 'piece_update' piece.id %}" class="btn mb-1 btn-primary btn-lg">Ajouter le stock</a>
+                <a href="{% url 'piece_delete' piece.id %}" class="btn mb-1 btn-primary btn-lg">Ajouter le stock</a>
+                <a href="{% url 'add_category_piece' piece.id %}" class="btn mb-1 btn-primary btn-lg">Ajouter le stock</a>
+              </div> <!-- .card-body -->
+            </div> <!-- .card -->
           </div>
+        </div>
       </div>
+      {% else %}
+      <div class="col-12">
+        <h1>{{ title }}</h1>
+        
+        <!-- Filtre par catégorie -->
+        <div class="row m-1">
+          <h6 class="mr-1 p-1">Filtrer par catégorie: </h6>
+          {% if cat %}
+            <a href="{% url 'piece_list' %}">
+              <p class="badge mx-1 p-2 badge-secondary">Tous</p>
+            </a>
+          {% endif %}
+          {% for category in categories %}
+            <a href="{% url 'piece_cat' category.id %}">
+              <p class="badge mx-1 p-2 {% if cat and category.id == cat.id %}badge-primary{% else %}badge-secondary{% endif %}">{{ category.name }}</p>
+            </a>
+          {% endfor %}
+        </div>
+    
+        <!-- Champ de recherche en temps réel -->
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Rechercher une pièce..." class="form-control mb-3">
+        </div>
+    
+        <!-- Tableau des pièces -->
+        <table class="table table-striped" id="piecesTable">
+            <thead>
+                <tr>
+                    <th>N°</th>
+                    <th>Nom</th>
+                    <th>Description</th>
+                    <th>Qté</th>
+                    <th>Catégorie</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for piece in pieces %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ piece.name|truncatewords:3 }}</td>
+                    <td>{{ piece.description|truncatewords:5 }}</td>
+                    {% if piece.qte < 5 %}
+                      <td>{{ piece.qte }} <i class="fe fe-arrow-down fe-16 text-danger m-1"></i></td>
+                    {% else %}
+                      <td>{{ piece.qte }}</td>
+                    {% endif %}
+                    <td>{{ piece.category.name|truncatewords:2 }}</td>
+                    <td>
+                        <a href="{% url 'piece_detail' piece.id %}" class="btn btn-primary m-1"><i class="fe fe-eye fe-18"></i></a>
+                        <a href="{% url 'add_stock' piece.id %}" class="btn btn-success m-1"><i class="fe fe-plus fe-18"></i></a>
+                        <a href="{% url 'piece_update' piece.id %}" class="btn btn-warning m-1"><i class="fe fe-edit fe-18"></i></a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr class="text-center"><td colspan="6">Il n'existe aucune pièce enregistrée ! </td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    
+        <!-- Pagination -->
+        <div class="pagination">
+            <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center">
+                    {% if pieces.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page=1">&laquo; Première</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ pieces.previous_page_number }}">Précédente</a>
+                    </li>
+                    {% endif %}
+    
+                    <li class="page-item active">
+                        <span class="page-link">
+                            Page {{ pieces.number }} sur {{ pieces.paginator.num_pages }}
+                        </span>
+                    </li>
+    
+                    {% if pieces.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ pieces.next_page_number }}">Suivante</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ pieces.paginator.num_pages }}">Dernière &raquo;</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+      </div>
+      {% endif %}
     </div>
   </div>
 </main>
