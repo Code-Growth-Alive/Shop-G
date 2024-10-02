@@ -89,11 +89,12 @@ def piece_detail(request, id):
     title = 'Détail'
     piece = Piece.objects.get(id=id)
     categories = Category.objects.all()
-    return render(request, 'stock/stock.html', {'piece': piece, 'title': title, 'categories': categories})
+    form = PieceForm(instance=piece)
+    return render(request, 'stock/stock.html', {'piece': piece, 'title': title, 'categories': categories, 'form':form})
 
 def piece_create(request):
     title = 'Ajouter une pièce'
-    form = PieceForm(request.POST)
+    form = PieceForm()
     try:
         if request.method == 'POST':
             if form.is_valid():
