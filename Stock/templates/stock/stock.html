@@ -197,9 +197,7 @@
                     {% endif %}
                     <td>{{ piece.category.name|truncatewords:2 }}</td>
                     <td>
-                        <a href="{% url 'piece_detail' piece.id %}" class="btn btn-primary m-1"><i class="fe fe-eye fe-18"></i></a>
-                        <a href="{% url 'add_stock' piece.id %}" class="btn btn-success m-1"><i class="fe fe-plus fe-18"></i></a>
-                        <a href="{% url 'piece_update' piece.id %}" class="btn btn-warning m-1"><i class="fe fe-edit fe-18"></i></a>
+                        <a href="{% url 'piece_detail' piece.id %}" class="btn btn-primary m-1"><i class="fe fe-eye fe-18 mr-2"></i>Plus</a>
                     </td>
                 </tr>
                 {% empty %}
