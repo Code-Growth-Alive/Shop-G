@@ -60,11 +60,9 @@
             <div class="card mb-4">
               <ul class="card-body m-4 list-unstyled">
                 <!-- Bouton pour ouvrir le modal de modification -->
-                <a href="{% url 'piece_update' piece.id %}" class="btn btn-warning" data-toggle="modal" data-target="#updatePieceModal">Modifier la pièce</a>
-                <button type="button" class="btn mb-1 btn-danger btn-lg" data-toggle="modal" data-target="#deleteConfirmation" data-whatever="@mdo"><i class="fe fe-trash-2 fe-24 mr-2"></i>Effacer la pièce</button>
-                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addCategoryModal">
-                  Ajouter une catégorie
-                </button>
+                <a href="{% url 'piece_update' piece.id %}" class="mb-1 btn btn-warning btn-lg" data-toggle="modal" data-target="#updatePieceModal"><i class="fe fe-edit fe-24"></i></a>
+                <button type="button" class="btn mb-1 btn-danger btn-lg" data-toggle="modal" data-target="#deleteConfirmation"><i class="fe fe-trash-2 fe-24"></i></button>
+                <button type="button" class="btn mb-1 btn-primary btn-lg" data-toggle="modal" data-target="#addCategoryModal"><i class="fe fe-archive fe-24"></i></button>
               </ul> <!-- .card-body -->
             </div> <!-- .card -->
           </div>
