@@ -9,3 +9,5 @@ urlpatterns = [
     path('', home, name='home'),
     path('stock/', include('Stock.urls')),
 ]
+
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

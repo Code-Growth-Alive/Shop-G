@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from .models import Piece, Category
 from .forms import PieceForm, CategoryForm
+from django.core.paginator import Paginator
 
 def home(request):
     return render(request, 'main/home.html', {'title': 'Accueil'})
@@ -9,7 +10,12 @@ def home(request):
 def category_list(request):
     title = 'Liste des catégories'
     categories = Category.objects.all()
-    return render(request, 'category_list.html', {'categories': categories, 'title': title})
+    paginator = Paginator(categories, 10)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+    
+    return render(request, 'category_list.html', {'categories': page_obj, 'title': title})
+
 
 def category_detail(request, id):
     title = 'Détail de la catégorie'
@@ -59,14 +65,25 @@ def piece_list(request):
     title = 'Liste des pièces'
     pieces = Piece.objects.all()
     categories = Category.objects.all()
-    return render(request, 'stock/stock.html', {'pieces': pieces, 'title': title, 'categories': categories})
+    
+    # Add pagination (10 pieces per page for example)
+    paginator = Paginator(pieces, 10)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+    
+    return render(request, 'stock/stock.html', {'pieces': page_obj, 'title': title, 'categories': categories})
+
 
 def piece_cat(request, id):
     cat = Category.objects.get(id=id)
     title = f'Liste des pièces pour {cat}'
-    pieces = Piece.objects.all()
+    pieces = Piece.objects.filter(category=cat)
     categories = Category.objects.all()
-    return render(request, 'stock/stock.html', {'pieces': pieces, 'title': title, 'categories': categories, 'cat': cat})
+    
+    paginator = Paginator(pieces, 10)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+    return render(request, 'stock/stock.html', {'pieces': page_obj, 'title': title, 'categories': categories, 'cat': cat})
 
 def piece_detail(request, id):
     title = 'Détail de la pièce'
