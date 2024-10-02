@@ -58,12 +58,72 @@
           <h3>Actions</h3>
           <div class="card-deck my-4">
             <div class="card mb-4">
-              <div class="card-body text-center my-4">
-                <a href="{% url 'piece_update' piece.id %}" class="btn mb-1 btn-primary btn-lg">Ajouter le stock</a>
-                <a href="{% url 'piece_delete' piece.id %}" class="btn mb-1 btn-primary btn-lg">Ajouter le stock</a>
-                <a href="{% url 'add_category_piece' piece.id %}" class="btn mb-1 btn-primary btn-lg">Ajouter le stock</a>
-              </div> <!-- .card-body -->
+              <ul class="card-body m-4 list-unstyled">
+                <li><a href="{% url 'piece_update' piece.id %}" class="btn mb-1 btn-warning btn-lg"><i class="fe fe-edit fe-24 mr-2"></i>Modifier la pièce</a></li>
+                <button type="button" class="btn mb-1 btn-danger btn-lg" data-toggle="modal" data-target="#deleteConfirmation" data-whatever="@mdo"><i class="fe fe-trash-2 fe-24 mr-2"></i>Effacer la pièce</button>
+                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addCategoryModal">
+                  Ajouter une catégorie
+                </button>
+              </ul> <!-- .card-body -->
             </div> <!-- .card -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Add categorie -->
+      <!-- Modal pour ajouter une catégorie -->
+      <div class="modal fade" id="addCategoryModal" tabindex="-1" role="dialog" aria-labelledby="addCategoryModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="addCategoryModalLabel">Ajouter une catégorie à {{ piece.name }}</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <form method="post" action="{% url 'add_category_piece' piece.id %}">
+                {% csrf_token %}
+                <div class="form-group">
+                  <label for="category">Catégorie</label>
+                  <select class="form-control" id="category" name="category">
+                    <option value="">Choisis</option>
+                    {% for category in categories %}
+                    <option value="{{ category.id }}">{{ category.name }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Ajouter</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- delete confirmation -->
+      <div class="modal fade" id="deleteConfirmation" tabindex="-1" role="dialog" aria-labelledby="deleteConfirmationLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="deleteConfirmationLabel">Effacer</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <div class="col-4">
+                <i class="fe fe-alert-octagon fe-32 text-danger"></i>
+              </div>
+              <div class="col-8">
+                Etez-vous sûr de vouloir supprimer {{ piece.name }} ?
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn mb-2 btn-secondary" data-dismiss="modal">Non</button>
+              {% if piece.id %}
+              <a href="{% url 'piece_delete' piece.id %}" class="btn mb-2 btn-primary">Effacer</a>
+              {% endif %}
+            </div>
           </div>
         </div>
       </div>
@@ -162,6 +222,7 @@
     </div>
   </div>
 </main>
+
 
 
 <!-- Script pour la recherche en temps réel -->

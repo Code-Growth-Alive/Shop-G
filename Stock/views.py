@@ -88,7 +88,8 @@ def piece_cat(request, id):
 def piece_detail(request, id):
     title = 'Détail'
     piece = Piece.objects.get(id=id)
-    return render(request, 'stock/stock.html', {'piece': piece, 'title': title})
+    categories = Category.objects.all()
+    return render(request, 'stock/stock.html', {'piece': piece, 'title': title, 'categories': categories})
 
 def piece_create(request):
     title = 'Ajouter une pièce'
@@ -125,7 +126,8 @@ def piece_update(request, id):
 
 def piece_delete(request, id):
     piece = Piece.objects.get(id=id)
-    piece.delete()
+    # piece.delete()
+    print('it delete')
     return redirect('piece_list')
 
 def add_stock(request, id):
@@ -143,3 +145,4 @@ def add_category_piece(request, id):
     category = Category.objects.get(id=request.POST['category'])
     piece.add_category(category)
     return redirect('piece_detail', id=id)
+
