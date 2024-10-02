@@ -58,7 +58,15 @@ def category_delete(request, id):
 def piece_list(request):
     title = 'Liste des pièces'
     pieces = Piece.objects.all()
-    return render(request, 'stock/stock.html', {'pieces': pieces, 'title': title})
+    categories = Category.objects.all()
+    return render(request, 'stock/stock.html', {'pieces': pieces, 'title': title, 'categories': categories})
+
+def piece_cat(request, id):
+    cat = Category.objects.get(id=id)
+    title = f'Liste des pièces pour {cat}'
+    pieces = Piece.objects.all()
+    categories = Category.objects.all()
+    return render(request, 'stock/stock.html', {'pieces': pieces, 'title': title, 'categories': categories, 'cat': cat})
 
 def piece_detail(request, id):
     title = 'Détail de la pièce'
