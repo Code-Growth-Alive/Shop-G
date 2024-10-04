@@ -147,10 +147,10 @@ def add_category_piece(request, id):
 def inventaire(request):
     title = 'Inventaire'
     pieces_data = Piece.objects.all()
-    cats = Category.objects.all()
-    paginator_1 = Paginator(cats, 10)
-    page_number = request.GET.get('page')
-    categories = paginator_1.get_page(page_number)
+    categories = Category.objects.all()
+    # paginator_1 = Paginator(cats, 10)
+    # page_number = request.GET.get('page')
+    # categories = paginator_1.get_page(page_number)
     
     paginator_2 = Paginator(pieces_data, 10)
     page_number = request.GET.get('page')

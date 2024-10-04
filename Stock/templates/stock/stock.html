@@ -269,25 +269,13 @@
             </a>
           </div>
       
-          <div class="list-group" id="categoriesList">
+          <div class="d-flex flex-wrap" id="categoriesList">
             {% for category in categories %}
-            <a href="{% url 'piece_cat' category.id %}" class="list-group-item list-group-item-action">
-              {{ category.name }}
+            <a href="{% url 'piece_cat' category.id %}" class="btn m-1">
+                <i class="fe fe-external-link text-success mr-2"></i>{{ category.name }}
             </a>
             {% endfor %}
           </div>
-      
-          <nav aria-label="Page navigation" class="mt-4">
-            <ul class="pagination justify-content-center">
-              {% if categories.has_previous %}
-              <li class="page-item"><a class="page-link" href="?page={{ categories.previous_page_number }}">Précédent</a></li>
-              {% endif %}
-              <li class="page-item active"><span class="page-link">Page {{ categories.number }} sur {{ categories.paginator.num_pages }}</span></li>
-              {% if categories.has_next %}
-              <li class="page-item"><a class="page-link" href="?page={{ categories.next_page_number }}">Suivant</a></li>
-              {% endif %}
-            </ul>
-          </nav>
         </div>
       </div>
       
@@ -326,11 +314,8 @@
             <div class="modal-body">
               <form method="post" action="{% url 'category_create' %}">
                 {% csrf_token %}
-                <div class="form-group">
-                  <label for="categoryName">Nom de la catégorie</label>
-                  <input type="text" class="form-control" id="categoryName" name="name" required>
-                </div>
-                <button type="submit" class="btn btn-info">Ajouter</button>
+                {{ form_category.as_p }}
+                <button type="submit" class="btn btn-info">Créer</button>
               </form>
             </div>
           </div>
