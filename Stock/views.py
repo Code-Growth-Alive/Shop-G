@@ -161,3 +161,7 @@ def inventaire(request):
     form_piece = PieceForm()
     form_category = CategoryForm() 
     return render(request, 'stock/stock.html', {'pieces': pieces, 'categories': categories, 'title': title, 'form_piece': form_piece, 'form_category': form_category})
+
+def error(request):
+    
+    render('error/404.html')
