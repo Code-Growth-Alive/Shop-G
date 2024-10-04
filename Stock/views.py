@@ -22,7 +22,13 @@ def category_list(request):
 def category_detail(request, id):
     title = 'Catégorie'
     category = Category.objects.get(id=id)
-    return render(request, 'stock/stock.html', {'category': category, 'title': title})
+    pieces = Piece.objects.filter(category=category)
+    
+    paginator = Paginator(pieces, 10)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+    
+    return render(request, 'stock/stock.html', {'category': category, 'title': title, 'pieces': page_obj})
 
 def category_create(request):
     title = 'Ajouter une catégorie'

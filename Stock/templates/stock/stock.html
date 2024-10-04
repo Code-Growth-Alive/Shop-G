@@ -273,7 +273,7 @@
       
           <div class="d-flex flex-wrap" id="categoriesList">
             {% for category in categories %}
-            <a href="{% url 'piece_cat' category.id %}" class="btn m-1">
+            <a href="{% url 'category_detail' category.id %}" class="btn m-1">
                 <i class="fe fe-external-link text-success mr-2"></i>{{ category.name }}
             </a>
             {% endfor %}
@@ -326,87 +326,70 @@
       {% elif title == 'Catégorie' %}
       <div class="col-12 row">
         <div class="col-md-12">
-          <h2 class="h3 mb-4 page-title">{{ title }}</h2>
-          <div class="row mt-5 align-items-center">
-            <div class="col-md-3 text-center mb-5">
-              <div class="avatar avatar-xl">
-                {% if piece.thumbnail.url %}
-                  <img src="{{ piece.thumbnail.url }}" alt="..." class="avatar-img rounded">
-                {% else %}
-                  <img src="{% static 'images/logo.png' %}" alt="..." class="avatar-img rounded">
-                {% endif %}
-              </div>
-            </div>
-            <div class="col">
-              <div class="row align-items-center">
-                <div class="col-md-7">
-                  <h4 class="mb-1">{{ piece.name }}</h4>
-                  <p class="small mb-3">
-                    <span class="badge badge-primary p-2">{{ piece.category }}</span>
-                  </p>
-                </div>
-              </div>
-              <div class="row mb-4">
-                <div class="col-md-7">
-                  <p class="text-muted"> {{ piece.description }} </p>
-                </div>
-              </div>
-            </div>
-          </div>
+          <h2 class="h3 page-title">{{ category.name }}</h2>
+          <p class="mb-3">Description: {{ category.description }} </p>
         </div>
       
-        <div class="col-md-6">
-          <h3>Etat stock</h3>
-          <div class="card-deck my-4">
-            <div class="card">
-              <div class="card-body text-center">
-                <h3 class="h5 mt-2 mb-0">Quantité en stock</h3>
-                <p class="text-muted">
-                  <i class="fe fe-calendar m-1 text-success"></i>Dernière modification: {{ piece.update_at }}
-                </p>
-                <span class="h1 mb-0">{{ piece.qte }}</span>
-                <ul class="list-unstyled">
-                  {% if piece.qte > 5 %}
-                    <li class="text-success h5">
-                      <i class="fe fe-check-circle fe-20 mr-2"></i>La quantité actuelle est bonne !
-                    </li>
-                  {% elif piece.qte <= 0 %}
-                    <li class="text-danger h5">
-                      <i class="fe fe-help-circle fe-20 mr-2"></i>La quantité est épuisée. Veuillez approvisionner !
-                    </li>
-                  {% else %}
-                    <li class="text-warning h5">
-                      <i class="fe fe-alert-triangle fe-20 mr-2"></i>La quantité actuelle est inférieure à 5 pièces
-                    </li>
-                  {% endif %}
-                </ul>
-              </div>
-            </div>
+        <div class="col-md-12">
+          <h4>Pieces: </h4>
+          <table class="table table-striped" id="piecesTable">
+            <thead>
+                <tr>
+                    <th>N°</th>
+                    <th>Nom</th>
+                    <th>Description</th>
+                    <th>Qté</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for piece in pieces %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ piece.name|truncatewords:5 }}</td>
+                    <td>{{ piece.description|truncatewords:5 }}</td>
+                    {% if piece.qte < 5 %}
+                      <td>{{ piece.qte }} <i class="fe fe-arrow-down fe-16 text-danger m-1"></i></td>
+                    {% else %}
+                      <td>{{ piece.qte }}</td>
+                    {% endif %}
+                </tr>
+                {% empty %}
+                <tr class="text-center"><td colspan="4">Il n'existe aucune pièce enregistrée ! </td></tr>
+                {% endfor %}
+            </tbody>
+          </table>
+        
+          <!-- Pagination -->
+          <div class="pagination">
+              <nav aria-label="Page navigation">
+                  <ul class="pagination justify-content-center">
+                      {% if pieces.has_previous %}
+                      <li class="page-item">
+                          <a class="page-link" href="?page=1">&laquo; Première</a>
+                      </li>
+                      <li class="page-item">
+                          <a class="page-link" href="?page={{ pieces.previous_page_number }}">Précédente</a>
+                      </li>
+                      {% endif %}
+                    
+                      <li class="page-item active">
+                          <span class="page-link">
+                              Page {{ pieces.number }} sur {{ pieces.paginator.num_pages }}
+                          </span>
+                      </li>
+                    
+                      {% if pieces.has_next %}
+                      <li class="page-item">
+                          <a class="page-link" href="?page={{ pieces.next_page_number }}">Suivante</a>
+                      </li>
+                      <li class="page-item">
+                          <a class="page-link" href="?page={{ pieces.paginator.num_pages }}">Dernière &raquo;</a>
+                      </li>
+                      {% endif %}
+                  </ul>
+              </nav>
           </div>
         </div>
-      
-        <div class="col-md-6">
-          <h3>Actions</h3>
-          <div class="card-deck my-4">
-            <div class="card mb-4 shadow-sm">
-              <div class="card-body py-4 d-flex align-items-center flex-wrap" style="gap: 10px;">
-                <a href="#" class="btn btn-warning d-flex align-items-center" data-toggle="modal" data-target="#updatePieceModal">
-                  <i class="fe fe-edit fe-18 mr-2"></i> Modifier
-                </a>
-                <a href="#" class="btn btn-danger d-flex align-items-center" data-toggle="modal" data-target="#deleteConfirmation">
-                  <i class="fe fe-trash-2 fe-18 mr-2"></i> Supprimer
-                </a>
-                {% if not piece.category %}
-                  <a href="#" class="btn btn-primary d-flex align-items-center" data-toggle="modal" data-target="#addCategoryModal">
-                    <i class="fe fe-archive fe-18 mr-2"></i> Ajouter Catégorie
-                  </a>
-                {% endif %}
-                <a href="#" class="btn btn-primary d-flex align-items-center" data-toggle="modal" data-target="#addStockModal">
-                  <i class="fe fe-plus fe-18 mr-2"></i> Ajouter le stock
-                </a>
-              </div>
-            </div>
-          </div>
           
         </div>
       </div>    
