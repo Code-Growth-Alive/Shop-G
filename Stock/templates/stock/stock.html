@@ -298,7 +298,7 @@
               </button>
             </div>
             <div class="modal-body">
-              <form method="post" action="{% url 'piece_create' %}">
+              <form id="addPieceForm" action="{% url 'piece_create' %}" method="post" enctype="multipart/form-data">
                 {% csrf_token %}
                 {{ form_piece.as_p }}
                 <button type="submit" class="btn btn-success">Ajouter</button>
