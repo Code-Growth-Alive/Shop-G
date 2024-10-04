@@ -150,6 +150,7 @@ def add_category_piece(request, id):
     return redirect('piece_detail', id=id)
 
 def inventaire(request):
+    title = 'Inventaire'
     pieces_data = Piece.objects.all()
     cats = Category.objects.all()
     paginator_1 = Paginator(cats, 10)
@@ -159,4 +160,4 @@ def inventaire(request):
     paginator_2 = Paginator(pieces_data, 10)
     page_number = request.GET.get('page')
     pieces = paginator_2.get_page(page_number)
-    return render(request, 'stock/inventaire.html', {'pieces': pieces, 'categories': categories})
+    return render(request, 'stock/stock.html', {'pieces': pieces, 'categories': categories, 'title': title})
