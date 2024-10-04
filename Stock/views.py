@@ -99,28 +99,9 @@ def piece_create(request):
     if request.method == 'POST':
         form = PieceForm(request.POST)
         if form.is_valid():
-            piece = form.save()
-            return JsonResponse({
-                'success': True,
-                'message': 'Pièce ajoutée avec succès',
-                'piece_id': piece.id,
-                'piece_name': piece.name,
-                'piece_description': piece.description,
-                'piece_qte': piece.qte,
-                'piece_category': piece.category.name
-            })
-        else:
-            return JsonResponse({
-                'success': False,
-                'errors': form.errors.as_json()
-            })
-    else:
-        form = PieceForm()
+            form.save()
 
-    return JsonResponse({
-        'success': False,
-        'message': 'Requête non valide'
-    })
+    return redirect('inventaire')
 
 def piece_update(request, id):
     title = 'Modifier une pièce'

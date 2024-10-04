@@ -19,7 +19,7 @@ class PieceForm(forms.ModelForm):
             'description': forms.Textarea(attrs={'rows': 3, 'class': 'form-control'}),
             'qte': forms.NumberInput(attrs={'class': 'form-control'}),
             'category': forms.Select(attrs={'class': 'form-control'}),
-            'thumbnail': forms.ClearableFileInput(attrs={'class': 'form-control-file'}),
+            'thumbnail': forms.FileInput(attrs={'class': 'form-control-file', 'type':'image'}),
         }
         
 class CategoryForm(forms.ModelForm):
