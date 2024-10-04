@@ -97,7 +97,7 @@ def piece_detail(request, id):
 @csrf_exempt
 def piece_create(request):
     if request.method == 'POST':
-        form = PieceForm(request.POST)
+        form = PieceForm(request.POST, request.FILES)
         if form.is_valid():
             form.save()
 
