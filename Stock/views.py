@@ -20,9 +20,9 @@ def category_list(request):
 
 
 def category_detail(request, id):
-    title = 'Détail de la catégorie'
+    title = 'Catégorie'
     category = Category.objects.get(id=id)
-    return render(request, 'category_detail.html', {'category': category, 'title': title})
+    return render(request, 'stock/stock.html', {'category': category, 'title': title})
 
 def category_create(request):
     title = 'Ajouter une catégorie'
