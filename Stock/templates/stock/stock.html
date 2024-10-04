@@ -79,9 +79,11 @@
                 <a href="#" class="btn btn-danger d-flex align-items-center" data-toggle="modal" data-target="#deleteConfirmation">
                   <i class="fe fe-trash-2 fe-18 mr-2"></i> Supprimer
                 </a>
-                <a href="#" class="btn btn-primary d-flex align-items-center" data-toggle="modal" data-target="#addCategoryModal">
-                  <i class="fe fe-archive fe-18 mr-2"></i> Ajouter Catégorie
-                </a>
+                {% if not piece.category %}
+                  <a href="#" class="btn btn-primary d-flex align-items-center" data-toggle="modal" data-target="#addCategoryModal">
+                    <i class="fe fe-archive fe-18 mr-2"></i> Ajouter Catégorie
+                  </a>
+                {% endif %}
                 <a href="#" class="btn btn-primary d-flex align-items-center" data-toggle="modal" data-target="#addStockModal">
                   <i class="fe fe-plus fe-18 mr-2"></i> Ajouter le stock
                 </a>

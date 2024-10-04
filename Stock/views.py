@@ -140,7 +140,10 @@ def remove_stock(request, id):
 
 def add_category_piece(request, id):
     piece = Piece.objects.get(id=id)
-    category = Category.objects.get(id=request.POST['category'])
+    try:
+        category = Category.objects.get(id=request.POST['category'])
+    except:
+        category = None
     piece.add_category(category)
     return redirect('piece_detail', id=id)
 
