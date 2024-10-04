@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from .models import Piece, Category
 from .forms import PieceForm, CategoryForm
 from django.core.paginator import Paginator
@@ -132,9 +132,11 @@ def piece_delete(request, id):
     return redirect('piece_list')
 
 def add_stock(request, id):
-    piece = Piece.objects.get(id=id)
-    piece.add_stock()
-    return redirect('piece_detail', id=id)
+    if request.method == 'POST':
+        piece = get_object_or_404(Piece, id=id)
+        qte = int(request.POST.get('qte', 0))  
+        piece.add_stock(qte=qte)  
+        return redirect('piece_detail', id=id)
 
 def remove_stock(request, id):
     piece = Piece.objects.get(id=id)

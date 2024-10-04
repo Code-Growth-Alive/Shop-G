@@ -20,7 +20,9 @@
               <div class="row align-items-center">
                 <div class="col-md-7">
                   <h4 class="mb-1">{{ piece.name }}</h4>
-                  <p class="small mb-3"><span class="badge badge-dark p-2">{{ piece.category }}</span></p>
+                  <p class="small mb-3">
+                    <span class="badge badge-dark p-2">{{ piece.category }}</span>
+                  </p>
                 </div>
               </div>
               <div class="row mb-4">
@@ -31,46 +33,62 @@
             </div>
           </div>
         </div>
+      
         <div class="col-md-6">
           <h3>Etat stock</h3>
           <div class="card-deck my-4">
             <div class="card mb-4">
               <div class="card-body text-center my-4">
                 <h3 class="h5 mt-4 mb-0">Quantité en stock</h3>
-                <p class="text-muted"><i class="fe fe-calendar m-1 text-success"></i>Dernière modification: {{ piece.update_at }}</p>
-                <p class="text-muted"></p>
+                <p class="text-muted">
+                  <i class="fe fe-calendar m-1 text-success"></i>Dernière modification: {{ piece.update_at }}
+                </p>
                 <span class="h1 mb-0">{{ piece.qte }}</span>
                 <ul class="list-unstyled">
                   {% if piece.qte > 5 %}
-                  <li class="text-success"><i class="fe fe-check-circle fe-24 m-1"></i>La quantité actuelle est bonne ! </li>
+                    <li class="text-success">
+                      <i class="fe fe-check-circle fe-24 m-1"></i>La quantité actuelle est bonne !
+                    </li>
                   {% elif piece.qte <= 0 %}
-                  <li class="text-danger"><i class="fe fe-help-circle fe-24 m-1"></i>La quantité est epuissée. Veuillez approvisionner ! </li>
+                    <li class="text-danger">
+                      <i class="fe fe-help-circle fe-24 m-1"></i>La quantité est épuisée. Veuillez approvisionner !
+                    </li>
                   {% else %}
-                  <li class="text-warning"><i class="fe fe-alert-triangle fe-24 m-1"></i>La quantité actuelle est inférieure à 5 pièces</li>
+                    <li class="text-warning">
+                      <i class="fe fe-alert-triangle fe-24 m-1"></i>La quantité actuelle est inférieure à 5 pièces
+                    </li>
                   {% endif %}
                 </ul>
-                <a href="{% url 'add_stock' piece.id %}" class="btn mb-2 btn-primary btn-lg">Ajouter le stock</a>
-              </div> <!-- .card-body -->
-            </div> <!-- .card -->
+              </div>
+            </div>
           </div>
         </div>
+      
         <div class="col-md-6">
           <h3>Actions</h3>
           <div class="card-deck my-4">
             <div class="card mb-4">
-              <ul class="card-body m-4 list-unstyled">
-                <!-- Bouton pour ouvrir le modal de modification -->
-                <a href="{% url 'piece_update' piece.id %}" class="mb-1 btn btn-warning btn-lg" data-toggle="modal" data-target="#updatePieceModal"><i class="fe fe-edit fe-24"></i></a>
-                <button type="button" class="btn mb-1 btn-danger btn-lg" data-toggle="modal" data-target="#deleteConfirmation"><i class="fe fe-trash-2 fe-24"></i></button>
-                <button type="button" class="btn mb-1 btn-primary btn-lg" data-toggle="modal" data-target="#addCategoryModal"><i class="fe fe-archive fe-24"></i></button>
-              </ul> <!-- .card-body -->
-            </div> <!-- .card -->
+              <div class="card-body m-4 d-flex" style="text-wrap: wrap;">
+                <!-- Lien pour ouvrir le modal de modification -->
+                <a href="#" class="btn mb-1 btn-warning btn-sm" data-toggle="modal" data-target="#updatePieceModal">
+                  <i class="fe fe-edit fe-16"></i> Modifier
+                </a>
+                <a href="#" class="btn mb-1 btn-danger btn-sm" data-toggle="modal" data-target="#deleteConfirmation">
+                  <i class="fe fe-trash-2 fe-16"></i> Supprimer
+                </a>
+                <a href="#" class="btn mb-1 btn-primary btn-sm" data-toggle="modal" data-target="#addCategoryModal">
+                  <i class="fe fe-archive fe-16"></i> Ajouter Catégorie
+                </a>
+                <a href="#" class="btn mb-2 btn-primary btn-sm" data-toggle="modal" data-target="#addStockModal">
+                  <i class="fe fe-plus fe-16"></i> Ajouter le stock
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-
-      <!-- Add categorie -->
-      <!-- Modal pour ajouter une catégorie -->
+      
+      <!-- Add categorie Modal -->
       <div class="modal fade" id="addCategoryModal" tabindex="-1" role="dialog" aria-labelledby="addCategoryModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
@@ -86,7 +104,7 @@
                 <div class="form-group">
                   <label for="category">Catégorie</label>
                   <select class="form-control" id="category" name="category">
-                    <option value="">Choisis</option>
+                    <option value="">Choisir</option>
                     {% for category in categories %}
                     <option value="{{ category.id }}">{{ category.name }}</option>
                     {% endfor %}
@@ -98,8 +116,8 @@
           </div>
         </div>
       </div>
-
-      <!-- delete confirmation -->
+      
+      <!-- Delete confirmation modal -->
       <div class="modal fade" id="deleteConfirmation" tabindex="-1" role="dialog" aria-labelledby="deleteConfirmationLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
@@ -114,7 +132,7 @@
                 <i class="fe fe-alert-octagon fe-32 text-danger"></i>
               </div>
               <div class="col-10">
-                Etez-vous sûr de vouloir supprimer {{ piece.name }} ?
+                Êtes-vous sûr de vouloir supprimer {{ piece.name }} ?
               </div>
             </div>
             <div class="modal-footer">
@@ -126,7 +144,7 @@
           </div>
         </div>
       </div>
-
+      
       <!-- Modal pour modifier une pièce -->
       <div class="modal fade" id="updatePieceModal" tabindex="-1" role="dialog" aria-labelledby="updatePieceModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -148,6 +166,31 @@
         </div>
       </div>
 
+      <!-- Modal pour ajouter le stock -->
+      <div class="modal fade" id="addStockModal" tabindex="-1" role="dialog" aria-labelledby="addStockModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="addStockModalLabel">Ajouter du stock à {{ piece.name }}</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <!-- Formulaire pour ajouter du stock -->
+              <form method="post" action="{% url 'add_stock' piece.id %}">
+                {% csrf_token %}
+                <div class="form-group">
+                  <label for="qte">Quantité à ajouter</label>
+                  <input type="number" class="form-control" id="qte" name="qte" placeholder="Entrez la quantité">
+                </div>
+                <button type="submit" class="btn btn-primary">Ajouter</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      
       {% else %}
       <div class="col-12">
         <h1>{{ title }}</h1>
