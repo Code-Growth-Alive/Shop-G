@@ -2,6 +2,8 @@ from django.shortcuts import render, redirect, get_object_or_404
 from .models import Piece, Category
 from .forms import PieceForm, CategoryForm
 from django.core.paginator import Paginator
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
 
 def home(request):
     return render(request, 'main/home.html', {'title': 'Accueil'})
@@ -92,21 +94,33 @@ def piece_detail(request, id):
     form = PieceForm(instance=piece)
     return render(request, 'stock/stock.html', {'piece': piece, 'title': title, 'categories': categories, 'form':form})
 
+@csrf_exempt
 def piece_create(request):
-    title = 'Ajouter une pièce'
-    form = PieceForm()
-    try:
-        if request.method == 'POST':
-            if form.is_valid():
-                piece = form.save()
-                return redirect('piece_detail', id=piece.id) 
+    if request.method == 'POST':
+        form = PieceForm(request.POST)
+        if form.is_valid():
+            piece = form.save()
+            return JsonResponse({
+                'success': True,
+                'message': 'Pièce ajoutée avec succès',
+                'piece_id': piece.id,
+                'piece_name': piece.name,
+                'piece_description': piece.description,
+                'piece_qte': piece.qte,
+                'piece_category': piece.category.name
+            })
         else:
-            form = PieceForm()
-    except Exception as e:
-        print(e)
-        return redirect('inventaire')
-    
-    return redirect('inventaire')
+            return JsonResponse({
+                'success': False,
+                'errors': form.errors.as_json()
+            })
+    else:
+        form = PieceForm()
+
+    return JsonResponse({
+        'success': False,
+        'message': 'Requête non valide'
+    })
 
 def piece_update(request, id):
     title = 'Modifier une pièce'

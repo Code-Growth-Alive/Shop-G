@@ -292,7 +292,7 @@
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="addPieceModalLabel">Ajouter une Pièce</h5>
+              <h5 class="modal-title" id="addPieceModalLabel">Ajouter une nouvelle pièce</h5>
               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                 <span aria-hidden="true">&times;</span>
               </button>
@@ -301,12 +301,13 @@
               <form id="addPieceForm" action="{% url 'piece_create' %}" method="post" enctype="multipart/form-data">
                 {% csrf_token %}
                 {{ form_piece.as_p }}
-                <button type="submit" class="btn btn-success">Ajouter</button>
+                <button type="submit" class="btn btn-primary">Créer</button>
               </form>
             </div>
           </div>
         </div>
       </div>
+      
       
       <!-- ajouter une catégorie -->
       <div class="modal fade" id="addCategoryModal" tabindex="-1" role="dialog" aria-labelledby="addCategoryModalLabel" aria-hidden="true">
@@ -438,5 +439,53 @@
             }
         });
     });
+
+    $('#addPieceForm').on('submit', function(event) {
+        event.preventDefault();
+        
+        var formData = new FormData(this);
+        var url = $(this).attr('action');
+        
+        $.ajax({
+            type: 'POST',
+            url: url,
+            data: formData,
+            processData: false,
+            contentType: false,
+            dataType: 'json',
+            success: function(response) {
+                if (response.success) {
+                    $('#addPieceModal').modal('hide');
+                    alert(response.message);
+                    // Ajoutez la pièce au tableau sans recharger la page
+                    var newRow = `
+                        <tr>
+                            <td>NEW</td>
+                            <td>${response.piece_name}</td>
+                            <td>${response.piece_description}</td>
+                            <td>${response.piece_qte}</td>
+                            <td>${response.piece_category}</td>
+                            <td>
+                                <a href="/pieces/${response.piece_id}/" class="btn btn-primary btn-sm"><i class="fe fe-eye fe-16"></i></a>
+                            </td>
+                        </tr>`;
+                    $('#piecesTable tbody').append(newRow);
+                } else {
+                    // Afficher les erreurs dans le modal
+                    var errors = JSON.parse(response.errors);
+                    for (var field in errors) {
+                        var errorMsg = errors[field].map(e => e.message).join(', ');
+                        $(`#id_${field}`).addClass('is-invalid');
+                        $(`#id_${field}`).after(`<div class="invalid-feedback">${errorMsg}</div>`);
+                    }
+                }
+            },
+            error: function(xhr, status, error) {
+                alert('Une erreur est survenue lors de l\'ajout de la pièce.');
+            }
+        });
+    });
+
+  
 </script>
 {% endblock %}

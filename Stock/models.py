@@ -13,7 +13,7 @@ class Piece(models.Model):
         return f'{self.category.name} - {self.name}'
     
     class Meta:
-        ordering = ['created_at']
+        ordering = ['-created_at']
     
     def add_stock(self, qte):
         self.qte += qte
@@ -37,6 +37,6 @@ class Category(models.Model):
         return self.name
     
     class Meta:
-        ordering = ['created_at']
+        ordering = ['-created_at']
         verbose_name_plural = 'Categories'
         
