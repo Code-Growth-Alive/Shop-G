@@ -164,4 +164,4 @@ def inventaire(request):
 
 def error(request):
     
-    render('error/404.html')
+    return render(request, 'error/404.html')

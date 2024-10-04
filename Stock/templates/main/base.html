@@ -51,9 +51,9 @@
                             </span>
                         </a>
                         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-                            <a class="dropdown-item" href="profile.html">Profile</a>
-                            <a class="dropdown-item" href="profile-settings.html">Settings</a>
-                            <a class="dropdown-item" href="profile-notification.html">Activities</a>
+                            <a class="dropdown-item" href="{% url 'error' %}">Profile</a>
+                            <a class="dropdown-item" href="{% url 'error' %}">Settings</a>
+                            <a class="dropdown-item" href="{% url 'error' %}">Activities</a>
                         </div>
                     </li>
                 </ul>
@@ -85,10 +85,10 @@
                             <a class="nav-link" href="{% url 'piece_list' %}"> <i class="fe fe-layers fe-16"></i> <span class="ml-3 item-text">Stock</span></a>
                         </li>
                         <li class="nav-item w-100">
-                            <a class="nav-link" href="page-invoice.html"> <i class="fe fe-file-text fe-16"></i> <span class="ml-3 item-text">Facturation</span></a>
+                            <a class="nav-link" href="{% url 'error' %}"> <i class="fe fe-file-text fe-16"></i> <span class="ml-3 item-text">Facturation</span></a>
                         </li>
                         <li class="nav-item w-100">
-                            <a class="nav-link" href="contacts-grid.html"> <i class="fe fe-user-check fe-16"></i> <span class="ml-3 item-text">Clients</span></a>
+                            <a class="nav-link" href="{% url 'error' %}"> <i class="fe fe-user-check fe-16"></i> <span class="ml-3 item-text">Clients</span></a>
                         </li>
                     </ul>
                     <p class="text-muted nav-heading mt-4 mb-1">
@@ -96,13 +96,13 @@
                     </p>
                     <ul class="navbar-nav flex-fill w-100 mb-2">
                         <li class="nav-item w-100">
-                            <a class="nav-link" href="contacts-grid.html"> <i class="fe fe-layers fe-16"></i> <span class="ml-3 item-text">Utilisateurs</span></a>
+                            <a class="nav-link" href="{% url 'error' %}"> <i class="fe fe-layers fe-16"></i> <span class="ml-3 item-text">Utilisateurs</span></a>
                         </li>
                         <li class="nav-item w-100">
                             <a class="nav-link" href="{% url 'inventaire' %}"> <i class="fe fe-file-text fe-16"></i> <span class="ml-3 item-text">Inventaire</span></a>
                         </li>
                         <li class="nav-item w-100">
-                            <a class="nav-link" href="page-404.html"> <i class="fe fe-user-check fe-16"></i> <span class="ml-3 item-text">Rapports</span></a>
+                            <a class="nav-link" href="{% url 'error' %}"> <i class="fe fe-user-check fe-16"></i> <span class="ml-3 item-text">Rapports</span></a>
                         </li>
                     </ul>
                 </nav>
