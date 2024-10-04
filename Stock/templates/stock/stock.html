@@ -192,94 +192,143 @@
       </div>
       
       {% elif title == 'Inventaire' %}
-      <div class="col-12">
-        <h1>{{ title }}</h1>
-        
-        <!-- Filtre par catégorie -->
-        <div class="row m-1">
-          <h6 class="mr-1 p-1">Filtrer par catégorie: </h6>
-          {% if cat %}
-            <a href="{% url 'piece_list' %}">
-              <p class="badge mx-1 p-2 badge-secondary">Tous</p>
+      <div class="row">
+        <div class="col-8">
+          <h2 class="mb-4">Inventaire des Pièces</h2>
+      
+          <div class="mb-3">
+            <input type="text" id="searchPieceInput" placeholder="Rechercher une pièce..." class="form-control">
+          </div>
+      
+          <div class="mb-4 text-right">
+            <a href="#" class="btn btn-success" data-toggle="modal" data-target="#addPieceModal">
+              <i class="fe fe-plus mr-2"></i>Ajouter une Pièce
             </a>
-          {% endif %}
-          {% for category in categories %}
-            <a href="{% url 'piece_cat' category.id %}">
-              <p class="badge mx-1 p-2 {% if cat and category.id == cat.id %}badge-primary{% else %}badge-secondary{% endif %}">{{ category.name }}</p>
-            </a>
-          {% endfor %}
-        </div>
-    
-        <!-- Champ de recherche en temps réel -->
-        <div class="search-bar">
-            <input type="text" id="searchInput" placeholder="Rechercher une pièce..." class="form-control mb-3">
-        </div>
-    
-        <!-- Tableau des pièces -->
-        <table class="table table-striped" id="piecesTable">
+          </div>
+      
+          <table class="table table-striped" id="piecesTable">
             <thead>
-                <tr>
-                    <th>N°</th>
-                    <th>Nom</th>
-                    <th>Description</th>
-                    <th>Qté</th>
-                    <th>Catégorie</th>
-                    <th>Actions</th>
-                </tr>
+              <tr>
+                <th>N°</th>
+                <th>Nom</th>
+                <th>Description</th>
+                <th>Qté</th>
+                <th>Catégorie</th>
+                <th>Actions</th>
+              </tr>
             </thead>
             <tbody>
-                {% for piece in pieces %}
-                <tr>
-                    <td>{{ forloop.counter }}</td>
-                    <td>{{ piece.name|truncatewords:3 }}</td>
-                    <td>{{ piece.description|truncatewords:5 }}</td>
-                    {% if piece.qte < 5 %}
-                      <td>{{ piece.qte }} <i class="fe fe-arrow-down fe-16 text-danger m-1"></i></td>
-                    {% else %}
-                      <td>{{ piece.qte }}</td>
-                    {% endif %}
-                    <td>{{ piece.category.name|truncatewords:2 }}</td>
-                    <td>
-                        <a href="{% url 'piece_detail' piece.id %}" class="btn btn-primary m-1"><i class="fe fe-eye fe-18 mr-2"></i>Plus</a>
-                    </td>
-                </tr>
-                {% empty %}
-                <tr class="text-center"><td colspan="6">Il n'existe aucune pièce enregistrée ! </td></tr>
-                {% endfor %}
+              {% for piece in pieces %}
+              <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ piece.name|truncatewords:3 }}</td>
+                <td>{{ piece.description|truncatewords:5 }}</td>
+                {% if piece.qte < 5 %}
+                <td>{{ piece.qte }} <i class="fe fe-arrow-down fe-16 text-danger"></i></td>
+                {% else %}
+                <td>{{ piece.qte }}</td>
+                {% endif %}
+                <td>{{ piece.category.name|truncatewords:2 }}</td>
+                <td>
+                  <a href="{% url 'piece_detail' piece.id %}" class="btn btn-primary btn-sm"><i class="fe fe-eye fe-16"></i></a>
+                </td>
+              </tr>
+              {% empty %}
+              <tr class="text-center"><td colspan="6">Aucune pièce enregistrée !</td></tr>
+              {% endfor %}
             </tbody>
-        </table>
-    
-        <!-- Pagination -->
-        <div class="pagination">
-            <nav aria-label="Page navigation">
-                <ul class="pagination justify-content-center">
-                    {% if pieces.has_previous %}
-                    <li class="page-item">
-                        <a class="page-link" href="?page=1">&laquo; Première</a>
-                    </li>
-                    <li class="page-item">
-                        <a class="page-link" href="?page={{ pieces.previous_page_number }}">Précédente</a>
-                    </li>
-                    {% endif %}
-    
-                    <li class="page-item active">
-                        <span class="page-link">
-                            Page {{ pieces.number }} sur {{ pieces.paginator.num_pages }}
-                        </span>
-                    </li>
-    
-                    {% if pieces.has_next %}
-                    <li class="page-item">
-                        <a class="page-link" href="?page={{ pieces.next_page_number }}">Suivante</a>
-                    </li>
-                    <li class="page-item">
-                        <a class="page-link" href="?page={{ pieces.paginator.num_pages }}">Dernière &raquo;</a>
-                    </li>
-                    {% endif %}
-                </ul>
-            </nav>
+          </table>
+      
+          <nav aria-label="Page navigation">
+            <ul class="pagination justify-content-center">
+              {% if pieces.has_previous %}
+              <li class="page-item"><a class="page-link" href="?page={{ pieces.previous_page_number }}">Précédent</a></li>
+              {% endif %}
+              <li class="page-item active"><span class="page-link">Page {{ pieces.number }} sur {{ pieces.paginator.num_pages }}</span></li>
+              {% if pieces.has_next %}
+              <li class="page-item"><a class="page-link" href="?page={{ pieces.next_page_number }}">Suivant</a></li>
+              {% endif %}
+            </ul>
+          </nav>
+        </div>
+      
+        <div class="col-4">
+          <h2 class="mb-4">Catégories</h2>
+      
+          <div class="mb-3">
+            <input type="text" id="searchCategoryInput" placeholder="Rechercher une catégorie..." class="form-control">
+          </div>
+      
+          <div class="mb-4 text-right">
+            <a href="#" class="btn btn-info" data-toggle="modal" data-target="#addCategoryModal">
+              <i class="fe fe-plus mr-2"></i>Ajouter une Catégorie
+            </a>
+          </div>
+      
+          <div class="list-group" id="categoriesList">
+            {% for category in categories %}
+            <a href="{% url 'piece_cat' category.id %}" class="list-group-item list-group-item-action">
+              {{ category.name }}
+            </a>
+            {% endfor %}
+          </div>
+      
+          <nav aria-label="Page navigation" class="mt-4">
+            <ul class="pagination justify-content-center">
+              {% if categories.has_previous %}
+              <li class="page-item"><a class="page-link" href="?page={{ categories.previous_page_number }}">Précédent</a></li>
+              {% endif %}
+              <li class="page-item active"><span class="page-link">Page {{ categories.number }} sur {{ categories.paginator.num_pages }}</span></li>
+              {% if categories.has_next %}
+              <li class="page-item"><a class="page-link" href="?page={{ categories.next_page_number }}">Suivant</a></li>
+              {% endif %}
+            </ul>
+          </nav>
         </div>
       </div>
+      
+      <div class="modal fade" id="addPieceModal" tabindex="-1" role="dialog" aria-labelledby="addPieceModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="addPieceModalLabel">Ajouter une Pièce</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <form method="post" action="{% url 'piece_create' %}">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-success">Ajouter</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="modal fade" id="addCategoryModal" tabindex="-1" role="dialog" aria-labelledby="addCategoryModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="addCategoryModalLabel">Ajouter une Catégorie</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <form method="post" action="{% url 'category_create' %}">
+                {% csrf_token %}
+                <div class="form-group">
+                  <label for="categoryName">Nom de la catégorie</label>
+                  <input type="text" class="form-control" id="categoryName" name="name" required>
+                </div>
+                <button type="submit" class="btn btn-info">Ajouter</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>      
       {% else %}
       <div class="col-12">
         <h1>{{ title }}</h1>
@@ -318,15 +367,15 @@
             <tbody>
                 {% for piece in pieces %}
                 <tr>
-                    <td class="d-flex flex-wrap">{{ forloop.counter }}</td>
-                    <td class="d-flex flex-wrap">{{ piece.name|truncatewords:3 }}</td>
-                    <td class="d-flex flex-wrap">{{ piece.description|truncatewords:5 }}</td>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ piece.name|truncatewords:3 }}</td>
+                    <td>{{ piece.description|truncatewords:5 }}</td>
                     {% if piece.qte < 5 %}
-                      <td class="d-flex flex-wrap">{{ piece.qte }} <i class="fe fe-arrow-down fe-16 text-danger m-1"></i></td>
+                      <td>{{ piece.qte }} <i class="fe fe-arrow-down fe-16 text-danger m-1"></i></td>
                     {% else %}
-                      <td class="d-flex flex-wrap">{{ piece.qte }}</td>
+                      <td>{{ piece.qte }}</td>
                     {% endif %}
-                    <td class="d-flex flex-wrap">{{ piece.category.name|truncatewords:2 }}</td>
+                    <td>{{ piece.category.name|truncatewords:2 }}</td>
                 </tr>
                 {% empty %}
                 <tr class="text-center"><td colspan="5">Il n'existe aucune pièce enregistrée ! </td></tr>

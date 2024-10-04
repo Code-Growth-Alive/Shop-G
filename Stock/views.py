@@ -160,4 +160,6 @@ def inventaire(request):
     paginator_2 = Paginator(pieces_data, 10)
     page_number = request.GET.get('page')
     pieces = paginator_2.get_page(page_number)
-    return render(request, 'stock/stock.html', {'pieces': pieces, 'categories': categories, 'title': title})
+    form_piece = PieceForm()
+    form_category = CategoryForm() 
+    return render(request, 'stock/stock.html', {'pieces': pieces, 'categories': categories, 'title': title, 'form_piece': form_piece, 'form_category': form_category})
