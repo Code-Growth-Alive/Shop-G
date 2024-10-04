@@ -104,9 +104,9 @@ def piece_create(request):
             form = PieceForm()
     except Exception as e:
         print(e)
-        return render(request, 'piece_form.html', {'form': form, 'error': e, 'title': title})
+        return redirect('inventaire')
     
-    return render(request, 'piece_form.html', {'form': form, 'title': title})
+    return redirect('inventaire')
 
 def piece_update(request, id):
     title = 'Modifier une pièce'
