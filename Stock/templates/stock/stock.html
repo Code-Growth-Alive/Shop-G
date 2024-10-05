@@ -201,17 +201,20 @@
       <div class="col-12 row">
         <div class="col-md-8">
           <h2 class="mb-4">Inventaire des Pièces</h2>
-      
+    
+          <!-- Search input for pieces -->
           <div class="mb-3">
             <input type="text" id="searchPieceInput" placeholder="Rechercher une pièce..." class="form-control">
           </div>
-      
+    
+          <!-- Button to add a new piece -->
           <div class="mb-4 text-right">
             <a href="#" class="btn btn-success" data-toggle="modal" data-target="#addPieceModal">
               <i class="fe fe-plus mr-2"></i>Ajouter une Pièce
             </a>
           </div>
-      
+    
+          <!-- Pieces table -->
           <table class="table table-striped" id="piecesTable">
             <thead>
               <tr>
@@ -244,7 +247,8 @@
               {% endfor %}
             </tbody>
           </table>
-      
+    
+          <!-- Pagination -->
           <nav aria-label="Page navigation">
             <ul class="pagination justify-content-center">
               {% if pieces.has_previous %}
@@ -257,20 +261,24 @@
             </ul>
           </nav>
         </div>
-      
+    
+        <!-- Categories Section -->
         <div class="col-md-4">
           <h2 class="mb-4">Catégories</h2>
-      
+    
+          <!-- Search input for categories -->
           <div class="mb-3">
             <input type="text" id="searchCategoryInput" placeholder="Rechercher une catégorie..." class="form-control">
           </div>
-      
+    
+          <!-- Button to add a new category -->
           <div class="mb-4 text-right">
             <a href="#" class="btn btn-info" data-toggle="modal" data-target="#addCategoryModal">
               <i class="fe fe-plus mr-2"></i>Ajouter une Catégorie
             </a>
           </div>
-      
+    
+          <!-- Categories list -->
           <div class="d-flex flex-wrap" id="categoriesList">
             {% for category in categories %}
             <a href="{% url 'category_detail' category.id %}" class="btn m-1">
@@ -280,8 +288,9 @@
           </div>
         </div>
       </div>
-      
-      <!-- ajouter une piece -->
+    
+      <!-- Modals for adding pieces and categories -->
+      <!-- Add piece modal -->
       <div class="modal fade" id="addPieceModal" tabindex="-1" role="dialog" aria-labelledby="addPieceModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
@@ -301,9 +310,8 @@
           </div>
         </div>
       </div>
-      
-      
-      <!-- ajouter une catégorie -->
+    
+      <!-- Add category modal -->
       <div class="modal fade" id="addCategoryModal" tabindex="-1" role="dialog" aria-labelledby="addCategoryModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
@@ -414,7 +422,7 @@
     
         <!-- Champ de recherche en temps réel -->
         <div class="search-bar">
-            <input type="text" id="searchInput" placeholder="Rechercher une pièce..." class="form-control mb-3">
+            <input type="text" id="searchPieceInput" placeholder="Rechercher une pièce..." class="form-control mb-3">
         </div>
     
         <!-- Tableau des pièces -->
@@ -485,18 +493,36 @@
 
 <!-- Script pour la recherche en temps réel -->
 <script>
-    document.getElementById('searchInput').addEventListener('keyup', function() {
-        let filter = this.value.toLowerCase();
-        let rows = document.querySelectorAll('#piecesTable tbody tr');
-
-        rows.forEach(row => {
-            let pieceName = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
-            if (pieceName.includes(filter)) {
-                row.style.display = '';
-            } else {
-                row.style.display = 'none';
-            }
-        });
-    });
-</script>
+  document.addEventListener('DOMContentLoaded', function() {
+      // Filter for pieces in inventory
+      document.getElementById('searchPieceInput').addEventListener('keyup', function() {
+          let filter = this.value.toLowerCase();
+          let rows = document.querySelectorAll('#piecesTable tbody tr');
+  
+          rows.forEach(row => {
+              let pieceName = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
+              if (pieceName.includes(filter)) {
+                  row.style.display = '';
+              } else {
+                  row.style.display = 'none';
+              }
+          });
+      });
+  
+      // Filter for categories
+      document.getElementById('searchCategoryInput').addEventListener('keyup', function() {
+          let filter = this.value.toLowerCase();
+          let categories = document.querySelectorAll('#categoriesList a');
+  
+          categories.forEach(category => {
+              let categoryName = category.textContent.toLowerCase();
+              if (categoryName.includes(filter)) {
+                  category.style.display = '';
+              } else {
+                  category.style.display = 'none';
+              }
+          });
+      });
+  });
+  </script>
 {% endblock %}
