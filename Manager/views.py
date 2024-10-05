@@ -13,14 +13,14 @@ def all_orders(request):
     title = "Order"
     orders = Bill.objects.filter(validation=False).order_by('created_at')
     context = {'orders':orders, 'title':title}
-    return render(request, 'restau/view.html', context)
+    return render(request, 'manager/view.html', context)
 
 def one_order(request, id):
     title = "Order"
     order = Bill.objects.filter(validation=False).get(id=id)
     orderrows = BillRow.objects.filter(bill=order)
     context = {'order':order, 'orderrows':orderrows, 'title':title}
-    return render(request, 'restau/view.html', context)
+    return render(request, 'manager/view.html', context)
 
 def validate_order(request, id):
     order = Bill.objects.all().get(id=id)
@@ -53,14 +53,14 @@ def all_bills(request):
     title = "Bill"
     bills = Bill.objects.filter(validation=True).order_by('created_at')
     context = {'bills':bills, 'title':title}
-    return render(request, 'restau/view.html', context)
+    return render(request, 'manager/view.html', context)
 
 def one_bill(request, id):
     title = "Bill"
     bill = Bill.objects.filter(validation=True).get(id=id)
     billrows = BillRow.objects.filter(bill=bill)
     context = {'bill':bill, 'billrows':billrows, 'title':title}
-    return render(request, 'restau/view.html', context)
+    return render(request, 'manager/view.html', context)
 
 @login_required(login_url="login")
 def create_bill(request):
@@ -80,7 +80,7 @@ def create_bill(request):
             return redirect('order', id=bill.id)
     else:
         bill_form = BillForm()
-    return render(request, 'restau/create_bill.html', {'bill_form': bill_form, 'items':items})
+    return render(request, 'manager/create_bill.html', {'bill_form': bill_form, 'items':items})
 
 ###########################################################################################################
 # export a bill on a pdf file width 57 mm
@@ -142,7 +142,7 @@ def generate_bill_pdf(request):
 '''
 def generate_bill_pdf(request):
     # Render the HTML template with bill data
-    template = get_template('restau/print_bill.html')
+    template = get_template('manager/print_bill.html')
     context = {'invoice_number': 'INV001', 'amount': 100}  # Example data
     html_content = template.render(context)
 
@@ -171,7 +171,7 @@ def generate_bill_pdf(request, id):
     bill = Bill.objects.get(id=id)
     
     # Create HTML content for the bill
-    template = get_template('restau/print_bill.html')
+    template = get_template('manager/print_bill.html')
     context = {'bill':bill}  # Example data
     
     html_content = template.render(context)
@@ -222,22 +222,21 @@ def generate_bill_pdf(request, id):
     style_heading = styles['Heading2']
     style_normal = styles['Normal']
 
-    content.append(Paragraph('<para align=center><strong>Eden - Restaurant</strong></para>', style_normal))
-    content.append(Paragraph('<para align=center>Kigali - Rwanda</para>', style_normal))
-    content.append(Paragraph('<para align=center>TIN: 122563662</para>', style_normal))
-    content.append(Paragraph('<para align=center>TEL: +250787096960</para>', style_normal))
+    content.append(Paragraph('<para align=center><strong>SUPER ATELIER TECHNIQUE</strong></para>', style_normal))
+    content.append(Paragraph('<para align=center>Chez OWEN</para>', style_normal))
+    content.append(Paragraph('<para align=center>TEL: +243997734760, 994641902</para>', style_normal))
     content.append(Paragraph('<para align=center>------------------------------------------</para>', style_normal))
-    content.append(Paragraph('<para align=center><strong>Bill</strong></para>', style_normal))
-    content.append(Paragraph('<para align=center>Welcome Again ! </para>', style_normal))
+    content.append(Paragraph('<para align=center><strong>Facture</strong></para>', style_normal))
+    content.append(Paragraph('<para align=center>Fier dde vous servir ! </para>', style_normal))
     content.append(Spacer(1, 12))
-    content.append(Paragraph(f'<strong>Bill No:</strong> {bill.get_name()}', style_normal))
-    content.append(Paragraph(f'<strong>Table No:</strong> {bill.table}', style_normal))
+    content.append(Paragraph(f'<strong>N° Facture:</strong> {bill.number}', style_normal))
+    content.append(Paragraph(f'<strong>Client:</strong> {bill.customer_name}', style_normal))
     content.append(Spacer(1, 12))
     content.append(Paragraph(f'<strong>Cashier:</strong> {bill.compt}', style_normal))
     content.append(Paragraph(f'<strong>Date:</strong> {bill.created_at.date()}', style_normal))
     content.append(Spacer(1, 12))
     
-    data = [['Item', 'Qty', 'Price', 'Value']]  # Header row
+    data = [['---', 'Qté', 'Prix_U', 'Prix_T']]  # Header row
     for item in billrows:
         data.append([item.get_item_name(), str(item.quantity), str(item.unit_price()), str(item.total_price())])
 
@@ -259,12 +258,11 @@ def generate_bill_pdf(request, id):
     content.append(billrows_table)
     
     content.append(Spacer(1, 12))
-    content.append(Paragraph(f'<strong>Total: {bill.total_price()} rwf</strong>', styles['Heading2']))
+    content.append(Paragraph(f'<strong>Total: {bill.total_price()} $</strong>', styles['Heading2']))
     content.append(Spacer(1, 12))
-    content.append(Paragraph(f'<strong>Payment Type:</strong> {bill.payement_type}', style_normal))
+    content.append(Paragraph(f'<strong>Type de paiement:</strong> {bill.payement_type}', style_normal))
     content.append(Spacer(1, 12))
-    content.append(Paragraph('<para align=center>Thank you for your visit !</para>', style_normal))
-    content.append(Paragraph('<para align=center>Have a nice day !</para>', style_normal))
+    content.append(Paragraph('<para align=center>Merci beaucoup de nous faire confiance !</para>', style_normal))
 
     c.build(content)
 
@@ -282,9 +280,9 @@ def generate_order_pdf(request, id):
     billrows = BillRow.objects.filter(bill=bill)
     
     if bill.validation:
-        val = 'Paid'
+        val = 'Payé'
     else:
-        val = 'Not Paid'
+        val = 'Non Payé'
         
     
     # Create a buffer to store PDF
@@ -302,17 +300,17 @@ def generate_order_pdf(request, id):
     style_heading = styles['Heading2']
     style_normal = styles['Normal']
 
-    content.append(Paragraph('<para align=center><strong>Eden - Restaurant</strong></para>', style_heading))
-    content.append(Paragraph('<para align=center>Kitchen Order Ticket</para>', style_heading))
+    content.append(Paragraph('<para align=center><strong>SUPER ATELIER TECHNIQUE</strong></para>', style_heading))
+    content.append(Paragraph('<para align=center>Commande de Service</para>', style_heading))
     content.append(Spacer(1, 12))
-    content.append(Paragraph(f'<strong>Bill No:</strong> {bill.get_name_1()}', style_normal))
-    content.append(Paragraph(f'<strong>Table No:</strong> {bill.table}', style_normal))
+    content.append(Paragraph(f'<strong>N° Facture:</strong> {bill.number}', style_normal))
+    content.append(Paragraph(f'<strong>Client:</strong> {bill.customer_name}', style_normal))
     content.append(Spacer(1, 12))
     content.append(Paragraph(f'<strong>Agent:</strong> {bill.compt.get_id()}', style_normal))
     content.append(Paragraph(f'<strong>Date:</strong> {bill.created_at.date()}', style_normal))
     content.append(Spacer(1, 12))
     
-    data = [['Item', 'Qty']]  # Header row
+    data = [['---', 'Qté']]  # Header row
     for item in billrows:
         data.append([item.get_item_name(), str(item.quantity)])
 
