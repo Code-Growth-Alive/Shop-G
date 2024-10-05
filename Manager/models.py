@@ -1,9 +1,7 @@
 from django.db import models
-from django.contrib.auth import get_user_model
 from django.utils.translation import gettext_lazy as _
 from Stock.models import Piece
-
-AUTH_USER_MODEL = get_user_model()
+from main.settings import AUTH_USER_MODEL
 
 class Bill(models.Model):
     customer_name = models.CharField(max_length=255, null=True, blank=True)
