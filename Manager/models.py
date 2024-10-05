@@ -1,4 +1,9 @@
 from django.db import models
+from django.contrib.auth import get_user_model
+from django.utils.translation import gettext_lazy as _
+from Stock.models import Piece
+
+AUTH_USER_MODEL = get_user_model()
 
 class Bill(models.Model):
     customer_name = models.CharField(max_length=255, null=True, blank=True)
@@ -34,7 +39,7 @@ class Bill(models.Model):
        
 class BillRow(models.Model):
     bill = models.ForeignKey(Bill, on_delete=models.CASCADE)
-    item = models.ForeignKey(Item, on_delete=models.CASCADE)
+    item = models.ForeignKey(Piece, on_delete=models.CASCADE)
     quantity = models.PositiveIntegerField()
 
     def __str__(self):
