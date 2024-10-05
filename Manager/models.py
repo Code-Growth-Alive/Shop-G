@@ -7,8 +7,7 @@ class Bill(models.Model):
     customer_name = models.CharField(max_length=255, null=True, blank=True)
     compt = models.ForeignKey(AUTH_USER_MODEL, on_delete=models.SET_NULL, blank=True, null=True)
     validation = models.BooleanField(default=False)
-    table = models.CharField(max_length=255, null=True, blank=True)
-    payement_type = models.CharField(max_length=50, choices=[('cash', 'Cash'), ('momo', 'MoMo')], default='cash')
+    payement_type = models.CharField(max_length=50, choices=[('cash', 'Cash'), ('electronique', 'Eléctronique')], default='cash')
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
@@ -39,6 +38,7 @@ class BillRow(models.Model):
     bill = models.ForeignKey(Bill, on_delete=models.CASCADE)
     item = models.ForeignKey(Piece, on_delete=models.CASCADE)
     quantity = models.PositiveIntegerField()
+    unit_price = models.DecimalField(max_digits=10, decimal_places=2, blank=True, null=True)
 
     def __str__(self):
         item_name = self.get_item_name_1()
@@ -55,8 +55,6 @@ class BillRow(models.Model):
         return self.item.price
     
     def total_price(self):
-        return self.quantity * self.unit_price()
+        return self.quantity * self.unit_price
     
-    def create(self, *args, **kwargs):
-        return super().create(*args, **kwargs)
     
