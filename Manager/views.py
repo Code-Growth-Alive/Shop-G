@@ -2,9 +2,12 @@ from django.shortcuts import render
 from django.http import HttpResponse
 from django.shortcuts import redirect
 from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
+
 from .models import Bill, BillRow
 from .forms import BillForm, PaymentForm
 from Stock.models import Piece
+
 import json
 from io import BytesIO
 from reportlab.lib.units import mm
@@ -32,7 +35,10 @@ def delete_bill(request, id):
 
 def all_bills(request):
     title = "Bills"
-    bills = Bill.objects.filter(validation=True).order_by('created_at')
+    bills_data = Bill.objects.all()
+    paginator = Paginator(bills_data, 20)
+    page_number = request.GET.get('page')
+    bills = paginator.get_page(page_number)
     context = {'bills':bills, 'title':title}
     return render(request, 'manager/view.html', context)
 

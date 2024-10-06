@@ -38,6 +38,9 @@ class Bill(models.Model):
         if not self.number:
             self.number = self.generate_number()
         super().save(*args, **kwargs)
+    
+    class Meta:
+        ordering = ['-created_at']
 
 
 class BillRow(models.Model):
@@ -57,3 +60,6 @@ class BillRow(models.Model):
 
     def total_price(self):
         return self.quantity * self.unit_price
+    
+    class Meta:
+        ordering = ['-bill']
