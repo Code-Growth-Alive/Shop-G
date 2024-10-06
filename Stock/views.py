@@ -169,5 +169,5 @@ def inventaire(request):
     return render(request, 'stock/stock.html', {'pieces': pieces, 'categories': categories, 'title': title, 'form_piece': form_piece, 'form_category': form_category})
 
 def error(request):
-    
-    return render(request, 'error/404.html')
+    title = 'Erreur'
+    return render(request, 'error/404.html', {'title': title})
