@@ -39,7 +39,11 @@ def all_bills(request):
     paginator = Paginator(bills_data, 20)
     page_number = request.GET.get('page')
     bills = paginator.get_page(page_number)
-    context = {'bills':bills, 'title':title}
+    all = bills_data.count()
+    unpaid = bills_data.filter(payment_type='Impayée').count()
+    cash = bills_data.filter(payment_type='Cash').count()
+    electronic = bills_data.filter(payment_type='Électronique').count()
+    context = {'bills':bills, 'title':title, 'all':all, 'unpaid':unpaid, 'cash':cash, 'electronic':electronic}
     return render(request, 'manager/view.html', context)
 
 def one_bill(request, id):
