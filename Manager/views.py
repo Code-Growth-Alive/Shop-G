@@ -31,7 +31,7 @@ def delete_bill(request, id):
     return redirect('bills')
 
 def all_bills(request):
-    title = "Bill"
+    title = "Bills"
     bills = Bill.objects.filter(validation=True).order_by('created_at')
     context = {'bills':bills, 'title':title}
     return render(request, 'manager/view.html', context)

@@ -4,6 +4,7 @@
 
 {% block content %}
 
+{% if title == 'Bill' %}
 <main role="main" class="main-content">
     <div class="container-fluid">
       <div class="row justify-content-center">
@@ -112,9 +113,9 @@
         </div> <!-- /.col-12 -->
       </div> <!-- .row -->
     </div>
-  </main>
-
-  <main role="main" class="main-content">
+</main>
+{% else %}
+<main role="main" class="main-content">
     <div class="container-fluid">
       <div class="row justify-content-center">
         <div class="col-12">
@@ -213,6 +214,7 @@
         </div>
       </div> <!-- .row -->
     </div> 
-  </main>
+</main>
+{% endif %}
 
 {% endblock %}
