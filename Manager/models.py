@@ -13,7 +13,7 @@ class Bill(models.Model):
     customer_phone = models.CharField(max_length=255, null=True, blank=True)
     number = models.CharField(max_length=255, null=True, blank=True)
     compt = models.ForeignKey(AUTH_USER_MODEL, on_delete=models.SET_NULL, blank=True, null=True)
-    payement_type = models.CharField(max_length=50, choices=[('Cash', 'Cash'), ('Électronique', 'Électronique'), ('Impayée', 'Impayée')], default='Impayée')
+    payment_type = models.CharField(max_length=50, choices=[('Cash', 'Cash'), ('Électronique', 'Électronique'), ('Impayée', 'Impayée')], default='Impayée')
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

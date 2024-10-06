@@ -46,32 +46,32 @@ class BillRowJSONForm(forms.Form):
 class BillForm(forms.ModelForm):
     class Meta:
         model = Bill
-        fields = ['customer_name', 'customer_address', 'customer_phone', 'payement_type']
+        fields = ['customer_name', 'customer_address', 'customer_phone', 'payment_type']
         
         labels = {
             'customer_name': 'Nom du client',
             'customer_address': 'Adresse du client',
             'customer_phone': 'Téléphone du client',
-            'payement_type': 'Type de payement',
+            'payment_type': 'Type de payement',
         }
         
         widgets = {
             'customer_name': forms.TextInput(attrs={'class': 'form-control'}),
             'customer_address': forms.TextInput(attrs={'class': 'form-control'}),
             'customer_phone': forms.TextInput(attrs={'class': 'form-control'}),
-            'payement_type': forms.Select(attrs={'class': 'custom-select'}),
+            'payment_type': forms.Select(attrs={'class': 'custom-select'}),
         }
         
 class PaymentForm(forms.ModelForm):
     class Meta:
         model = Bill
-        fields = ['payement_type']
+        fields = ['payment_type']
         
         labels = {
-            'payement_type': 'Type de payement',
+            'payment_type': 'Type de payement',
         }
         
         widgets = {
-            'payement_type': forms.Select(attrs={'class': 'form-control'}),
+            'payment_type': forms.Select(attrs={'class': 'form-control'}),
         }
         
