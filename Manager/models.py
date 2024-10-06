@@ -30,8 +30,7 @@ class Bill(models.Model):
 
     def generate_number(self):
         random_number = ''.join(random.choices(string.digits, k=3))
-        date_str = datetime.now().strftime('%Y%m%d')
-        date = ''.join([date[2:] for date in date_str])
+        date = datetime.now().month
         comptable_initials = ''.join([name[0] for name in (self.compt.username.split() if self.compt else "Unknown")]).upper()
         return f"{random_number}{date}{comptable_initials}"
 
