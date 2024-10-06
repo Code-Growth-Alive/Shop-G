@@ -2,20 +2,22 @@ from django import forms
 from .models import *       
         
         
-class BillRowForm(forms.ModelForm):
+'''class BillRowForm(forms.ModelForm):
     class Meta:
         model = BillRow
-        fields = ['item', 'quantity']
+        fields = ['item', 'quantity', 'unit_price']
         
         labels = {
             'item': 'Item',
-            'quantity': 'Quantity'
+            'quantity': 'Quantity',
+            'unit_price': 'Unit Price'
         }
         
         widgets = {
             'item': forms.Select(attrs={'class': 'form-control col-md-10', 'name': 'item'}),
-            'quantity': forms.NumberInput(attrs={'class': 'form-control col-md-12', 'name': 'quantity'})
-        }
+            'quantity': forms.NumberInput(attrs={'class': 'form-control col-md-12', 'name': 'quantity'}),
+            'unit_price': forms.NumberInput(attrs={'class': 'form-control col-md-12', 'name': 'unit_price'})
+        }'''
         
 # test 2 create function
 '''
@@ -39,20 +41,25 @@ class MultipleBillRowForm(forms.Form):
 class BillRowJSONForm(forms.Form):
     item = forms.CharField(max_length=100)
     quantity = forms.IntegerField()
+    unit_price = forms.DecimalField(max_digits=10, decimal_places=2)
 
 class BillForm(forms.ModelForm):
     class Meta:
         model = Bill
-        fields = ['customer_name', 'table']
+        fields = ['customer_name', 'customer_address', 'customer_phone', 'payement_type']
         
         labels = {
             'customer_name': 'Nom du client',
-            'table': 'Table Number',
+            'customer_address': 'Adresse du client',
+            'customer_phone': 'Téléphone du client',
+            'payement_type': 'Type de payement',
         }
         
         widgets = {
             'customer_name': forms.TextInput(attrs={'class': 'form-control'}),
-            'table': forms.TextInput(attrs={'class': 'form-control'}),
+            'customer_address': forms.TextInput(attrs={'class': 'form-control'}),
+            'customer_phone': forms.TextInput(attrs={'class': 'form-control'}),
+            'payement_type': forms.Select(attrs={'class': 'custom-select'}),
         }
         
 class PaymentForm(forms.ModelForm):
@@ -61,7 +68,7 @@ class PaymentForm(forms.ModelForm):
         fields = ['payement_type']
         
         labels = {
-            'payement_type': 'Payment Type',
+            'payement_type': 'Type de payement',
         }
         
         widgets = {

@@ -9,10 +9,11 @@ from datetime import datetime
 
 class Bill(models.Model):
     customer_name = models.CharField(max_length=255, null=True, blank=True)
+    customer_address = models.CharField(max_length=255, null=True, blank=True)
+    customer_phone = models.CharField(max_length=255, null=True, blank=True)
     number = models.CharField(max_length=255, null=True, blank=True)
     compt = models.ForeignKey(AUTH_USER_MODEL, on_delete=models.SET_NULL, blank=True, null=True)
-    validation = models.BooleanField(default=False)
-    payement_type = models.CharField(max_length=50, choices=[('cash', 'Cash'), ('electronique', 'Électronique')], default='cash')
+    payement_type = models.CharField(max_length=50, choices=[('Cash', 'Cash'), ('Électronique', 'Électronique'), ('Impayée', 'Impayée')], default='Impayée')
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
@@ -21,21 +22,13 @@ class Bill(models.Model):
     def total_price(self):
         return sum(row.total_price() for row in self.billrow_set.all())
 
-    def validate_bill(self):
-        """Mark the bill as validated and save it."""
-        self.validation = True
-        self.save()
-
     def total_quantity(self):
-        """Get the total quantity of items in the bill."""
         return sum(row.quantity for row in self.billrow_set.all())
 
     def total_items(self):
-        """Get the total number of unique items in the bill."""
         return self.billrow_set.count()
 
     def generate_number(self):
-        """Generate a unique bill number."""
         random_number = ''.join(random.choices(string.digits, k=5))
         date_str = datetime.now().strftime('%Y%m%d')
         comptable_initials = ''.join([name[0] for name in (self.compt.username.split() if self.compt else "Unknown")]).upper()
@@ -57,13 +50,10 @@ class BillRow(models.Model):
         return f"{self.get_item_name()} x{self.quantity} - Bill #{self.bill.id}"
 
     def get_item_name(self):
-        """Get the shortened item name."""
         return self.item.name[:10]
 
     def unit_price(self):
-        """Get the unit price from the associated item."""
         return self.item.price
 
     def total_price(self):
-        """Calculate the total price for this row."""
         return self.quantity * self.unit_price

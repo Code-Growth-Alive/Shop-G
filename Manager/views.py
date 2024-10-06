@@ -12,39 +12,17 @@ from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
 from reportlab.lib import colors
 
-def all_orders(request):
-    title = "Order"
-    orders = Bill.objects.filter(validation=False).order_by('created_at')
-    context = {'orders':orders, 'title':title}
-    return render(request, 'manager/view.html', context)
-
-def one_order(request, id):
-    title = "Order"
-    order = Bill.objects.filter(validation=False).get(id=id)
-    orderrows = BillRow.objects.filter(bill=order)
-    context = {'order':order, 'orderrows':orderrows, 'title':title}
-    return render(request, 'manager/view.html', context)
-
-def validate_order(request, id):
-    order = Bill.objects.all().get(id=id)
-    title = 'Payment Type'
+def payment(request, id):
+    bill = Bill.objects.get(id=id)
     if request.method == 'POST':
-        form = PaymentForm(request.POST, instance=order)
-        if form.is_valid():
-            form.save()
-            order.validate_bill()
-            return redirect('bill', id=id)
+        payment_form = PaymentForm(request.POST)
+        if payment_form.is_valid():
+            bill.validation = True
+            bill.save()
+            return redirect('bill', id=bill.id)
     else:
-        form = PaymentForm(instance=order)
-
-    context = {'order': order, 'title': title, 'form': form}
-    return render(request, 'user/user.html', context)
-
-@login_required(login_url="login")
-def delete_order(request, id):
-    obj = Bill.objects.all().get(id=id)
-    obj.delete()
-    return redirect('orders')
+        payment_form = PaymentForm()
+    return render(request, 'manager/view.html', {'payment_form': payment_form, 'bill': bill})
 
 @login_required(login_url="login")
 def delete_bill(request, id):
