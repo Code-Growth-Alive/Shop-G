@@ -1,6 +1,7 @@
 {% extends 'main/base.html' %}
 
 {% load static %}
+{% load custom_tag %}
 
 {% block content %}
 
@@ -190,7 +191,7 @@
                   <td>{{ bill.total }}</td>
                   <td>{{ bill.payement_type }}</td>
                   <td>
-                    <span class="dot dot-lg bg-{{ bill.status|status_color }} mr-2"></span> {{ bill.status }}
+                    <span class="dot dot-lg bg-{{ bill.payement_type|status_color }} mr-2"></span> {{ bill.payement_type }}
                   </td>
                   <td>
                     <div class="dropdown">
