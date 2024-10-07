@@ -11,105 +11,133 @@
         <div class="col-12 col-lg-10 col-xl-8">
           <div class="row align-items-center mb-4">
             <div class="col">
-              <h2 class="h5 page-title"><small class="text-muted text-uppercase">Facture</small><br />#1806</h2>
+              <h2 class="h5 page-title"><small class="text-muted text-uppercase">Facture</small><br />#{{ bill.number }}</h2>
             </div>
             <div class="col-auto">
-              <button type="button" class="btn btn-secondary">Print</button>
-              <button type="button" class="btn btn-primary">Pay</button>
+              <a href="{% url 'generate_bill_pdf' bill.id %}" type="button" class="btn btn-secondary"><i class="fe fe-printer mr-2"></i>Imprimer</a>
+              <a href="{% url 'payment' bill.id %}" type="button" class="btn btn-primary"><i class="fe fe-dollar-sign mr-2"></i>Payer</a>
+              <a href="{% url 'delete_bill' bill.id %}" type="button" class="btn btn-danger"><i class="fe fe-trash-2 mr-2"></i>Supprimer</a>
             </div>
           </div>
-          <div class="card shadow">
+          <div class="card shadow"> 
             <div class="card-body p-5">
-              <div class="row mb-5">
-                <div class="col-12 text-center mb-4">
-                  <img src="./assets/images/logo.svg" class="navbar-brand-img brand-sm mx-auto mb-4" alt="...">
-                  <h2 class="mb-0 text-uppercase">Facture</h2>
-                  <p class="text-muted"> SUPER ATELIER TECHNIQUE<br /> Chez OWEN </p>
-                </div>
-                <div class="col-md-7">
-                  <p>
-                    <span class="small text-muted text-uppercase">Facture #</span><br />
-                    <strong>1806</strong>
-                  </p>
-                </div>
-                <div class="col-md-5">
-                  <p class="small text-muted text-uppercase mb-2">Facture pour</p>
-                  <p class="mb-4">
-                    <strong>Destin B</strong><br /> Etudiant<br /> Nguba<br /> Bukavu<br /> +243769666536<br />
-                  </p>
-                  <p>
-                    <small class="small text-muted text-uppercase">Date</small><br />
-                    <strong>30 Septembre 2024</strong>
-                  </p>
-                </div>
-              </div> <!-- /.row -->
-              <table class="table table-borderless table-striped">
-                <thead>
-                  <tr>
-                    <th scope="col">#</th>
-                    <th scope="col">Description</th>
-                    <th scope="col" class="text-right">Rate</th>
-                    <th scope="col" class="text-right">Hours</th>
-                    <th scope="col" class="text-right">Ammout</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">1</th>
-                    <td> Creative Design<br />
-                      <span class="small text-muted">Design responsive website with existing prototype</span>
-                    </td>
-                    <td class="text-right">$15.00</td>
-                    <td class="text-right">2</td>
-                    <td class="text-right">$30.00</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">2</th>
-                    <td> Front-End Development<br />
-                      <span class="small text-muted">Markup conversion and adding JavaScript</span>
-                    </td>
-                    <td class="text-right">$20.00</td>
-                    <td class="text-right">5</td>
-                    <td class="text-right">$100.00</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">2</th>
-                    <td> Back-End Development<br />
-                      <span class="small text-muted">Database intergration with model functions</span>
-                    </td>
-                    <td class="text-right">$25.00</td>
-                    <td class="text-right">7</td>
-                    <td class="text-right">$155.00</td>
-                  </tr>
-                </tbody>
-              </table>
-              <div class="row mt-5">
-                <div class="col-2 text-center">
-                  <img src="./assets/images/qrcode.svg" class="navbar-brand-img brand-sm mx-auto my-4" alt="...">
-                </div>
-                <div class="col-md-5">
-                  <p class="text-muted small">
-                    <strong>Note :</strong> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam hendrerit nisi sed sollicitudin pellentesque. Nunc posuere purus rhoncus pulvinar aliquam. </p>
-                </div>
-                <div class="col-md-5">
-                  <div class="text-right mr-2">
-                    <p class="mb-2 h6">
-                      <span class="text-muted">Subtotal : </span>
-                      <strong>$285.00</strong>
-                    </p>
-                    <p class="mb-2 h6">
-                      <span class="text-muted">VAT (10%) : </span>
-                      <strong>$28.50</strong>
-                    </p>
-                    <p class="mb-2 h6">
-                      <span class="text-muted">Total : </span>
-                      <span>$313.50</span>
-                    </p>
-                  </div>
-                </div>
-              </div> <!-- /.row -->
+                <div class="row mb-5">
+                    <div class="col-12 text-center mb-4">
+                        <h2 class="mb-0 text-uppercase">Facture</h2>
+                        <h3 class="text-muted"><strong>SUPER ATELIER TECHNIQUE</strong><br /> Chez OWEN </p>
+                        <p class="text-muted">TEL: +243997734760, 994641902</p>
+                    </div>
+                    <div class="col-md-7">
+                        <p>
+                            <span class="small text-muted text-uppercase">Facture</span><br />
+                            <strong>#{{ bill.number }}</strong>
+                        </p>
+                        <p>
+                            <small class="small text-muted text-uppercase">Date</small><br />
+                            <strong>{{ bill.created_at|date:"d F Y" }}</strong>
+                        </p>
+
+                    </div>
+                    <div class="col-md-5">
+                        <p class="small text-muted text-uppercase mb-2">Facture pour</p>
+                        <p class="mb-4">
+                            <strong>{{ bill.customer_name }}</strong><br/> 
+                            {{ bill.customer_address }}<br />
+                            {{ bill.customer_phone }}<br />
+                        </p>
+                    </div>
+                </div> <!-- /.row -->
+                
+                <table class="table table-borderless table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Nom</th>
+                            <th scope="col" class="text-right">Prix Unitaire</th>
+                            <th scope="col" class="text-right">Quantité</th>
+                            <th scope="col" class="text-right">Montant</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in billrows %}
+                        <tr>
+                            <th scope="row">{{ forloop.counter }}</th>
+                            <td>{{ row.get_item_name }}<br />
+                                <span class="small text-muted">{{ row.name }}</span>
+                            </td>
+                            <td class="text-right">{{ row.unit_price }} $</td>
+                            <td class="text-right">{{ row.quantity }}</td>
+                            <td class="text-right">{{ row.total_price }} $</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+        
+                <div class="row mt-5">
+                    <div class="col-md-5">
+                        <p class="text-muted small">
+                            <strong>Note :</strong> Nous vous remercions pour votre confiance et restons à votre disposition pour toute autre demande.
+                        </p>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="text-right mr-2">
+                            <p class="mb-2 h6">
+                                <span class="text-muted">Total : </span>
+                                <span>{{ bill.total_price }} $</span>
+                            </p>
+                            <p class="mb-2 h6">
+                                <span class="text-muted">Paiement : </span>
+                                <span>{{ bill.payment_type }}</span>
+                            </p>
+                        </div>
+                    </div>
+                </div> <!-- /.row -->
             </div> <!-- /.card-body -->
-          </div> <!-- /.card -->
+          </div>
+         
+        </div>
+
+        <!-- Payment Modal -->
+        <div class="modal fade" id="paymentModal{{ bill.id }}" tabindex="-1" role="dialog" aria-labelledby="paymentModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="paymentModalLabel">Ajouter le paiement</h5>
+                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+                <div class="modal-body">
+                  <form method="post" action="{% url 'payment' bill.id %}">
+                      {% csrf_token %}
+                      {{ form.as_p }}
+                      <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+                      <button type="submit" class="btn btn-warning">Enregistrer</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+    
+          <!-- Delete Modal -->
+          <div class="modal fade" id="deleteModal{{ bill.id }}" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="deleteModalLabel">Confirmer la suppression</h5>
+                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+                <div class="modal-body">
+                  Êtes-vous sûr de vouloir supprimer cette facture ?
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+                  <a href="{% url 'delete_bill' bill.id %}" class="btn btn-danger">Supprimer</a>
+                </div>
+              </div>
+            </div>
         </div>
         {% else %}
         <div class="col-12">
@@ -179,13 +207,8 @@
                 
                   <td>
                     <div class="dropdown">
-                      <button class="btn btn-sm dropdown-toggle more-vertical" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <span class="text-muted sr-only">Action</span>
-                      </button>
-                      <div class="dropdown-menu dropdown-menu-right">
-                        <a class="dropdown-item" href="#">Modifier</a>
-                        <a class="dropdown-item" href="#">Supprimer</a>
-                        <a class="dropdown-item" href="#">Attribuer</a>
+                      <div class="">
+                        <a class="text-success" href="{% url 'bill' bill.id %}" style="text-decoration: none;"><i class="fe fe-eye mr-2"></i>Voir</a>
                       </div>
                     </div>
                   </td>
@@ -218,9 +241,8 @@
                 {% endif %}
               </ul>
             </nav>
-        </div>          
+        </div> 
         {% endif %}
-      </div>
     </div>
 </main>
 

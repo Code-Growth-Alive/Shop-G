@@ -43,13 +43,13 @@ class Bill(models.Model):
         ordering = ['-created_at']
 
 class BillRow(models.Model):
-    bill = models.ForeignKey(Bill, on_delete=models.CASCADE)
-    item = models.ForeignKey(Piece, on_delete=models.CASCADE)
+    bill = models.ForeignKey(Bill, on_delete=models.CASCADE, related_name='billrow_set')
+    item = models.ForeignKey(Piece, on_delete=models.SET_DEFAULT, related_name='billrow_set', null=True, default=None)
     quantity = models.PositiveIntegerField()
     unit_price = models.DecimalField(max_digits=10, decimal_places=2, default=0.00)
 
     def __str__(self):
-        return f"{self.get_item_name()} x{self.quantity} - Bill #{self.bill.id}"
+        return f"{self.get_item_name()} x{self.quantity} - Bill"
 
     def get_item_name(self):
         return self.item.name[:10]

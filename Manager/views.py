@@ -48,7 +48,7 @@ def all_bills(request):
 
 def one_bill(request, id):
     title = "Bill"
-    bill = Bill.objects.filter(validation=True).get(id=id)
+    bill = Bill.objects.get(id=id)
     billrows = BillRow.objects.filter(bill=bill)
     context = {'bill':bill, 'billrows':billrows, 'title':title}
     return render(request, 'manager/view.html', context)
@@ -100,7 +100,7 @@ def generate_bill_pdf(request, id):
     content.append(Paragraph('<para align=center>TEL: +243997734760, 994641902</para>', style_normal))
     content.append(Paragraph('<para align=center>------------------------------------------</para>', style_normal))
     content.append(Paragraph('<para align=center><strong>Facture</strong></para>', style_normal))
-    content.append(Paragraph('<para align=center>Fier dde vous servir ! </para>', style_normal))
+    content.append(Paragraph('<para align=center>Fier de vous servir ! </para>', style_normal))
     content.append(Spacer(1, 12))
     content.append(Paragraph(f'<strong>N° Facture:</strong> {bill.number}', style_normal))
     content.append(Paragraph(f'<strong>Client:</strong> {bill.customer_name}', style_normal))
