@@ -24,16 +24,15 @@
                 <div class="row mb-5">
                     <div class="col-12 text-center mb-4">
                         <h2 class="mb-0 text-uppercase">Facture</h2>
-                        <h3 class="text-muted"><strong>SUPER ATELIER TECHNIQUE</strong><br /> Chez OWEN </p>
-                        <p class="text-muted">TEL: +243997734760, 994641902</p>
+                        <h4 class="text-muted"><strong>SUPER ATELIER TECHNIQUE</strong><br /> Chez OWEN </p>
+                        <p class="text-muted small">TEL: +243997734760, 994641902</p>
                     </div>
                     <div class="col-md-7">
                         <p>
-                            <span class="small text-muted text-uppercase">Facture</span><br />
-                            <strong>#{{ bill.number }}</strong>
+                            <span class="small text-muted text-uppercase">Facture: </span><strong>#{{ bill.number }}</strong>
                         </p>
                         <p>
-                            <small class="small text-muted text-uppercase">Date</small><br />
+                            <small class="small text-muted text-uppercase">Date: </small><br />
                             <strong>{{ bill.created_at|date:"d F Y" }}</strong>
                         </p>
 
@@ -75,13 +74,13 @@
         
                 <div class="row mt-5">
                     <div class="col-md-5">
-                        <p class="text-muted small">
+                        <p class="text-muted small text-left">
                             <strong>Note :</strong> Nous vous remercions pour votre confiance et restons à votre disposition pour toute autre demande.
                         </p>
                     </div>
-                    <div class="col-md-5">
-                        <div class="text-right mr-2">
-                            <p class="mb-2 h6">
+                    <div class="col-md-6">
+                        <div class="text-right">
+                            <p class="mb-2 h3">
                                 <span class="text-muted">Total : </span>
                                 <span>{{ bill.total_price }} $</span>
                             </p>
