@@ -104,6 +104,8 @@ def generate_bill_pdf(request, id):
     content.append(Spacer(1, 12))
     content.append(Paragraph(f'<strong>N° Facture:</strong> {bill.number}', style_normal))
     content.append(Paragraph(f'<strong>Client:</strong> {bill.customer_name}', style_normal))
+    content.append(Paragraph(f'<strong>Adresse:</strong> {bill.customer_address}', style_normal))
+    content.append(Paragraph(f'<strong>Téléphone:</strong> {bill.customer_phone}', style_normal))
     content.append(Spacer(1, 12))
     content.append(Paragraph(f'<strong>Cashier:</strong> {bill.compt}', style_normal))
     content.append(Paragraph(f'<strong>Date:</strong> {bill.created_at.date()}', style_normal))
@@ -111,7 +113,7 @@ def generate_bill_pdf(request, id):
     
     data = [['---', 'Qté', 'Prix_U', 'Prix_T']]  # Header row
     for item in billrows:
-        data.append([item.get_item_name(), str(item.quantity), str(item.unit_price()), str(item.total_price())])
+        data.append([item.get_item_name(), str(item.quantity), str(item.unit_price), str(item.total_price())])
 
     # Table style
     table_style = TableStyle([('BACKGROUND', (0, 0), (-1, 0), '#c0c0c0'),
@@ -133,7 +135,7 @@ def generate_bill_pdf(request, id):
     content.append(Spacer(1, 12))
     content.append(Paragraph(f'<strong>Total: {bill.total_price()} $</strong>', styles['Heading2']))
     content.append(Spacer(1, 12))
-    content.append(Paragraph(f'<strong>Type de paiement:</strong> {bill.payement_type}', style_normal))
+    content.append(Paragraph(f'<strong>Type de paiement:</strong> {bill.payment_type}', style_normal))
     content.append(Spacer(1, 12))
     content.append(Paragraph('<para align=center>Merci beaucoup de nous faire confiance !</para>', style_normal))
 
