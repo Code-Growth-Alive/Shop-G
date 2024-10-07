@@ -14,9 +14,15 @@
               <h2 class="h5 page-title"><small class="text-muted text-uppercase">Facture</small><br />#{{ bill.number }}</h2>
             </div>
             <div class="col-auto">
-              <a href="{% url 'generate_bill_pdf' bill.id %}" type="button" class="btn btn-secondary"><i class="fe fe-printer mr-2"></i>Imprimer</a>
-              <a href="{% url 'payment' bill.id %}" type="button" class="btn btn-primary"><i class="fe fe-dollar-sign mr-2"></i>Payer</a>
-              <a href="{% url 'delete_bill' bill.id %}" type="button" class="btn btn-danger"><i class="fe fe-trash-2 mr-2"></i>Supprimer</a>
+                <a href="{% url 'generate_bill_pdf' bill.id %}" type="button" class="btn btn-secondary">
+                  <i class="fe fe-printer mr-2"></i>Imprimer
+                </a>
+                <a href="#" data-toggle="modal" data-target="#paymentModal{{ bill.id }}" type="button" class="btn btn-primary">
+                  <i class="fe fe-dollar-sign mr-2"></i>Payer
+                </a>
+                <a href="#" data-toggle="modal" data-target="#deleteModal{{ bill.id }}" type="button" class="btn btn-danger">
+                  <i class="fe fe-trash-2 mr-2"></i>Supprimer
+                </a>
             </div>
           </div>
           <div class="card shadow"> 
@@ -116,23 +122,28 @@
                 </div>
               </div>
             </div>
-          </div>
+        </div>
     
           <!-- Delete Modal -->
-          <div class="modal fade" id="deleteModal{{ bill.id }}" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel" aria-hidden="true">
+        <div class="modal fade" id="deleteModal{{ bill.id }}" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel" aria-hidden="true">
             <div class="modal-dialog" role="document">
               <div class="modal-content">
                 <div class="modal-header">
-                  <h5 class="modal-title" id="deleteModalLabel">Confirmer la suppression</h5>
-                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                  </button>
+                    <h5 class="modal-title" id="deleteConfirmationLabel">Effacer</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
                 </div>
-                <div class="modal-body">
-                  Êtes-vous sûr de vouloir supprimer cette facture ?
+                <div class="modal-body row">
+                  <div class="col-2">
+                      <i class="fe fe-alert-octagon fe-32 text-danger"></i>
+                  </div>
+                  <div class="col-10">
+                    Êtes-vous sûr de vouloir supprimer {{ bill }} ?
+                  </div>
                 </div>
                 <div class="modal-footer">
-                  <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+                  <button type="button" class="btn btn-secondary" data-dismiss="modal">Non</button>
                   <a href="{% url 'delete_bill' bill.id %}" class="btn btn-danger">Supprimer</a>
                 </div>
               </div>
