@@ -4,10 +4,14 @@ register = template.Library()
 
 @register.simple_tag
 def status_color(state):
+    """
+    Returns the Bootstrap color class based on the payment state.
+    """
     if state == 'Impayée':
-        color = 'danger'
+        return 'danger'  # Red color for unpaid
     elif state == 'Cash':
-        color = 'success'
+        return 'success'  # Green color for cash payment
+    elif state == 'Électronique':
+        return 'info'  # Blue color for electronic payment
     else:
-        color = 'info'
-    return color
+        return 'secondary'  # Default color if state is not recognized
