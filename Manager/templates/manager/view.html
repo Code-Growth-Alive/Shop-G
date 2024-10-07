@@ -113,7 +113,7 @@
                   </button>
                 </div>
                 <div class="modal-body">
-                  <form method="post" action="{% url 'payment' bill.id %}">
+                  <form method="POST" action="{% url 'payment' bill.id %}">
                       {% csrf_token %}
                       {{ form.as_p }}
                       <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>

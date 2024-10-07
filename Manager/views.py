@@ -18,14 +18,13 @@ from reportlab.lib import colors
 def payment(request, id):
     bill = Bill.objects.get(id=id)
     if request.method == 'POST':
-        payment_form = PaymentForm(request.POST)
-        if payment_form.is_valid():
-            bill.validation = True
+        try:
+            payment = request.POST.get('payment')
+            bill.payment_type = payment
             bill.save()
-            return redirect('bill', id=bill.id)
-    else:
-        payment_form = PaymentForm()
-    return render(request, 'manager/view.html', {'payment_form': payment_form, 'bill': bill})
+        except:
+            pass
+    return redirect('bill', id=bill.id)
 
 @login_required(login_url="login")
 def delete_bill(request, id):
@@ -50,7 +49,8 @@ def one_bill(request, id):
     title = "Bill"
     bill = Bill.objects.get(id=id)
     billrows = BillRow.objects.filter(bill=bill)
-    context = {'bill':bill, 'billrows':billrows, 'title':title}
+    form = PaymentForm()
+    context = {'bill':bill, 'billrows':billrows, 'title':title, 'form':form}
     return render(request, 'manager/view.html', context)
 
 @login_required(login_url="login")
