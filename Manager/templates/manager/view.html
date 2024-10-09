@@ -156,7 +156,84 @@
         </div>
         {% elif title == 'New Bill' %}
         <div class="col-12">
-          It's me again !
+          <div class="row justify-content-center mt-3">
+              <div class="col-lg-9 mb-4">
+                  <div class="card shadow mb-4">
+                      <div class="card-header py-3">
+                          <h6 class="text-primary fw-bold m-0">Nouvelle facture</h6>
+                      </div>
+                      <div class="card-body">
+                          <form method="post" id="bill-form" class="form">
+                              {% csrf_token %}
+                              {{ bill_form.as_p }}
+                              <div id="bill-rows">
+                                  <h3>Item Rows</h3>
+                                  <div class="form-row bill-row">
+                                      <div class="form-group col-md-4">
+                                          <label for="id_items_0">Item</label>
+                                          <select name="items" class="form-control" id="id_items_0">
+                                              <option>Choisissez</option>
+                                              {% for product in items %}
+                                                <option value="{{ product.id }}">{{ product.name }}</option>
+                                              {% endfor %}
+                                          </select>
+                                      </div>
+                                      <div class="form-group col-md-4">
+                                          <label for="id_quantities_0">Quantité</label>
+                                          <input type="number" name="quantities" class="form-control" id="id_quantities_0">
+                                      </div>
+                                      <div class="form-group col-md-4">
+                                        <label for="id_unit_price_0">Prix unitaire</label>
+                                        <input type="number" name="price" class="form-control" id="id_unit_price_0">
+                                      </div>
+                                  </div>
+                              </div>
+
+                              <input type="hidden" name="bill_rows" id="bill-rows-input">
+                            
+                              <button type="button" class="btn btn-warning m-3" id="add-row">Ajouter Item</button>
+                              <button type="submit" class="btn btn-success m-3">Enregistrer</button>
+                              <a class="btn btn-primary" href="{% url 'bills' %}"><i class="fas fa-arrow-left"></i></a>
+                          </form>
+                      </div>
+                  </div>
+              </div>  
+          </div>
+
+          <script>
+              document.addEventListener('DOMContentLoaded', function() {
+                  document.getElementById('add-row').addEventListener('click', function() {
+                      var newRowNum = document.querySelectorAll('.bill-row').length;
+                      var rowHtml = `
+                          <div class="form-row bill-row">
+                              <div class="form-group col-md-6">
+                                  <label for="id_items_${newRowNum}">Item</label>
+                                  <select name="items" class="form-control" id="id_items_${newRowNum}">
+                                      {% for product in items %}
+                                        <option value="{{ product.id }}">{{ product.name }}</option>
+                                      {% endfor %}
+                                  </select>
+                              </div>
+                              <div class="form-group col-md-6">
+                                  <label for="id_quantities_${newRowNum}">Quantity</label>
+                                  <input type="number" name="quantities" class="form-control" id="id_quantities_${newRowNum}">
+                              </div>
+                          </div>
+                      `;
+                      document.getElementById('bill-rows').insertAdjacentHTML('beforeend', rowHtml);
+                  });
+                
+                  document.getElementById('bill-form').addEventListener('submit', function() {
+                      var rows = [];
+                      document.querySelectorAll('.bill-row').forEach(function(row) {
+                          var item = row.querySelector('[name="items"]').value;
+                          var quantity = row.querySelector('[name="quantities"]').value;
+                          rows.push({ item: item, quantity: quantity });
+                      });
+                      document.getElementById('bill-rows-input').value = JSON.stringify(rows);
+                  });
+              });
+          </script>
         </div>
         {% else %}
         <div class="col-12">
