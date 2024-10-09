@@ -71,7 +71,7 @@ def create_bill(request):
                     pass
                 else:
                     BillRow.objects.create(bill=bill, item=item, quantity=quantity)
-            return redirect('order', id=bill.id)
+            return redirect('bill', id=bill.id)
     else:
         bill_form = BillForm()
     return render(request, 'manager/view.html', {'bill_form': bill_form, 'items':items})
