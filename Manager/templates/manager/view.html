@@ -206,7 +206,7 @@
                       var newRowNum = document.querySelectorAll('.bill-row').length;
                       var rowHtml = `
                           <div class="form-row bill-row">
-                              <div class="form-group col-md-6">
+                              <div class="form-group col-md-4">
                                   <label for="id_items_${newRowNum}">Item</label>
                                   <select name="items" class="form-control" id="id_items_${newRowNum}">
                                       {% for product in items %}
@@ -214,7 +214,7 @@
                                       {% endfor %}
                                   </select>
                               </div>
-                              <div class="form-group col-md-6">
+                              <div class="form-group col-md-4">
                                   <label for="id_quantities_${newRowNum}">Quantity</label>
                                   <input type="number" name="quantities" class="form-control" id="id_quantities_${newRowNum}">
                               </div>

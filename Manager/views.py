@@ -56,7 +56,7 @@ def one_bill(request, id):
 @login_required(login_url="login")
 def create_bill(request):
     title = "New Bill"
-    items = Piece.objects.all()
+    items = Piece.objects.filter(qte__gt = 0)
     if request.method == 'POST':
         bill_form = BillForm(request.POST)
         if bill_form.is_valid():
@@ -68,14 +68,16 @@ def create_bill(request):
             for bill_row in bill_rows:
                 item = Piece.objects.get(id=int(bill_row.get('item')))
                 quantity = int(bill_row.get('quantity'))
+                unit_price = int(bill_row.get('unit_price'))
                 if item.qte < quantity:
                     pass
                 else:
-                    BillRow.objects.create(bill=bill, item=item, quantity=quantity)
+                    BillRow.objects.create(bill=bill, item=item, quantity=quantity, unit_price=unit_price)
             return redirect('bill', id=bill.id)
     else:
         bill_form = BillForm()
     return render(request, 'manager/view.html', {'bill_form': bill_form, 'items':items, 'title': title})
+
 
 def generate_bill_pdf(request, id):
     bill = Bill.objects.get(id=id)
