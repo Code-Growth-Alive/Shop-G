@@ -73,6 +73,7 @@ def create_bill(request):
                     pass
                 else:
                     BillRow.objects.create(bill=bill, item=item, quantity=quantity, unit_price=unit_price)
+                    item.remove_stock(qte=quantity)
             return redirect('bill', id=bill.id)
     else:
         bill_form = BillForm()
