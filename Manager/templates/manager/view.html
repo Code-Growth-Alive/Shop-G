@@ -104,25 +104,25 @@
 
         <!-- Payment Modal -->
         <div class="modal fade" id="paymentModal{{ bill.id }}" tabindex="-1" role="dialog" aria-labelledby="paymentModalLabel" aria-hidden="true">
-            <div class="modal-dialog" role="document">
+          <div class="modal-dialog" role="document">
               <div class="modal-content">
-                <div class="modal-header">
-                  <h5 class="modal-title" id="paymentModalLabel">Ajouter le paiement</h5>
-                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                  </button>
-                </div>
-                <div class="modal-body">
-                  <form method="POST" action="{% url 'payment' bill.id %}">
-                      {% csrf_token %}
-                      {{ form.as_p }}
-                      <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
-                      <button type="submit" class="btn btn-warning">Enregistrer</button>
-                  </form>
-                </div>
+                  <div class="modal-header">
+                      <h5 class="modal-title" id="paymentModalLabel">Ajouter le paiement</h5>
+                      <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                          <span aria-hidden="true">&times;</span>
+                      </button>
+                  </div>
+                  <div class="modal-body">
+                      <form method="POST" action="{% url 'payment' bill.id %}">
+                          {% csrf_token %}
+                          {{ form.as_p }}
+                          <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+                          <button type="submit" class="btn btn-warning">Enregistrer</button>
+                      </form>
+                  </div>
               </div>
-            </div>
-        </div>
+          </div>
+      </div>
     
           <!-- Delete Modal -->
         <div class="modal fade" id="deleteModal{{ bill.id }}" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel" aria-hidden="true">

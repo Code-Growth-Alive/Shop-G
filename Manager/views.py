@@ -1,6 +1,5 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
-from django.shortcuts import redirect
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 
@@ -16,14 +15,17 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, Tabl
 from reportlab.lib import colors
 
 def payment(request, id):
-    bill = Bill.objects.get(id=id)
+    bill = get_object_or_404(Bill, id=id)
     if request.method == 'POST':
-        try:
-            payment = request.POST.get('payment')
-            bill.payment_type = payment
+        form = PaymentForm(request.POST)
+        if form.is_valid():
+            payment_type = form.cleaned_data['payment_type']
+            bill.payment_type = payment_type
             bill.save()
-        except:
-            pass
+            return redirect('bill', id=bill.id)
+    else:
+        form = PaymentForm()
+    
     return redirect('bill', id=bill.id)
 
 @login_required(login_url="login")
