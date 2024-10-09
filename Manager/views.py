@@ -69,7 +69,7 @@ def create_bill(request):
                 item = Piece.objects.get(id=int(bill_row.get('item')))
                 quantity = int(bill_row.get('quantity'))
                 unit_price = int(bill_row.get('unit_price'))
-                if item.qte < quantity:
+                if item.qte <= quantity:
                     pass
                 else:
                     BillRow.objects.create(bill=bill, item=item, quantity=quantity, unit_price=unit_price)
