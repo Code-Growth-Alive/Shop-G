@@ -129,7 +129,8 @@ def generate_bill_pdf(request, id):
                               ('GRID', (0, 0), (-1, -1), 1, '#ffffff'),
                               ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
                               ('FONTNAME', (0, 1), (-1, -1), 'Helvetica'),
-                              ('GRID', (0, 0), (-1, 0), 1, '#000000')])
+                              ('GRID', (0, 0), (-1, 0), 1, '#000000'),
+                              ('FONTSIZE', (0, 0), (-1, -1), 8)])
 
     # Create table
     billrows_table = Table(data)
