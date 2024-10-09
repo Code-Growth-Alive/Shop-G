@@ -12,7 +12,6 @@ from io import BytesIO
 from reportlab.lib.units import mm
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
-from reportlab.lib import colors
 
 def payment(request, id):
     bill = get_object_or_404(Bill, id=id)

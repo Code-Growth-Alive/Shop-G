@@ -17,9 +17,11 @@
                 <a href="{% url 'generate_bill_pdf' bill.id %}" type="button" class="btn btn-secondary">
                   <i class="fe fe-printer mr-2"></i>Imprimer
                 </a>
+                {% if  bill.payment_type == 'Impayée' or bill.payment_type == None %}
                 <a href="#" data-toggle="modal" data-target="#paymentModal{{ bill.id }}" type="button" class="btn btn-primary">
                   <i class="fe fe-dollar-sign mr-2"></i>Payer
                 </a>
+                {% endif %}
                 <a href="#" data-toggle="modal" data-target="#deleteModal{{ bill.id }}" type="button" class="btn btn-danger">
                   <i class="fe fe-trash-2 mr-2"></i>Supprimer
                 </a>
