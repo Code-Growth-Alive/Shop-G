@@ -55,6 +55,7 @@ def one_bill(request, id):
 
 @login_required(login_url="login")
 def create_bill(request):
+    title = "New Bill"
     items = Piece.objects.all()
     if request.method == 'POST':
         bill_form = BillForm(request.POST)
@@ -74,7 +75,7 @@ def create_bill(request):
             return redirect('bill', id=bill.id)
     else:
         bill_form = BillForm()
-    return render(request, 'manager/view.html', {'bill_form': bill_form, 'items':items})
+    return render(request, 'manager/view.html', {'bill_form': bill_form, 'items':items, 'title': title})
 
 def generate_bill_pdf(request, id):
     bill = Bill.objects.get(id=id)
