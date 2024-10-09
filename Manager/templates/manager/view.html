@@ -115,7 +115,12 @@
                 <div class="modal-body">
                   <form method="POST" action="{% url 'payment' bill.id %}">
                       {% csrf_token %}
-                      {{ form.as_p }}
+                      <select class="custom-select md-5" id="custom-select">
+                        <option selected>Choisis ici le type de paiement</option>
+                        <option value="Impayée">Impayée</option>
+                        <option value="Cash">Cash</option>
+                        <option value="Électronique">Électronique</option>
+                      </select>
                       <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
                       <button type="submit" class="btn btn-warning">Enregistrer</button>
                   </form>
@@ -153,7 +158,7 @@
         <div class="col-12">
             <h2 class="h3 mb-3 page-title">Factures</h2>
             <div class="row mb-4 items-align-center">
-              <div class="col-md">
+              <div class="col-md-9">
                 <ul class="nav nav-pills justify-content-start">
                   <li class="nav-item">
                     <h6 class="nav-link bg-transparent pr-2 pl-0 text-muted md-0" href="#">Toutes 
@@ -176,6 +181,9 @@
                     </h6>
                   </li>
                 </ul>
+              </div>
+              <div class="col-md-3">
+                <a href="" class="btn btn-primary">Nouvelle facture</a>
               </div>
             </div>
             
