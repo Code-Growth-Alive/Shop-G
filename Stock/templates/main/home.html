@@ -124,7 +124,7 @@
           <div class="card-header">Factures émises par jour</h6>
           </div>
           <div class="card-body">
-            <canvas id="dailyBillsChart" height="200"></canvas>
+            <canvas id="dailyBillsChart" height="190"></canvas>
           </div>
         </div>
       </div>
@@ -192,7 +192,7 @@
                   datasets: [{
                       label: 'Factures par Jour',
                       data: data.bills_data,
-                      borderColor: 'rgba(75, 192, 192, 1)',
+                      borderColor: 'rgba(10, 75, 204, 0.8)',
                       fill: false
                   }]
               }
@@ -207,7 +207,7 @@
                   datasets: [{
                       label: 'Factures du Jour par Type de Paiement',
                       data: data.today_bills_data,
-                      backgroundColor: ['rgba(255, 99, 132, 0.2)', 'rgba(54, 162, 235, 0.2)', 'rgba(255, 206, 86, 0.2)']
+                      backgroundColor: ['rgba(239, 15, 15, 0.8)', 'rgba(239, 190, 15, 0.8)', 'rgba(0, 34, 100, 0.8)']
                   }]
               }
           });
@@ -221,8 +221,8 @@
                   datasets: [{
                       label: 'Factures par Mois',
                       data: data.months_data,
-                      backgroundColor: 'rgba(153, 102, 255, 0.2)',
-                      borderColor: 'rgba(153, 102, 255, 1)',
+                      backgroundColor: 'rgba(10, 75, 204, 0.8)',
+                      borderColor: 'rgba(10, 75, 204, 0.8)',
                       borderWidth: 1
                   }]
               }
