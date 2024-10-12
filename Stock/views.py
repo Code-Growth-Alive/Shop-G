@@ -14,6 +14,43 @@ from Manager.models import Bill
 def home(request):
     return render(request, 'main/home.html', {'title': 'Accueil'})
 
+def dashboard_data(request):
+    today = datetime.today().date()
+    last_week = today - timedelta(days=7)
+    
+    # Query data: total bills per day
+    bills = Bill.objects.filter(created_at__date__range=[last_week, today])
+    days = [last_week + timedelta(days=i) for i in range(8)]  # Last 7 days plus today
+    
+    bills_labels = [day.strftime("%Y-%m-%d") for day in days]
+    bills_data = [bills.filter(created_at__date=day).count() for day in days]
+
+    # Query data: total pieces per category
+    categories = Category.objects.all()
+    categories_labels = [cat.name for cat in categories]
+    categories_data = [Piece.objects.filter(category=cat).count() for cat in categories]
+    
+    # Query data: bills total price per day last 5 days
+    bills_total_price = [bills.filter(created_at__date=day).aggregate(total_price=models.Sum('total_price'))['total_price'] for day in days]
+    bills_total_price = [0 if price is None else price for price in bills_total_price]
+    bills_labels = [day.strftime("%m-%d") for day in days]
+    
+    # Query data: today bills type (Cash, Electronic, Unpaid)
+    today_bills = Bill.objects.filter(created_at__date=today)
+    today_bills_labels = ['Cash', 'Electronique', 'Impayée']
+    today_bills_data = [today_bills.filter(payment_type=type).count() for type in today_bills_labels]
+    
+    return JsonResponse({
+        'bills_labels': bills_labels,
+        'bills_data': bills_data,
+        'categories_labels': categories_labels,
+        'categories_data': categories_data,
+        'bills_total_price': bills_total_price,
+        'bills_labels': bills_labels,
+        'today_bills_labels': today_bills_labels,
+        'today_bills_data': today_bills_data,
+    })
+    
 # Category views
 def category_list(request):
     title = 'Liste des catégories'
