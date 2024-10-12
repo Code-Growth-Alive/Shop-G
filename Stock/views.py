@@ -1,6 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Piece, Category
 from .forms import PieceForm, CategoryForm
+from User.models import Notification
+
 from django.core.paginator import Paginator
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
@@ -37,11 +39,11 @@ def category_create(request):
         if request.method == 'POST':
             if form.is_valid():
                 category = form.save()
+                Notification.objects.create(message=_(f"A new category: {category} is created."), kind="success")
                 return redirect('category_detail', id=category.id) 
         else:
             form = CategoryForm()
     except Exception as e:
-        print(e)
         return render(request, 'category_form.html', {'form': form, 'error': e, 'title': title})
     
     return render(request, 'category_form.html', {'form': form, 'title': title})
