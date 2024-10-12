@@ -6,6 +6,7 @@ from django.core.paginator import Paginator
 from .models import Bill, BillRow
 from .forms import BillForm, PaymentForm
 from Stock.models import Piece
+from User.models import Notification
 
 import json
 from io import BytesIO
@@ -21,6 +22,7 @@ def payment(request, id):
             payment_type = form.cleaned_data['payment_type']
             bill.payment_type = payment_type
             bill.save()
+            
             return redirect('bill', id=bill.id)
     else:
         form = PaymentForm()

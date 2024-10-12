@@ -18,7 +18,7 @@ class User(AbstractUser):
     def __str__(self):
         return self.username
     
-class Notifications(models.Model):
+class Notification(models.Model):
     message = models.TextField()
     kind = models.CharField(max_length=20, choices=[("info", "info"), ("warning", "warning"), ("error", "error"), ("success", "success")])
     created_at = models.DateTimeField(auto_now_add=True)
@@ -30,3 +30,5 @@ class Notifications(models.Model):
     def read(self):
         self.state = True
         self.save()
+
+    
