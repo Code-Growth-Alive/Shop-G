@@ -4,6 +4,7 @@ from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.translation import gettext_lazy as _
 from datetime import datetime, timedelta
+from django.db import models
 
 from .models import Piece, Category
 from .forms import PieceForm, CategoryForm
