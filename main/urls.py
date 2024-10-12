@@ -10,6 +10,7 @@ urlpatterns = [
     path('stock/', include('Stock.urls')),
     path("manager/", include('Manager.urls')),
     path('error', error, name='error'),
+    path('user/', include('User.urls')),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
