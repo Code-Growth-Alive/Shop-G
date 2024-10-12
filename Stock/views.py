@@ -19,9 +19,9 @@ def home(request):
 def dashboard_data(request):
     today = datetime.today().date()
     first_day_of_year = today.replace(month=1, day=1)
-    last_week = today - timedelta(days=7)
+    last_week = today - timedelta(days=6)
     
-    # Query data: total bills per day for the last 7 days + today
+    # Query data: total bills per day for the last 6 days + today
     bills = Bill.objects.filter(created_at__date__range=[last_week, today])
     days = [last_week + timedelta(days=i) for i in range(7)]  # Last 6 days + today
     
