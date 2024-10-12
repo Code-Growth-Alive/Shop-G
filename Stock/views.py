@@ -1,11 +1,13 @@
 from django.shortcuts import render, redirect, get_object_or_404
+from django.core.paginator import Paginator
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+from django.utils.translation import gettext_lazy as _
+
 from .models import Piece, Category
 from .forms import PieceForm, CategoryForm
 from User.models import Notification
 
-from django.core.paginator import Paginator
-from django.http import JsonResponse
-from django.views.decorators.csrf import csrf_exempt
 
 def home(request):
     return render(request, 'main/home.html', {'title': 'Accueil'})
@@ -141,7 +143,7 @@ def add_stock(request, id):
         piece = get_object_or_404(Piece, id=id)
         qte = int(request.POST.get('qte', 0))  
         piece.add_stock(qte=qte)
-        Notification.objects.create(message=_(f"The stock of {piece} has been added"), kind="success")  
+        Notification.objects.create(message=_(f"The stock of {piece} has been added"), kind="info")  
         return redirect('piece_detail', id=id)
 
 def remove_stock(request, id):
