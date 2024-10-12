@@ -56,11 +56,11 @@ def category_update(request, id):
         if request.method == 'POST':
             if form.is_valid():
                 category = form.save()
+                Notification.objects.create(message=_(f"This: {category} is updated."), kind="success")
                 return redirect('category_detail', id=category.id)
         else:
             form = CategoryForm(instance=category)
     except Exception as e:
-        print(e)
         return render(request, 'category_form.html', {'form': form, 'error': e, 'title': title})
     
     return render(request, 'category_form.html', {'form': form, 'title': title})
