@@ -3,10 +3,12 @@ from django.core.paginator import Paginator
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.translation import gettext_lazy as _
+from datetime import datetime, timedelta
 
 from .models import Piece, Category
 from .forms import PieceForm, CategoryForm
 from User.models import Notification
+from Manager.models import Bill
 
 
 def home(request):
@@ -181,3 +183,25 @@ def inventaire(request):
 def error(request):
     title = 'Erreur'
     return render(request, 'error/404.html', {'title': title})
+
+
+def get_chart_data(request):
+    # For example, retrieve bills from the past 7 days
+    today = datetime.today().date()
+    last_week = today - timedelta(days=7)
+    
+    # Query data: total bills per day
+    bills = Bill.objects.filter(created_at__date__range=[last_week, today])
+    days = [last_week + timedelta(days=i) for i in range(8)]  # Last 7 days plus today
+    
+    labels = [day.strftime("%Y-%m-%d") for day in days]
+    data = [bills.filter(created_at__date=day).count() for day in days]
+
+    # Return the data as JSON for Chart.js
+    return JsonResponse({
+        'labels': labels,
+        'data': data,
+    })
+
+def chart_page(request):
+    return render(request, 'main/chart.html')
