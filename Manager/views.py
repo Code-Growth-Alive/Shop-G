@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
+from django.utils.translation import gettext_lazy as _
 
 from .models import Bill, BillRow
 from .forms import BillForm, PaymentForm
@@ -22,7 +23,7 @@ def payment(request, id):
             payment_type = form.cleaned_data['payment_type']
             bill.payment_type = payment_type
             bill.save()
-            
+            Notification.objects.create(message=_(f"Payment for bill {bill.number} has been made"), kind="success")
             return redirect('bill', id=bill.id)
     else:
         form = PaymentForm()
@@ -33,6 +34,7 @@ def payment(request, id):
 def delete_bill(request, id):
     obj = Bill.objects.all().get(id=id)
     obj.delete()
+    Notification.objects.create(message=_(f"Bill {obj.number} has been deleted"), kind="error")
     return redirect('bills')
 
 def all_bills(request):
