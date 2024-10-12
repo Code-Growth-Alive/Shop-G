@@ -33,8 +33,8 @@ def payment(request, id):
 @login_required(login_url="login")
 def delete_bill(request, id):
     obj = Bill.objects.all().get(id=id)
-    obj.delete()
     Notification.objects.create(message=_(f"Bill {obj.number} has been deleted"), kind="error")
+    obj.delete()
     return redirect('bills')
 
 def all_bills(request):

@@ -67,6 +67,7 @@ def category_update(request, id):
 
 def category_delete(request, id):
     category = Category.objects.get(id=id)
+    Notification.objects.create(message=_(f"Category {category} has been deleted"), kind="error")
     category.delete()
     return redirect('category_list')
 
@@ -107,7 +108,8 @@ def piece_create(request):
     if request.method == 'POST':
         form = PieceForm(request.POST, request.FILES)
         if form.is_valid():
-            form.save()
+            piece = form.save()
+            Notification.objects.create(message=_(f"The bill: {piece} is created."), kind="success")
 
     return redirect('inventaire')
 
