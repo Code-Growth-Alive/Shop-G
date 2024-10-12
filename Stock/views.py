@@ -23,7 +23,7 @@ def dashboard_data(request):
     
     # Query data: total bills per day for the last 7 days + today
     bills = Bill.objects.filter(created_at__date__range=[last_week, today])
-    days = [last_week + timedelta(days=i) for i in range(8)]  # Last 7 days + today
+    days = [last_week + timedelta(days=i) for i in range(7)]  # Last 6 days + today
     
     bills_labels = [day.strftime("%Y-%m-%d") for day in days]
     bills_data = [bills.filter(created_at__date=day).count() for day in days]
