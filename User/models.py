@@ -17,3 +17,16 @@ class User(AbstractUser):
     
     def __str__(self):
         return self.username
+    
+class Notifications(models.Model):
+    message = models.TextField()
+    kind = models.CharField(max_length=20, choices=[("info", "info"), ("warning", "warning"), ("error", "error"), ("success", "success")])
+    created_at = models.DateTimeField(auto_now_add=True)
+    state = models.BooleanField(default=False)
+    
+    def __str__(self):
+        return f"{self.kind} - {self.created_at}"
+    
+    def read(self):
+        self.state = True
+        self.save()
