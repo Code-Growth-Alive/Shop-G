@@ -17,6 +17,5 @@ urlpatterns = [
     path('categories/update/<int:id>/', category_update, name='category_update'),
     path('categories/delete/<int:id>/', category_delete, name='category_delete'),
     path('inventaire/', inventaire, name='inventaire'),
-    path('chart-data/', get_chart_data, name='get_chart_data'),
-    path('chart/', chart_page, name='chart_page'),
+    path('data/', dashboard_data, name='dashboard_data'),
 ]

@@ -4,7 +4,7 @@
 <main role="main" class="main-content">
   <div class="container-fluid">
     
-    <!-- Header -->
+    <!-- En-tête -->
     <div class="row justify-content-center">
       <div class="col-12">
         <div class="row m-3">
@@ -13,7 +13,7 @@
       </div>
     </div>
 
-    <!-- Key Stats Section -->
+    <!-- Section des Statistiques Clés -->
     <div class="row">
       <div class="col-md-6 col-xl-3 mb-4">
         <div class="card shadow border-0">
@@ -92,7 +92,7 @@
       </div>
     </div>
 
-    <!-- Charts Section -->
+    <!-- Section des Graphiques -->
     <div class="row my-4">
       <div class="col-md-12">
         <div class="card shadow border-0">
@@ -100,13 +100,13 @@
             <h5 class="card-title mb-0">Graphique des Ventes (Mensuelles)</h5>
           </div>
           <div class="card-body">
-            <canvas id="monthlySalesChart" height="150"></canvas>
+            <canvas id="monthlyBillsChart" height="150"></canvas>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Additional Charts Widgets -->
+    <!-- Widgets Graphiques Supplémentaires -->
     <div class="row">
       <div class="col-md-4">
         <div class="card shadow mb-4">
@@ -114,7 +114,7 @@
             <h6 class="card-title">Graphique Donut - Factures par Type</h6>
           </div>
           <div class="card-body">
-            <canvas id="donutChartWidget" height="200"></canvas>
+            <canvas id="todayBillsChart" height="200"></canvas>
           </div>
         </div>
       </div>
@@ -125,7 +125,7 @@
             <h6 class="card-title">Progression des Coûts et Revenus</h6>
           </div>
           <div class="card-body">
-            <canvas id="radialBarChart" height="200"></canvas>
+            <canvas id="dailyBillsChart" height="200"></canvas>
           </div>
         </div>
       </div>
@@ -136,13 +136,13 @@
             <h6 class="card-title">Graphique Linéaire - Performances Journalières</h6>
           </div>
           <div class="card-body">
-            <canvas id="lineChartWidget" height="200"></canvas>
+            <canvas id="currentMonthBillsChart" height="200"></canvas>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Latest Orders Table -->
+    <!-- Tableau des Dernières Commandes -->
     <div class="row">
       <div class="col-md-12">
         <div class="card shadow mb-4">
@@ -178,7 +178,7 @@
                     <button class="btn btn-sm btn-info">Détails</button>
                   </td>
                 </tr>
-                <!-- Add more rows as needed -->
+                <!-- Ajouter plus de lignes si nécessaire -->
               </tbody>
             </table>
           </div>
@@ -190,71 +190,69 @@
 </main>
 {% endblock %}
 
-<!-- Include Chart.js and Setup the Charts -->
 <script>
-  // Monthly Sales Chart
-  var ctx = document.getElementById('monthlySalesChart').getContext('2d');
-  var monthlySalesChart = new Chart(ctx, {
-      type: 'bar',
-      data: {
-          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-          datasets: [{
-              label: 'Ventes en USD',
-              data: [1200, 1500, 1800, 2000, 2100, 2200, 1900, 2300, 2500, 2600, 2700, 3000],
-              backgroundColor: 'rgba(54, 162, 235, 0.5)',
-              borderColor: 'rgba(54, 162, 235, 1)',
-              borderWidth: 1
-          }]
-      },
-      options: {
-          scales: {
-              y: {
-                  beginAtZero: true
+  fetch("{% url 'dashboard_data' %}")
+      .then(response => response.json())
+      .then(data => {
+          // Graphique des factures quotidiennes
+          var dailyCtx = document.getElementById('dailyBillsChart').getContext('2d');
+          new Chart(dailyCtx, {
+              type: 'line',
+              data: {
+                  labels: data.bills_labels,
+                  datasets: [{
+                      label: 'Factures par Jour',
+                      data: data.bills_data,
+                      borderColor: 'rgba(75, 192, 192, 1)',
+                      fill: false
+                  }]
               }
-          }
-      }
-  });
+          });
 
-  // Donut Chart
-  var ctx = document.getElementById('donutChartWidget').getContext('2d');
-  var donutChartWidget = new Chart(ctx, {
-      type: 'doughnut',
-      data: {
-          labels: ['Cash', 'Électronique', 'Impayée'],
-          datasets: [{
-              data: [55, 25, 20],
-              backgroundColor: ['#4BC0C0', '#FF6384', '#FFCE56'],
-              hoverBackgroundColor: ['#36A2EB', '#FF6384', '#FFCE56']
-          }]
-      }
-  });
+          // Graphique des factures du jour par type de paiement
+          var todayCtx = document.getElementById('todayBillsChart').getContext('2d');
+          new Chart(todayCtx, {
+              type: 'doughnut',
+              data: {
+                  labels: data.today_bills_labels,
+                  datasets: [{
+                      label: 'Factures du Jour par Type de Paiement',
+                      data: data.today_bills_data,
+                      backgroundColor: ['rgba(255, 99, 132, 0.2)', 'rgba(54, 162, 235, 0.2)', 'rgba(255, 206, 86, 0.2)']
+                  }]
+              }
+          });
 
-  // Radial Bar Chart
-  var ctx = document.getElementById('radialBarChart').getContext('2d');
-  var radialBarChart = new Chart(ctx, {
-      type: 'bar',
-      data: {
-          labels: ['Revenu', 'Coût'],
-          datasets: [{
-              label: 'Montant (USD)',
-              data: [3000, 1500],
-              backgroundColor: ['#36A2EB', '#FF6384']
-          }]
-      }
-  });
+          // Graphique des factures mensuelles
+          var monthlyCtx = document.getElementById('monthlyBillsChart').getContext('2d');
+          new Chart(monthlyCtx, {
+              type: 'bar',
+              data: {
+                  labels: data.months_labels,
+                  datasets: [{
+                      label: 'Factures par Mois',
+                      data: data.months_data,
+                      backgroundColor: 'rgba(153, 102, 255, 0.2)',
+                      borderColor: 'rgba(153, 102, 255, 1)',
+                      borderWidth: 1
+                  }]
+              }
+          });
 
-  // Line Chart - Daily Performance
-  var ctx = document.getElementById('lineChartWidget').getContext('2d');
-  var lineChartWidget = new Chart(ctx, {
-      type: 'line',
-      data: {
-          labels: ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5'],
-          datasets: [{
-              label: 'Performance',
-              data: [10, 15, 13, 18, 14],
-              fill: false,
-              borderColor: '#36A2EB'
-          }]
-      }
-  });
+          // Graphique des factures du mois en cours par type de paiement
+          var monthBillsCtx = document.getElementById('currentMonthBillsChart').getContext('2d');
+          new Chart(monthBillsCtx, {
+              type: 'bar',
+              data: {
+                  labels: data.current_month_labels,
+                  datasets: [{
+                      label: 'Factures du Mois en Cours',
+                      data: data.current_month_data,
+                      backgroundColor: 'rgba(255, 159, 64, 0.2)',
+                      borderColor: 'rgba(255, 159, 64, 1)',
+                      borderWidth: 1
+                  }]
+              }
+          });
+      });
 </script>

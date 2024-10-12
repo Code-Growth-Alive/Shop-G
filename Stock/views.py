@@ -4,7 +4,7 @@ from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.translation import gettext_lazy as _
 from datetime import datetime, timedelta
-from django.db import models
+from django.db.models import Count, Sum
 
 from .models import Piece, Category
 from .forms import PieceForm, CategoryForm
@@ -15,13 +15,15 @@ from Manager.models import Bill
 def home(request):
     return render(request, 'main/home.html', {'title': 'Accueil'})
 
+
 def dashboard_data(request):
     today = datetime.today().date()
+    first_day_of_year = today.replace(month=1, day=1)
     last_week = today - timedelta(days=7)
     
-    # Query data: total bills per day
+    # Query data: total bills per day for the last 7 days + today
     bills = Bill.objects.filter(created_at__date__range=[last_week, today])
-    days = [last_week + timedelta(days=i) for i in range(8)]  # Last 7 days plus today
+    days = [last_week + timedelta(days=i) for i in range(8)]  # Last 7 days + today
     
     bills_labels = [day.strftime("%Y-%m-%d") for day in days]
     bills_data = [bills.filter(created_at__date=day).count() for day in days]
@@ -31,27 +33,45 @@ def dashboard_data(request):
     categories_labels = [cat.name for cat in categories]
     categories_data = [Piece.objects.filter(category=cat).count() for cat in categories]
     
-    # Query data: bills total price per day last 5 days
-    bills_total_price = [bills.filter(created_at__date=day).aggregate(total_price=models.Sum('total_price'))['total_price'] for day in days]
-    bills_total_price = [0 if price is None else price for price in bills_total_price]
-    bills_labels = [day.strftime("%m-%d") for day in days]
+    # Query data: total price per bill (calculated from BillRow)
+    bills_total_price = []
+    for day in days:
+        total_price = Bill.objects.filter(created_at__date=day).annotate(
+            total_price=Sum('billrow_set__unit_price')
+        ).aggregate(total_day_price=Sum('total_price'))['total_day_price'] or 0
+        bills_total_price.append(total_price)
     
-    # Query data: today bills type (Cash, Electronic, Unpaid)
+    # Today's bills per payment type
     today_bills = Bill.objects.filter(created_at__date=today)
-    today_bills_labels = ['Cash', 'Electronique', 'Impayée']
-    today_bills_data = [today_bills.filter(payment_type=type).count() for type in today_bills_labels]
-    
+    payment_choices = dict(Bill._meta.get_field('payment_type').choices)  # Get payment choices
+    today_bills_labels = list(payment_choices.values())  # ['Cash', 'Électronique', 'Impayée']
+    today_bills_data = [today_bills.filter(payment_type=type).count() for type in payment_choices.keys()]
+
+    # Bills per month for the current year
+    monthly_bills = Bill.objects.filter(created_at__gte=first_day_of_year).values('created_at__month').annotate(count=Count('id')).order_by('created_at__month')
+    months_labels = [datetime(2024, m['created_at__month'], 1).strftime('%B') for m in monthly_bills]
+    months_data = [m['count'] for m in monthly_bills]
+
+    # Current month's bills per payment type (additional chart)
+    current_month = today.month
+    current_month_bills = Bill.objects.filter(created_at__month=current_month)
+    month_bills_data = [current_month_bills.filter(payment_type=type).count() for type in payment_choices.keys()]
+
     return JsonResponse({
         'bills_labels': bills_labels,
         'bills_data': bills_data,
         'categories_labels': categories_labels,
         'categories_data': categories_data,
         'bills_total_price': bills_total_price,
-        'bills_labels': bills_labels,
         'today_bills_labels': today_bills_labels,
         'today_bills_data': today_bills_data,
+        'months_labels': months_labels,  # Monthly chart labels
+        'months_data': months_data,  # Monthly chart data
+        'month_bills_labels': today_bills_labels,  # Same labels for the additional chart
+        'month_bills_data': month_bills_data,  # Current month's bills per payment type
     })
-    
+
+  
 # Category views
 def category_list(request):
     title = 'Liste des catégories'
