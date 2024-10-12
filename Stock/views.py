@@ -13,6 +13,7 @@ from Manager.models import Bill
 
 
 def home(request):
+    
     return render(request, 'main/home.html', {'title': 'Accueil'})
 
 
@@ -49,8 +50,8 @@ def dashboard_data(request):
 
     # Bills per month for the current year
     monthly_bills = Bill.objects.filter(created_at__gte=first_day_of_year).values('created_at__month').annotate(count=Count('id')).order_by('created_at__month')
-    months_labels = [datetime(2024, m['created_at__month'], 1).strftime('%B') for m in monthly_bills]
-    months_data = [m['count'] for m in monthly_bills]
+    months_labels = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre']
+    months_data = [monthly_bills.filter(created_at__month=month).first()['count'] if (monthly_bills.filter(created_at__month=month).exists()) else 0 for month in range(1, 13)]
 
     # Current month's bills per payment type (additional chart)
     current_month = today.month
