@@ -75,10 +75,12 @@ def create_bill(request):
                 quantity = int(bill_row.get('quantity'))
                 unit_price = int(bill_row.get('unit_price'))
                 if item.qte <= quantity:
+                    Notification.objects.create(message=_(f"Stock for {item.name} is not enough. Even if the item is need."), kind="warning")
                     pass
                 else:
                     BillRow.objects.create(bill=bill, item=item, quantity=quantity, unit_price=unit_price)
                     item.remove_stock(qte=quantity)
+            Notification.objects.create(message=_(f"The bill: {bill.number} is created."), kind="success")
             return redirect('bill', id=bill.id)
     else:
         bill_form = BillForm()
