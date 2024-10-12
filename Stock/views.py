@@ -109,7 +109,7 @@ def piece_create(request):
         form = PieceForm(request.POST, request.FILES)
         if form.is_valid():
             piece = form.save()
-            Notification.objects.create(message=_(f"The bill: {piece} is created."), kind="success")
+            Notification.objects.create(message=_(f"The item: {piece} is created."), kind="success")
 
     return redirect('inventaire')
 
@@ -121,31 +121,34 @@ def piece_update(request, id):
         if request.method == 'POST':
             if form.is_valid():
                 piece = form.save()
+                Notification.objects.create(message=_(f"The item: {piece} is updated."), kind="success")
                 return redirect('piece_detail', id=piece.id)
         else:
             form = PieceForm(instance=piece)
     except Exception as e:
-        print(e)
         return render(request, 'piece_form.html', {'form': form, 'error': e, 'title': title})
     
     return render(request, 'piece_form.html', {'form': form, 'title': title})
 
 def piece_delete(request, id):
     piece = Piece.objects.get(id=id)
-    # piece.delete()
-    print('it delete')
+    Notification.objects.create(message=_(f"The item: {piece} has been deleted"), kind="error")
+    piece.delete()
     return redirect('piece_list')
 
 def add_stock(request, id):
     if request.method == 'POST':
         piece = get_object_or_404(Piece, id=id)
         qte = int(request.POST.get('qte', 0))  
-        piece.add_stock(qte=qte)  
+        piece.add_stock(qte=qte)
+        Notification.objects.create(message=_(f"The stock of {piece} has been added"), kind="success")  
         return redirect('piece_detail', id=id)
 
 def remove_stock(request, id):
     piece = Piece.objects.get(id=id)
     piece.remove_stock()
+    if piece.qte < 5:
+        Notification.objects.create(message=_(f"The stock of {piece} has become low. You need to increase the stock."), kind="warning")
     return redirect('piece_detail', id=id)
 
 def add_category_piece(request, id):
@@ -155,6 +158,7 @@ def add_category_piece(request, id):
     except:
         category = None
     piece.add_category(category)
+    Notification.objects.create(message=_(f"The item {piece} has been added to the category: {category}"), kind="success") 
     return redirect('piece_detail', id=id)
 
 def inventaire(request):
