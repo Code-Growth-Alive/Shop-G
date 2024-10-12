@@ -74,7 +74,7 @@ def create_bill(request):
                 item = Piece.objects.get(id=int(bill_row.get('item')))
                 quantity = int(bill_row.get('quantity'))
                 unit_price = int(bill_row.get('unit_price'))
-                if item.qte <= quantity:
+                if item.qte < quantity:
                     Notification.objects.create(message=_(f"Stock for {item.name} is not enough. Even if the item is need."), kind="warning")
                     pass
                 else:
