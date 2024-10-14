@@ -1,0 +1,63 @@
+{% include 'main/base.html' %}
+
+{% block content %}
+
+<main role="main" class="main-content">
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-12">
+                <div class="row align-items-center my-4">
+                    <div class="col">
+                        <h2 class="h3 mb-0 page-title">Historique des Notifications</h2>
+                    </div>
+                </div>
+                <div class="row">
+                    {% for notification in nots %}
+                    <div class="col-md-4">
+                        <div class="card shadow mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    {{ notification.kind|title }} Notification
+                                </h5>
+                                <p class="card-text">{{ notification.message }}</p>
+                                <small class="text-muted">Reçue le {{ notification.created_at|date:"d M Y H:i" }}</small>
+                            </div>
+                            <div class="card-footer">
+                                {% if notification.state %}
+                                <span class="badge badge-success">Lue</span>
+                                {% else %}
+                                <span class="badge badge-warning">Non lue</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12">
+                        <p class="text-center">Aucune notification disponible.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+                <!-- Pagination -->
+                <nav aria-label="Pagination">
+                    <ul class="pagination justify-content-end">
+                        {% if nots.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ nots.previous_page_number }}">Précédent</a>
+                        </li>
+                        {% endif %}
+                        <li class="page-item active">
+                            <a class="page-link" href="?page={{ nots.number }}">{{ nots.number }}</a>
+                        </li>
+                        {% if nots.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ nots.next_page_number }}">Suivant</a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            </div> <!-- .col-12 -->
+        </div> <!-- .row -->
+    </div> <!-- .container-fluid -->
+</main>
+
+{% endblock %}

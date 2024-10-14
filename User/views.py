@@ -58,9 +58,10 @@ def cloturer_journee(request):
     return HttpResponse("Rapport journalier envoyé avec succès !")
 
 def historique(request):
+    title = "Historique"
     nots_data = Notification.objects.all()
     paginator = Paginator(nots_data, 10)
     page_number = request.GET.get('page')
     nots = paginator.get_page(page_number)
     
-    return render(request, 'user/historique.html', {'nots': nots})
+    return render(request, 'user/historique.html', {'nots': nots, 'title': title})
