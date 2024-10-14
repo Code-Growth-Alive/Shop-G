@@ -56,9 +56,11 @@
                             <a class="page-link" href="?page={{ nots.previous_page_number }}">Précédent</a>
                         </li>
                         {% endif %}
-                        <li class="page-item active">
-                            <a class="page-link" href="?page={{ nots.number }}">{{ nots.number }}</a>
+                        {% for num in nots.paginator.page_range %}
+                        <li class="page-item {% if nots.number == num %}active{% endif %}">
+                            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
                         </li>
+                        {% endfor %}
                         {% if nots.has_next %}
                         <li class="page-item">
                             <a class="page-link" href="?page={{ nots.next_page_number }}">Suivant</a>
