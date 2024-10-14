@@ -31,4 +31,5 @@ class Notification(models.Model):
         self.state = True
         self.save()
 
-    
+    class Meta:
+        ordering = ['-created_at']

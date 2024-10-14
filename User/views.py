@@ -1,6 +1,8 @@
 from django.shortcuts import render
 from django.http import HttpResponse
 from django.core.mail import EmailMessage
+from django.core.paginator import Paginator
+
 from Manager.models import Bill
 from User.models import Notification
 from datetime import datetime
@@ -54,3 +56,11 @@ def cloturer_journee(request):
     email.send()
     
     return HttpResponse("Rapport journalier envoyé avec succès !")
+
+def historique(request):
+    nots_data = Notification.objects.all()
+    paginator = Paginator(nots_data, 10)
+    page_number = request.GET.get('page')
+    nots = paginator.get_page(page_number)
+    
+    return render(request, 'user/historique.html', {'nots': nots})
