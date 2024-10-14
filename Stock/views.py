@@ -55,6 +55,8 @@ def home(request):
     sign_bills = False
     if daily_bills_count > yesterday_bills_count:
         sign_bills = True
+    
+    stock_pieces = Piece.objects.all().count()
         
     
     return render(request, 'main/home.html', {
@@ -65,6 +67,7 @@ def home(request):
         'daily_difference': daily_difference,
         'daily_bills_count': daily_bills_count,
         'sign_bills': sign_bills,
+        'stock_pieces': stock_pieces,
     })
     
 def dashboard_data(request):
