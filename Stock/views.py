@@ -4,7 +4,8 @@ from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.translation import gettext_lazy as _
 from datetime import datetime, timedelta
-from django.db.models import Count, Sum
+from django.db.models import Count, Sum, F
+from django.utils import timezone
 
 from .models import Piece, Category
 from .forms import PieceForm, CategoryForm
@@ -13,12 +14,43 @@ from Manager.models import Bill
 
 
 def home(request):
+    today = timezone.now().date()
+    this_year = today.year
+    this_month = today.month
+
+    if this_month == 1:
+        last_month = 12
+        last_month_year = this_year - 1
+    else:
+        last_month = this_month - 1
+        last_month_year = this_year
+
+    monthly_bills = Bill.objects.filter(created_at__year=this_year, created_at__month=this_month)
+    last_month_bills = Bill.objects.filter(created_at__year=last_month_year, created_at__month=last_month)
+
+    monthly_amount = monthly_bills.annotate(total_price=Sum(F('billrow_set__quantity') * F('billrow_set__unit_price'))).aggregate(Sum('total_price'))['total_price__sum'] or 0
+    last_month_amount = last_month_bills.annotate(total_price=Sum(F('billrow_set__quantity') * F('billrow_set__unit_price'))).aggregate(Sum('total_price'))['total_price__sum'] or 0
+
+    difference_percentage_amount = 0
+    if last_month_amount > 0:
+        difference_percentage_amount = ((monthly_amount - last_month_amount) / last_month_amount) * 100
+    else:
+        difference_percentage_amount = 100
+        
+    daily_bills = Bill.objects.filter(created_at__date=today)
+    yesterday_bills = Bill.objects.filter(created_at__year=this_year, created_at__month=this_month, created_at__day=(today.day - 1))    
     
-    return render(request, 'main/home.html', {'title': 'Accueil'})
-
-
+    daily_amount = daily_bills.annotate(total_price=Sum(F('billrow_set__quantity') * F('billrow_set__unit_price'))).aggregate(Sum('total_price'))['total_price__sum'] or 0
+    yesterday_amount =0
+    
+    return render(request, 'main/home.html', {
+        'title': 'Accueil',
+        'monthly_amount': monthly_amount,
+        'difference_percentage_amount': difference_percentage_amount
+    })
+    
 def dashboard_data(request):
-    today = datetime.today().date()
+    today = timezone.now().date()
     first_day_of_year = today.replace(month=1, day=1)
     last_week = today - timedelta(days=6)
     

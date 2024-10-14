@@ -25,9 +25,13 @@
                 </span>
               </div>
               <div class="col pr-0">
-                <p class="small text-muted mb-0">Ventes Mensuelles</p>
-                <span class="h3 mb-0">1250$</span>
-                <span class="small text-muted">+5.5%</span>
+                <p class="small  mb-0">Ventes Mensuelles</p>
+                <span class="h3 mb-0">{{monthly_amount}}$</span>
+                {% if difference_percentage_amount >= 0 %}
+                  <span class="small text-success">+ {{difference_percentage_amount}}%</span>
+                {% else %}
+                  <span class="small text-danger">- {{difference_percentage_amount}}%</span>
+                {% endif %}
               </div>
             </div>
           </div>
@@ -44,7 +48,7 @@
                 </span>
               </div>
               <div class="col pr-0">
-                <p class="small text-muted mb-0">Commandes</p>
+                <p class="small mb-0">Ventes journalières</p>
                 <span class="h3 mb-0">1,869</span>
                 <span class="small text-success">+16.5%</span>
               </div>
@@ -63,7 +67,7 @@
                 </span>
               </div>
               <div class="col">
-                <p class="small text-muted mb-0">Factures</p>
+                <p class="small mb-0">Factures Aujourd'hui</p>
                 <span class="h3 mb-0">1,869</span>
                 <span class="small text-success">+16.5%</span>
               </div>
@@ -84,7 +88,6 @@
               <div class="col">
                 <p class="small text-muted mb-0">Pièces en Stock</p>
                 <span class="h3 mb-0">1,869</span>
-                <span class="small text-success">+16.5%</span>
               </div>
             </div>
           </div>
