@@ -40,20 +40,23 @@
                             <i class="fe fe-sun fe-16"></i>
                         </a>
                     </li>
+                    {% if request.user.role == 'Admin' %}
                     <li class="nav-item nav-notif">
                         <a class="nav-link text-muted my-2" href="./#" data-toggle="modal" data-target=".modal-notif">
                             <span class="fe fe-bell fe-16"></span>
                             <span class="dot dot-md bg-danger"></span>
                         </a>
                     </li>
+                    {% endif %}
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle text-muted pr-0 my-2" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                           <span class="fe fe-user fe-16"></span>
                         </a>
                         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
                             <a class="dropdown-item" href="{% url 'error' %}">Profile</a>
-                            <a class="dropdown-item" href="{% url 'error' %}">Settings</a>
+                            {% if request.user.role == 'Admin' %}
                             <a class="dropdown-item" href="{% url 'error' %}">Activities</a>
+                            {% endif %}
                         </div>
                     </li>
                 </ul>
@@ -88,6 +91,7 @@
                             <a class="nav-link" href="{% url 'bills' %}"> <i class="fe fe-file-text fe-16"></i> <span class="ml-3 item-text">Facturation</span></a>
                         </li>
                     </ul>
+                    {% if request.user.role == 'Admin' %}
                     <p class="text-muted nav-heading mt-4 mb-1">
                         <span>Admin</span>
                     </p>
@@ -102,6 +106,7 @@
                           <a class="nav-link" href="{% url 'error' %}"> <i class="fe fe-list fe-16"></i> <span class="ml-3 item-text">Historique</span></a>
                       </li>
                     </ul>
+                    {% endif %}
                 </nav>
             </aside>
             {% block content %}
