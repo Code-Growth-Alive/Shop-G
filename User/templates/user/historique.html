@@ -95,7 +95,6 @@
         <h5 id="notificationKind" class="text-primary"></h5>
         <p id="notificationMessage"></p>
         <p><strong>Reçue le: </strong> <span id="notificationDate"></span></p>
-        <p><strong>Statut: </strong> <span id="notificationState"></span></p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Fermer</button>
@@ -113,14 +112,13 @@
             var notificationId = $(this).data('id');
             // AJAX request to get notification details
             $.ajax({
-                url: '/notification-data/' + notificationId + '/',
+                url: '/user/notification/' + notificationId + '/',
                 type: 'GET',
                 success: function(data) {
                     // Inject data into modal
                     $('#notificationKind').text(data.kind.charAt(0).toUpperCase() + data.kind.slice(1) + ' Notification');
                     $('#notificationMessage').text(data.message);
                     $('#notificationDate').text(new Date(data.created_at).toLocaleString());
-                    $('#notificationState').text(data.state ? 'Lue' : 'Non lue');
                 }
             });
         });
