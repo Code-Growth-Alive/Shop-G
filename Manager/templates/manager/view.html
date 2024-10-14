@@ -22,9 +22,11 @@
                   <i class="fe fe-dollar-sign mr-2"></i>Payer
                 </a>
                 {% endif %}
+                {% if request.user.role == 'Admin' %}
                 <a href="#" data-toggle="modal" data-target="#deleteModal{{ bill.id }}" type="button" class="btn btn-danger">
                   <i class="fe fe-trash-2 mr-2"></i>Supprimer
                 </a>
+                {% endif %}
             </div>
           </div>
           <div class="card shadow"> 
