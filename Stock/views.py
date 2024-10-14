@@ -68,6 +68,7 @@ def home(request):
         'daily_bills_count': daily_bills_count,
         'sign_bills': sign_bills,
         'stock_pieces': stock_pieces,
+        'daily_bills': daily_bills,
     })
     
 def dashboard_data(request):
