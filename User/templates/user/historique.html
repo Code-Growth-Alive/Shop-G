@@ -14,19 +14,34 @@
                 <div class="row">
                     {% for notification in nots %}
                     <div class="col-md-4">
+                        <!-- Set card color based on notification kind -->
                         <div class="card shadow mb-4">
                             <div class="card-body">
-                                <h5 class="card-title">
+                                <h5 class="card-title
+                                {% if notification.kind == 'info' %}text-info
+                                {% elif notification.kind == 'warning' %}text-warning
+                                {% elif notification.kind == 'error' %}text-danger
+                                {% elif notification.kind == 'success' %}text-success
+                                {% endif %}
+                            ">
                                     {{ notification.kind|title }} Notification
                                 </h5>
                                 <p class="card-text">{{ notification.message }}</p>
-                                <small class="text-muted">Reçue le {{ notification.created_at|date:"d M Y H:i" }}</small>
+                                <small class="text-muted">
+                                    Reçue le {{ notification.created_at|date:"d M Y H:i" }}
+                                </small>
                             </div>
                             <div class="card-footer">
+                                <!-- Show read/unread state -->
                                 {% if notification.state %}
-                                <span class="badge badge-success">Lue</span>
+                                    <span class="badge badge-light">Lue</span>
                                 {% else %}
-                                <span class="badge badge-warning">Non lue</span>
+                                    <span class="badge badge-light">Non lue</span>
+                                    <!-- Add "Mark as Read" button -->
+                                    <form method="post" action="">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-success mt-2">Marquer comme lue</button>
+                                    </form>
                                 {% endif %}
                             </div>
                         </div>
