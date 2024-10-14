@@ -22,8 +22,8 @@
                                 {% elif notification.kind == 'warning' %}text-warning
                                 {% elif notification.kind == 'error' %}text-danger
                                 {% elif notification.kind == 'success' %}text-success
-                                {% endif %}
-                            ">
+                                {% endif %} 
+                                ">
                                     {{ notification.kind|title }} Notification
                                 </h5>
                                 <p class="card-text">{{ notification.message|truncatechars:43 }}</p>
@@ -37,8 +37,15 @@
                                     <span class="badge badge-light">Lue</span>
                                 {% else %}
                                     <span class="badge badge-light">Non lue</span>
-                                    <a href="" class="btn btn-sm btn-success text-white"><i class="fe fe-book-open fe-8"></i> Lire</a>
                                 {% endif %}
+                                <!-- Button to trigger modal -->
+                                <button 
+                                    class="btn btn-sm btn-success text-white read-notification-btn" 
+                                    data-id="{{ notification.id }}"
+                                    data-toggle="modal" 
+                                    data-target="#readNotificationModal">
+                                    <i class="fe fe-book-open fe-8"></i> Lire
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -69,8 +76,53 @@
                     </ul>
                 </nav>
             </div>
-        </div> 
+        </div>
     </div>
 </main>
 
+<!-- Modal -->
+<div class="modal fade" id="readNotificationModal" tabindex="-1" role="dialog" aria-labelledby="readNotificationModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="readNotificationModalLabel">Notification Details</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <!-- Notification details will be injected here via AJAX -->
+        <h5 id="notificationKind" class="text-primary"></h5>
+        <p id="notificationMessage"></p>
+        <p><strong>Reçue le: </strong> <span id="notificationDate"></span></p>
+        <p><strong>Statut: </strong> <span id="notificationState"></span></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 {% endblock %}
+
+<script>
+    $(document).ready(function() {
+        // Attach click event to all read-notification buttons
+        $('.read-notification-btn').on('click', function() {
+            var notificationId = $(this).data('id');
+            // AJAX request to get notification details
+            $.ajax({
+                url: '/notification-data/' + notificationId + '/',
+                type: 'GET',
+                success: function(data) {
+                    // Inject data into modal
+                    $('#notificationKind').text(data.kind.charAt(0).toUpperCase() + data.kind.slice(1) + ' Notification');
+                    $('#notificationMessage').text(data.message);
+                    $('#notificationDate').text(new Date(data.created_at).toLocaleString());
+                    $('#notificationState').text(data.state ? 'Lue' : 'Non lue');
+                }
+            });
+        });
+    });
+</script>
