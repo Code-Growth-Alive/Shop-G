@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.core.mail import EmailMessage
 from django.core.paginator import Paginator
 
@@ -65,3 +65,7 @@ def historique(request):
     nots = paginator.get_page(page_number)
     
     return render(request, 'user/historique.html', {'nots': nots, 'title': title})
+
+def not_data(request, id):
+    nots = Notification.objects.get(id=id)
+    return JsonResponse({'id': nots.id, 'kind': nots.kind, 'message': nots.message, 'created_at': nots.created_at, 'state': nots.state})

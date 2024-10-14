@@ -26,7 +26,7 @@
                             ">
                                     {{ notification.kind|title }} Notification
                                 </h5>
-                                <p class="card-text">{{ notification.message }}</p>
+                                <p class="card-text">{{ notification.message|truncatechars:43 }}</p>
                                 <small class="text-muted">
                                     Reçue le {{ notification.created_at|date:"d M Y H:i" }}
                                 </small>
@@ -68,9 +68,9 @@
                         {% endif %}
                     </ul>
                 </nav>
-            </div> <!-- .col-12 -->
-        </div> <!-- .row -->
-    </div> <!-- .container-fluid -->
+            </div>
+        </div> 
+    </div>
 </main>
 
 {% endblock %}
