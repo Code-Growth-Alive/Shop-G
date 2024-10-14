@@ -133,7 +133,8 @@
 
       <div class="col-md-6">
         <div class="card shadow mb-4">
-          <div class="card-header">Factures émises par jour</h6>
+          <div class="card-header">
+            <h6 class="card-title">Factures émises par jour</h6>
           </div>
           <div class="card-body">
             <canvas id="dailyBillsChart" height="190"></canvas>
@@ -269,7 +270,7 @@
     <hr>
     <div class="row mx-2 justify-content-center">
       <a href="{% url 'create_bill' %}" class="btn btn-success lg mx-3">Nouvelle Facture</a>
-      <a href="{% url 'report' %}" class="btn btn-secondary lg mx-3">Clôturer la journée</a>
+      <a href="#" class="btn btn-primary d-flex align-items-center lg mx-3" data-toggle="modal" data-target="#closeModal">Clôturer la journée</a>
     </div>
     <hr>
 
@@ -339,6 +340,28 @@
 
   </div>
 </main>
+
+
+<div class="modal fade" id="closeModal" tabindex="-1" role="dialog" aria-labelledby="closeModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="closeModalLabel">Vous, vous voulez vraiment clôturer la journée ?</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <!-- Formulaire pour ajouter du stock -->
+        <form method="post" action="{% url 'report' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-primary">Cloturer</button>
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
 {% endif %}
 
 {% endblock %}
