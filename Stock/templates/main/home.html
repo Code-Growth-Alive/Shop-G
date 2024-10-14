@@ -49,8 +49,12 @@
               </div>
               <div class="col pr-0">
                 <p class="small mb-0">Ventes journalières</p>
-                <span class="h3 mb-0">1,869</span>
-                <span class="small text-success">+16.5%</span>
+                <span class="h3 mb-0">{{ daily_amount }}$</span>
+                {% if daily_difference >= 0 %}
+                  <span class="small text-success">+ {{daily_difference}}%</span>
+                {% else %}
+                  <span class="small text-danger">- {{daily_difference}}%</span>
+                {% endif %}
               </div>
             </div>
           </div>

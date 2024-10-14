@@ -41,12 +41,20 @@ def home(request):
     yesterday_bills = Bill.objects.filter(created_at__year=this_year, created_at__month=this_month, created_at__day=(today.day - 1))    
     
     daily_amount = daily_bills.annotate(total_price=Sum(F('billrow_set__quantity') * F('billrow_set__unit_price'))).aggregate(Sum('total_price'))['total_price__sum'] or 0
-    yesterday_amount =0
+    yesterday_amount = yesterday_bills.annotate(total_price=Sum(F('billrow_set__quantity') * F('billrow_set__unit_price'))).aggregate(Sum('total_price'))['total_price__sum'] or 0
+    
+    daily_difference = 0
+    if yesterday_amount > 0:
+        daily_difference = ((daily_amount - yesterday_amount) / yesterday_amount) * 100
+    else: 
+        daily_difference = 100
     
     return render(request, 'main/home.html', {
         'title': 'Accueil',
         'monthly_amount': monthly_amount,
-        'difference_percentage_amount': difference_percentage_amount
+        'difference_percentage_amount': difference_percentage_amount,
+        'daily_amount': daily_amount,
+        'daily_difference': daily_difference,
     })
     
 def dashboard_data(request):
