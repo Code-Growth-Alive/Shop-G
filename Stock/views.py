@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
+from django.contrib.auth.decorators import login_required
 from django.utils.translation import gettext_lazy as _
 from datetime import datetime, timedelta
 from django.db.models import Count, Sum, F
@@ -12,7 +13,7 @@ from .forms import PieceForm, CategoryForm
 from User.models import Notification
 from Manager.models import Bill
 
-
+@login_required(login_url="login")
 def home(request):
     today = timezone.now().date()
     this_year = today.year
@@ -70,7 +71,8 @@ def home(request):
         'stock_pieces': stock_pieces,
         'daily_bills': daily_bills,
     })
-    
+ 
+@login_required(login_url="login")   
 def dashboard_data(request):
     today = timezone.now().date()
     first_day_of_year = today.replace(month=1, day=1)
@@ -126,7 +128,7 @@ def dashboard_data(request):
         'month_bills_data': month_bills_data,  # Current month's bills per payment type
     })
 
-  
+@login_required(login_url="login")
 # Category views
 def category_list(request):
     title = 'Liste des catégories'
@@ -137,7 +139,7 @@ def category_list(request):
     
     return render(request, 'category_list.html', {'categories': page_obj, 'title': title})
 
-
+@login_required(login_url="login")
 def category_detail(request, id):
     title = 'Catégorie'
     category = Category.objects.get(id=id)
@@ -149,6 +151,7 @@ def category_detail(request, id):
     
     return render(request, 'stock/stock.html', {'category': category, 'title': title, 'pieces': page_obj})
 
+@login_required(login_url="login")
 def category_create(request):
     title = 'Ajouter une catégorie'
     form = CategoryForm(request.POST)
@@ -165,6 +168,7 @@ def category_create(request):
     
     return render(request, 'category_form.html', {'form': form, 'title': title})
 
+@login_required(login_url="login")
 def category_update(request, id):
     title = 'Modifier une catégorie'
     category = Category.objects.get(id=id)
@@ -182,13 +186,14 @@ def category_update(request, id):
     
     return render(request, 'category_form.html', {'form': form, 'title': title})
 
+@login_required(login_url="login")
 def category_delete(request, id):
     category = Category.objects.get(id=id)
     Notification.objects.create(message=_(f"Category {category} has been deleted"), kind="error")
     category.delete()
     return redirect('category_list')
 
-# Piece views
+@login_required(login_url="login")
 def piece_list(request):
     title = 'Liste des pièces'
     pieces = Piece.objects.all()
@@ -201,7 +206,7 @@ def piece_list(request):
     
     return render(request, 'stock/stock.html', {'pieces': page_obj, 'title': title, 'categories': categories})
 
-
+@login_required(login_url="login")
 def piece_cat(request, id):
     cat = Category.objects.get(id=id)
     title = f'Liste des pièces pour {cat}'
@@ -213,6 +218,7 @@ def piece_cat(request, id):
     page_obj = paginator.get_page(page_number)
     return render(request, 'stock/stock.html', {'pieces': page_obj, 'title': title, 'categories': categories, 'cat': cat})
 
+@login_required(login_url="login")
 def piece_detail(request, id):
     title = 'Détail'
     piece = Piece.objects.get(id=id)
@@ -220,6 +226,7 @@ def piece_detail(request, id):
     form = PieceForm(instance=piece)
     return render(request, 'stock/stock.html', {'piece': piece, 'title': title, 'categories': categories, 'form':form})
 
+@login_required(login_url="login")
 @csrf_exempt
 def piece_create(request):
     if request.method == 'POST':
@@ -230,6 +237,7 @@ def piece_create(request):
 
     return redirect('inventaire')
 
+@login_required(login_url="login")
 def piece_update(request, id):
     title = 'Modifier une pièce'
     piece = Piece.objects.get(id=id)
@@ -247,12 +255,14 @@ def piece_update(request, id):
     
     return render(request, 'piece_form.html', {'form': form, 'title': title})
 
+@login_required(login_url="login")
 def piece_delete(request, id):
     piece = Piece.objects.get(id=id)
     Notification.objects.create(message=_(f"The item: {piece} has been deleted"), kind="error")
     piece.delete()
     return redirect('piece_list')
 
+@login_required(login_url="login")
 def add_stock(request, id):
     if request.method == 'POST':
         piece = get_object_or_404(Piece, id=id)
@@ -261,6 +271,7 @@ def add_stock(request, id):
         Notification.objects.create(message=_(f"The stock of {piece} has been added"), kind="info")  
         return redirect('piece_detail', id=id)
 
+@login_required(login_url="login")
 def remove_stock(request, id):
     piece = Piece.objects.get(id=id)
     piece.remove_stock()
@@ -268,6 +279,7 @@ def remove_stock(request, id):
         Notification.objects.create(message=_(f"The stock of {piece} has become low. You need to increase the stock."), kind="warning")
     return redirect('piece_detail', id=id)
 
+@login_required(login_url="login")
 def add_category_piece(request, id):
     piece = Piece.objects.get(id=id)
     try:
@@ -278,6 +290,7 @@ def add_category_piece(request, id):
     Notification.objects.create(message=_(f"The item {piece} has been added to the category: {category}"), kind="success") 
     return redirect('piece_detail', id=id)
 
+@login_required(login_url="login")
 def inventaire(request):
     title = 'Inventaire'
     pieces_data = Piece.objects.all()
