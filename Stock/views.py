@@ -48,6 +48,14 @@ def home(request):
         daily_difference = ((daily_amount - yesterday_amount) / yesterday_amount) * 100
     else: 
         daily_difference = 100
+        
+    daily_bills_count = daily_bills.count()
+    yesterday_bills_count = yesterday_bills.count()
+    
+    sign_bills = False
+    if daily_bills_count > yesterday_bills_count:
+        sign_bills = True
+        
     
     return render(request, 'main/home.html', {
         'title': 'Accueil',
@@ -55,6 +63,8 @@ def home(request):
         'difference_percentage_amount': difference_percentage_amount,
         'daily_amount': daily_amount,
         'daily_difference': daily_difference,
+        'daily_bills_count': daily_bills_count,
+        'sign_bills': sign_bills,
     })
     
 def dashboard_data(request):

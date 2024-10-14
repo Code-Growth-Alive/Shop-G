@@ -44,7 +44,7 @@
             <div class="row align-items-center">
               <div class="col-3 text-center">
                 <span class="circle circle-sm bg-primary">
-                  <i class="fe fe-16 fe-shopping-cart text-white mb-0"></i>
+                  <i class="fe fe-16 fe-shopping-bag text-white mb-0"></i>
                 </span>
               </div>
               <div class="col pr-0">
@@ -67,13 +67,17 @@
             <div class="row align-items-center">
               <div class="col-3 text-center">
                 <span class="circle circle-sm bg-primary">
-                  <i class="fe fe-16 fe-filter text-white mb-0"></i>
+                  <i class="fe fe-16 fe-credit-card text-white mb-0"></i>
                 </span>
               </div>
               <div class="col">
                 <p class="small mb-0">Factures Aujourd'hui</p>
-                <span class="h3 mb-0">1,869</span>
-                <span class="small text-success">+16.5%</span>
+                <span class="h3 mb-0">{{daily_bills_count}}</span>
+                {% if sign_bills %}
+                  <span class="fe fe-trending-up fe-24 text-success"></span>
+                {% else %}
+                  <span class="fe fe-trending-down fe-24 text-danger"></span>
+                {% endif %}
               </div>
             </div>
           </div>
@@ -86,7 +90,7 @@
             <div class="row align-items-center">
               <div class="col-3 text-center">
                 <span class="circle circle-sm bg-primary">
-                  <i class="fe fe-16 fe-activity text-white mb-0"></i>
+                  <i class="fe fe-16 fe-shopping-cart text-white mb-0"></i>
                 </span>
               </div>
               <div class="col">
