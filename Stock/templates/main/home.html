@@ -1,6 +1,7 @@
 {% include 'main/base.html' %}
 
 {% block content %}
+{% if request.user.role == 'Admin' %}
 <main role="main" class="main-content">
   <div class="container-fluid">
     
@@ -208,6 +209,138 @@
 
   </div>
 </main>
+{% else %}
+<main role="main" class="main-content">
+  <div class="container-fluid">
+    
+    <!-- En-tête -->
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <div class="row m-3">
+          <h2 class="text-center">LABO TECHNIQUE CHEZ OWEN - Accueil</h2>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section des Statistiques Clés -->
+    <div class="row">
+      <div class="col-md-6 col-xl-6 mb-4">
+        <div class="card shadow border-0">
+          <div class="card-body">
+            <div class="row align-items-center">
+              <div class="col-3 text-center">
+                <span class="circle circle-sm bg-primary">
+                  <i class="fe fe-16 fe-credit-card text-white mb-0"></i>
+                </span>
+              </div>
+              <div class="col">
+                <p class="small mb-0">Factures Aujourd'hui</p>
+                <span class="h3 mb-0">{{daily_bills_count}}</span>
+                {% if sign_bills %}
+                  <span class="fe fe-trending-up fe-24 text-success"></span>
+                {% else %}
+                  <span class="fe fe-trending-down fe-24 text-danger"></span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-xl-6 mb-4">
+        <div class="card shadow border-0">
+          <div class="card-body">
+            <div class="row align-items-center">
+              <div class="col-3 text-center">
+                <span class="circle circle-sm bg-primary">
+                  <i class="fe fe-16 fe-shopping-cart text-white mb-0"></i>
+                </span>
+              </div>
+              <div class="col">
+                <p class="small text-muted mb-0">Items en Stock</p>
+                <span class="h3 mb-0">{{stock_pieces}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+    <div class="row mx-2 justify-content-center">
+      <a href="{% url 'create_bill' %}" class="btn btn-success lg mx-3">Nouvelle Facture</a>
+      <a href="{% url 'report' %}" class="btn btn-secondary lg mx-3">Clôturer la journée</a>
+    </div>
+    <hr>
+
+    <!-- Tableau des Dernières Commandes -->
+    <div class="row mt-4">
+      <div class="col-md-12">
+        <div class="card shadow mb-4">
+          <div class="card-header">
+            <h6 class="card-title">Dernières Factures</h6>
+          </div>
+          <div class="card-body">
+            <table class="table border table-hover bg-white">
+              <thead>
+                <tr role="row">
+                  <th>#</th>
+                  <th>Numéro</th>
+                  <th>Date d'achat</th>
+                  <th>Nom</th>
+                  <th>Téléphone</th>
+                  <th>Adresse</th>
+                  <th>Total</th>
+                  <th>Paiement</th>
+                  <th>Statut</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for bill in daily_bills %}
+                <tr>
+                  <td>{{ forloop.counter }}</td>
+                  <td>{{ bill.number }}</td>
+                  <td>{{ bill.created_at.date }}</td>
+                  <td>{{ bill.customer_name }}</td>
+                  <td>{{ bill.customer_phone }}</td>
+                  <td>{{ bill.customer_address }}</td>
+                  <td>{{ bill.total_price }} $</td>
+                  <td>{{ bill.payment_type }}</td>
+                  <td>
+                    {% if bill.payment_type == 'Impayée' %}
+                        <span class="dot dot-lg bg-danger mr-2"></span>
+                    {% elif bill.payment_type == 'Cash' %}
+                        <span class="dot dot-lg bg-primary mr-2"></span>
+                    {% else %}
+                        <span class="dot dot-lg bg-success mr-2"></span>
+                    {% endif %}
+                  </td>
+                
+                  <td>
+                    <div class="dropdown">
+                      <div class="">
+                        <a class="text-success" href="{% url 'bill' bill.id %}" style="text-decoration: none;"><i class="fe fe-eye mr-2"></i>Voir</a>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                {% empty %}
+                <tr>
+                  <td colspan="10" class="text-center">Aucune facture disponible</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+{% endif %}
+
 {% endblock %}
 
 <script>
