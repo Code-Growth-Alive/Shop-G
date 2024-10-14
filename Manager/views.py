@@ -37,6 +37,7 @@ def delete_bill(request, id):
     obj.delete()
     return redirect('bills')
 
+@login_required(login_url="login")
 def all_bills(request):
     title = "Bills"
     bills_data = Bill.objects.all()
@@ -50,6 +51,7 @@ def all_bills(request):
     context = {'bills':bills, 'title':title, 'all':all, 'unpaid':unpaid, 'cash':cash, 'electronic':electronic}
     return render(request, 'manager/view.html', context)
 
+@login_required(login_url="login")
 def one_bill(request, id):
     title = "Bill"
     bill = Bill.objects.get(id=id)
@@ -86,7 +88,7 @@ def create_bill(request):
         bill_form = BillForm()
     return render(request, 'manager/view.html', {'bill_form': bill_form, 'items':items, 'title': title})
 
-
+@login_required(login_url="login")
 def generate_bill_pdf(request, id):
     bill = Bill.objects.get(id=id)
     billrows = BillRow.objects.filter(bill=bill)
