@@ -37,11 +37,7 @@
                                     <span class="badge badge-light">Lue</span>
                                 {% else %}
                                     <span class="badge badge-light">Non lue</span>
-                                    <!-- Add "Mark as Read" button -->
-                                    <form method="post" action="">
-                                        {% csrf_token %}
-                                        <button type="submit" class="btn btn-sm btn-success mt-2">Marquer comme lue</button>
-                                    </form>
+                                    <a href="" class="btn btn-sm btn-success text-white"><i class="fe fe-book-open fe-8"></i> Lire</a>
                                 {% endif %}
                             </div>
                         </div>
