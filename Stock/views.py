@@ -159,7 +159,7 @@ def category_create(request):
         if request.method == 'POST':
             if form.is_valid():
                 category = form.save()
-                Notification.objects.create(message=_(f"A new category: {category} is created."), kind="success")
+                Notification.objects.create(message=_(f"Une nouvelle catégorie: {category} a été créée."), kind="success")
                 return redirect('category_detail', id=category.id) 
         else:
             form = CategoryForm()
@@ -177,7 +177,7 @@ def category_update(request, id):
         if request.method == 'POST':
             if form.is_valid():
                 category = form.save()
-                Notification.objects.create(message=_(f"This: {category} is updated."), kind="success")
+                Notification.objects.create(message=_(f"Cette catégorie: {category} a été modifiée."), kind="success")
                 return redirect('category_detail', id=category.id)
         else:
             form = CategoryForm(instance=category)
@@ -189,7 +189,7 @@ def category_update(request, id):
 @login_required(login_url="login")
 def category_delete(request, id):
     category = Category.objects.get(id=id)
-    Notification.objects.create(message=_(f"Category {category} has been deleted"), kind="error")
+    Notification.objects.create(message=_(f"Cette catégorie: {category} a été effacée"), kind="error")
     category.delete()
     return redirect('category_list')
 
@@ -233,7 +233,7 @@ def piece_create(request):
         form = PieceForm(request.POST, request.FILES)
         if form.is_valid():
             piece = form.save()
-            Notification.objects.create(message=_(f"The item: {piece} is created."), kind="success")
+            Notification.objects.create(message=_(f"Cet item: {piece} a été créé."), kind="success")
 
     return redirect('inventaire')
 
@@ -246,7 +246,7 @@ def piece_update(request, id):
         if request.method == 'POST':
             if form.is_valid():
                 piece = form.save()
-                Notification.objects.create(message=_(f"The item: {piece} is updated."), kind="success")
+                Notification.objects.create(message=_(f"Cet item: {piece} a été modifié."), kind="success")
                 return redirect('piece_detail', id=piece.id)
         else:
             form = PieceForm(instance=piece)
@@ -258,7 +258,7 @@ def piece_update(request, id):
 @login_required(login_url="login")
 def piece_delete(request, id):
     piece = Piece.objects.get(id=id)
-    Notification.objects.create(message=_(f"The item: {piece} has been deleted"), kind="error")
+    Notification.objects.create(message=_(f"Cet item: {piece} a été effacé."), kind="error")
     piece.delete()
     return redirect('piece_list')
 
@@ -268,7 +268,7 @@ def add_stock(request, id):
         piece = get_object_or_404(Piece, id=id)
         qte = int(request.POST.get('qte', 0))  
         piece.add_stock(qte=qte)
-        Notification.objects.create(message=_(f"The stock of {piece} has been added"), kind="info")  
+        Notification.objects.create(message=_(f"La quantité en stock de {piece} a été ajoutée."), kind="info")  
         return redirect('piece_detail', id=id)
 
 @login_required(login_url="login")
@@ -276,7 +276,7 @@ def remove_stock(request, id):
     piece = Piece.objects.get(id=id)
     piece.remove_stock()
     if piece.qte < 5:
-        Notification.objects.create(message=_(f"The stock of {piece} has become low. You need to increase the stock."), kind="warning")
+        Notification.objects.create(message=_(f"La quantité en stock de {piece} est trop bas. Elle doit être augmentée."), kind="warning")
     return redirect('piece_detail', id=id)
 
 @login_required(login_url="login")
@@ -287,7 +287,7 @@ def add_category_piece(request, id):
     except:
         category = None
     piece.add_category(category)
-    Notification.objects.create(message=_(f"The item {piece} has been added to the category: {category}"), kind="success") 
+    Notification.objects.create(message=_(f"Cet item {piece} a été ajouté à cette catégorie: {category}"), kind="success") 
     return redirect('piece_detail', id=id)
 
 @login_required(login_url="login")
