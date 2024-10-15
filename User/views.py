@@ -74,6 +74,12 @@ def profile(request):
     context = {'user': user, 'title': title}
     return render(request, 'user/user.html', context)
 
+def profile_id(request, id):
+    title = 'Utilisateur'
+    user = Utilisateur.objects.get(id=id)
+    context = {'user': user, 'title': title}
+    return render(request, 'user/user.html', context)
+
 # Change password view
 def change_password(request):
     error = ''
