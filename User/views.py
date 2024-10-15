@@ -70,3 +70,4 @@ def not_data(request, id):
     nots = Notification.objects.get(id=id)
     nots.read()
     return JsonResponse({'id': nots.id, 'kind': nots.kind, 'message': nots.message, 'created_at': nots.created_at})
+
