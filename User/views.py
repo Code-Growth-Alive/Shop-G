@@ -50,7 +50,7 @@ def cloturer_journee(request):
     email = EmailMessage(
         sujet_email, 
         message_email, 
-        from_email='codega.info@gmail.com', 
+        from_email='shop-g@codegrowthalive.com', 
         to=['biringaninedestin@gmail.com']
     )
     email.send()
