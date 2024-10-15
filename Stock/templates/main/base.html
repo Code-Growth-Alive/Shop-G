@@ -49,6 +49,9 @@
                             {% if request.user.role == 'Admin' %}
                             <a class="dropdown-item" href="{% url 'history' %}">Activities</a>
                             {% endif %}
+                            {% if not request.user %}
+                            <a class="dropdown-item" href="{% url 'logout' %}">Deconnexion</a>
+                            {% endif %}
                         </div>
                     </li>
                 </ul>

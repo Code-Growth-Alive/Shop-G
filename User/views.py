@@ -206,7 +206,7 @@ def cloturer_journee(request):
     )
     email.send()
     
-    return HttpResponse("Rapport journalier envoyé avec succès !")
+    return redirect('home')
 
 def historique(request):
     title = "Historique"
