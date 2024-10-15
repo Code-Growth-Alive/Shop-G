@@ -1,12 +1,12 @@
 from django.shortcuts import render, redirect
 from django.http import HttpResponse, JsonResponse
 from django.core.mail import EmailMessage
+from django.utils import timezone
 from django.core.paginator import Paginator
 from django.contrib.auth import get_user_model, login, logout, authenticate
 
 from Manager.models import Bill
 from User.models import Notification
-from datetime import datetime
 import random
 import string
 
@@ -157,7 +157,7 @@ def all_user(request):
     return render(request, 'user/user.html', context)
 
 def cloturer_journee(request):
-    aujourd_hui = datetime.today().date()
+    aujourd_hui = timezone.now().date()
     
     notifications = Notification.objects.filter(created_at__date=aujourd_hui)
     factures = Bill.objects.filter(created_at__date=aujourd_hui)
