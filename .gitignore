@@ -3,7 +3,6 @@
 *.pot
 *.pyc
 __pycache__/
-db.sqlite3
 media/
 staticfiles/
 
@@ -11,7 +10,6 @@ staticfiles/
 .env
 
 # Django migrations
-*/migrations/*
 
 # IDEs and editors
 .vscode/
