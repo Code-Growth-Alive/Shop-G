@@ -4,6 +4,7 @@ from django.core.mail import EmailMessage
 from django.utils import timezone
 from django.core.paginator import Paginator
 from django.contrib.auth import get_user_model, login, logout, authenticate
+from django.views.decorators.csrf import csrf_protect
 
 from Manager.models import Bill
 from User.models import Notification
@@ -50,6 +51,7 @@ def logout_user(request):
     return redirect('login')
 
 # Login view
+@csrf_protect
 @login_required_for_anonymous
 def login_user(request):
     error = ''
@@ -62,7 +64,7 @@ def login_user(request):
             login(request, user)
             return redirect('home')
         else:
-            error = "The password or username is not correct. "
+            error = "Le nom d'utilisateur ou le mot de passe est incorrect. "
     return render(request, 'user/login.html', {'error': error, 'title': title})
 
 # Profile view
