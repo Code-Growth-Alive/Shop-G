@@ -133,3 +133,6 @@ EMAIL_USE_TLS = False
 EMAIL_USE_SSL = True  
 EMAIL_HOST_USER = 'shop-g@codegrowthalive.com' 
 EMAIL_HOST_PASSWORD = 'shopgpassword' 
+
+# session expire
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
