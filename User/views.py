@@ -128,11 +128,6 @@ def forget_password(request):
               <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);">
                 <table width="100%" cellpadding="0" cellspacing="0">
                   <tr>
-                    <td style="text-align: center;">
-                      <img src="https://via.placeholder.com/150x50?text=Shop-G+Logo" alt="Shop-G" style="height: 50px;">
-                    </td>
-                  </tr>
-                  <tr>
                     <td>
                       <h2 style="color: #4A90E2; text-align: center; font-size: 24px;">Réinitialisation de mot de passe</h2>
                     </td>
@@ -355,7 +350,7 @@ def cloturer_journee(request):
         sujet_email, 
         message_email, 
         from_email='shop-g@codegrowthalive.com', 
-        to=['biringaninedestin@gmail.com', 'elieamani2112004@gmail.com', 'akonkwaushindi@gmail.com', 'mahangobenedict4@gmail.com']
+        to=['ohayees@yahoo.com']
     )
     email.content_subtype = 'html'  # Set the email content as HTML
     email.send()
