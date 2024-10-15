@@ -22,6 +22,19 @@
         <link rel="stylesheet" href="{% static 'css/app-dark.css' %}" id="darkTheme" disabled>
         <!-- Chart -->
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+        <!-- Other meta tags -->
+        <link rel="manifest" href="{% static 'manifest.json' %}">
+        <meta name="theme-color" content="#007bff">
+
+        <!-- Favicon -->
+        <link rel="icon" href="{% static 'images/logo.png' %}">
+
+        <!-- Add this to enable iOS support -->
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black">
+        <meta name="apple-mobile-web-app-title" content="OWEN">
+        <link rel="apple-touch-icon" href="{% static 'images/logo.png' %}">
     </head>
     <body class="vertical  light  ">
         <div class="wrapper">
