@@ -23,7 +23,7 @@ def payment(request, id):
             payment_type = form.cleaned_data['payment_type']
             bill.payment_type = payment_type
             bill.save()
-            Notification.objects.create(message=_(f"Payment for bill {bill.number} has been made"), kind="success")
+            Notification.objects.create(message=_(f"Le payement de la facture {bill.number} a été fait"), kind="success")
             return redirect('bill', id=bill.id)
     else:
         form = PaymentForm()
@@ -33,7 +33,7 @@ def payment(request, id):
 @login_required(login_url="login")
 def delete_bill(request, id):
     obj = Bill.objects.all().get(id=id)
-    Notification.objects.create(message=_(f"Bill {obj.number} has been deleted"), kind="error")
+    Notification.objects.create(message=_(f"La facture {obj.number} a été éffacée"), kind="error")
     obj.delete()
     return redirect('bills')
 
@@ -77,12 +77,12 @@ def create_bill(request):
                 quantity = int(bill_row.get('quantity'))
                 unit_price = int(bill_row.get('unit_price'))
                 if item.qte < quantity:
-                    Notification.objects.create(message=_(f"Stock for {item.name} is not enough. Even if the item is need."), kind="warning")
+                    Notification.objects.create(message=_(f"Le stock pour {item.name} n'est pas suffisant. Même si on en a besoin."), kind="warning")
                     pass
                 else:
                     BillRow.objects.create(bill=bill, item=item, quantity=quantity, unit_price=unit_price)
                     item.remove_stock(qte=quantity)
-            Notification.objects.create(message=_(f"The bill: {bill.number} is created."), kind="success")
+            Notification.objects.create(message=_(f"La facture: {bill.number} a été créée."), kind="success")
             return redirect('bill', id=bill.id)
     else:
         bill_form = BillForm()
