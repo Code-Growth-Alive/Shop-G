@@ -31,7 +31,7 @@
                 {% if difference_percentage_amount >= 0 %}
                   <span class="small text-success">+ {{difference_percentage_amount}}%</span>
                 {% else %}
-                  <span class="small text-danger">- {{difference_percentage_amount}}%</span>
+                  <span class="small text-danger">{{difference_percentage_amount}}%</span>
                 {% endif %}
               </div>
             </div>
@@ -54,7 +54,7 @@
                 {% if daily_difference >= 0 %}
                   <span class="small text-success">+ {{daily_difference}}%</span>
                 {% else %}
-                  <span class="small text-danger">- {{daily_difference}}%</span>
+                  <span class="small text-danger">{{daily_difference}}%</span>
                 {% endif %}
               </div>
             </div>
