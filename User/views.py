@@ -7,7 +7,7 @@ from django.contrib.auth import get_user_model, login, logout, authenticate
 from django.views.decorators.csrf import csrf_protect
 
 from Manager.models import Bill
-from User.models import Notification
+from User.models import Notification, User as Utilisateur
 import random
 import string
 
@@ -211,7 +211,7 @@ def edit_profile(request, id):
 # All user view
 def all_user(request):
     title = 'Users'
-    users = User.objects.all()
+    users = Utilisateur.objects.all()
     context = {'users': users, 'title': title}
     return render(request, 'user/user.html', context)
 
