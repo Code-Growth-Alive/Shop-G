@@ -45,7 +45,7 @@
                           <span class="fe fe-user fe-16"></span>
                         </a>
                         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-                            <a class="dropdown-item" href="{% url 'profile' %}">Profile</a>
+                            <a class="dropdown-item" href="{% url 'profile' request.user.id %}">Profile</a>
                             {% if request.user.role == 'Admin' %}
                             <a class="dropdown-item" href="{% url 'history' %}">Activities</a>
                             {% endif %}

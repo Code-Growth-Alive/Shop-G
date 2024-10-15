@@ -11,8 +11,7 @@
         <h2 class="h3 mb-4 page-title">Profile</h2>
         <div class="my-4">
           <!-- Profile Form -->
-          <form method="POST" action="{% url 'edit_profile' user.id %}">
-            {% csrf_token %}
+          <form method="POST">
             <div class="row mt-5 align-items-center">
               <div class="col-md-3 text-center mb-5">
                 <div class="avatar avatar-xl">
@@ -22,43 +21,23 @@
               <div class="col">
                 <div class="row align-items-center">
                   <div class="col-md-7">
-                    <h4 class="mb-1">{{ user.get_full_name }}</h4>
-                    <p class="small mb-3"><span class="badge badge-dark">{{ user.email }}</span></p>
+                    <h4 class="mb-1">{{ user.username }}</h4>
+                    <p class="small mb-3"><span class="badge badge-dark">{{ user.role }}</span></p>
                   </div>
                 </div>
                 <div class="row mb-4">
                   <div class="col-md-7">
-                    <p class="text-muted">Entrez vos informations et modifiez selon vos besoins.</p>
+                    <p class="text-muted">Email: {{ user.mail }}</p>
+                    <p class="text-muted">Téléphone: {{ user.phone_number }}</p>
                   </div>
                 </div>
               </div>
             </div>
-
-            <hr class="my-4">
-
-            <!-- Editable Profile Fields -->
-            <div class="form-row">
-              <div class="form-group col-md-6">
-                <label for="first_name">Firstname</label>
-                <input type="text" name="first_name" id="first_name" class="form-control" placeholder="Firstname" value="{{ user.first_name }}">
-              </div>
-              <div class="form-group col-md-6">
-                <label for="last_name">Lastname</label>
-                <input type="text" name="last_name" id="last_name" class="form-control" placeholder="Lastname" value="{{ user.last_name }}">
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" name="email" class="form-control" id="email" placeholder="Email" value="{{ user.email }}">
-            </div>
-
-            <div class="form-group">
-              <label for="phone_number">Phone Number</label>
-              <input type="text" name="phone_number" class="form-control" id="phone_number" placeholder="Phone Number" value="{{ user.phone_number }}">
-            </div>
-
-            <hr class="my-4">
+          </form>
+          <hr class="my-4">
+          {% if request.user == user %}
+          <form action="{% url 'change_password' %}" method="post">
+            {% csrf_token %}
             <!-- Password Change Form -->
             <div class="row mb-4">
               <div class="col-md-6">
@@ -76,9 +55,9 @@
                 </div>
               </div>
             </div>
-            
-            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <button type="submit" class="btn btn-primary">Changer le mot de passe</button>
           </form>
+          {% endif %}
         </div>
       </div>
     </div>

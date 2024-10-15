@@ -75,7 +75,7 @@ def profile(request):
     return render(request, 'user/user.html', context)
 
 def profile_id(request, id):
-    title = 'Utilisateur'
+    title = 'Profile'
     user = Utilisateur.objects.get(id=id)
     context = {'user': user, 'title': title}
     return render(request, 'user/user.html', context)
