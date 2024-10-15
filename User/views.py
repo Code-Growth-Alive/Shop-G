@@ -1,4 +1,5 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse, JsonResponse
 from django.core.mail import EmailMessage
 from django.utils import timezone
@@ -220,6 +221,12 @@ def all_user(request):
     users = Utilisateur.objects.all()
     context = {'users': users, 'title': title}
     return render(request, 'user/user.html', context)
+
+@login_required
+def delete_user(request, user_id):
+    user = get_object_or_404(User, id=user_id)
+    user.delete()
+    return redirect('all_users')
 
 def cloturer_journee(request):
     aujourd_hui = timezone.now().date()
