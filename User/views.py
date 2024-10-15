@@ -89,7 +89,7 @@ def change_password(request):
                 user.set_password(new_password)
                 user.save()
                 submitted = True
-                return render(request, 'registration/connexion.html', {'error': error, 'title': title, 'submitted':submitted})
+                return redirect('login')
             else:
                 error = "Ce n'est pas votre mot de passe !"
         else:
@@ -97,7 +97,7 @@ def change_password(request):
             
     context = {'error': error, 'title': title, 'submitted':submitted}
     
-    return render(request, 'user/user.html', context)
+    return redirect('profile')
 
 # Forget password view
 def forget_password(request):
