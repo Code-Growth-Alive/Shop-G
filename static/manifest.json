@@ -1,0 +1,22 @@
+{
+    "short_name": "OWEN",
+    "name": "SUPER LABO TECHNIQUE OWEN",
+    "icons": [
+      {
+        "src": "imgages/logo.png",
+        "sizes": "192x192",
+        "type": "image/png"
+      },
+      {
+        "src": "imgages/logo.png",
+        "sizes": "512x512",
+        "type": "image/png"
+      }
+    ],
+    "start_url": "/",
+    "background_color": "#33a8ff",
+    "theme_color": "#0f1b25",
+    "display": "fullscreen",
+    "orientation": "portrait"
+  }
+  
