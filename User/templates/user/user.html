@@ -1,129 +1,34 @@
-{% extends 'main/base.html' %}
+{% extends 'main/base_2.html' %}
 
 {% load static %}
 
 {% block content %}
 
-<main role="main" class="main-content">
-    <div class="container-fluid">
-      <div class="row justify-content-center">
-        {% if title == 'Users' %}
-        <div class="col12">
-            Clients
-        </div>
-        {% elif title == 'New Bill' %}
-        <div class="col-12">
-          
-        </div>
-        {% else %}
-        <div class="col-12">
-            <h2 class="h3 mb-3 page-title">Factures</h2>
-            <div class="row mb-4 items-align-center">
-              <div class="col-md-9">
-                <ul class="nav nav-pills justify-content-start">
-                  <li class="nav-item">
-                    <h6 class="nav-link bg-transparent pr-2 pl-0 text-muted md-0" href="#">Toutes 
-                      <span class="badge badge-pill bg-white border text-muted ml-2 p-1">{{ all }}</span>
-                    </h6>
-                  </li>
-                  <li class="nav-item">
-                    <h6 class="nav-link bg-transparent px-2 text-danger md-0" href="#">Impayées 
-                      <span class="badge badge-pill bg-white border text-muted ml-2 p-1">{{ unpaid }}</span>
-                    </h6>
-                  </li>
-                  <li class="nav-item">
-                    <h6 class="nav-link bg-transparent px-2 text-primary md-0" href="#">Cash 
-                      <span class="badge badge-pill bg-white border text-muted ml-2 p-1">{{ cash }}</span>
-                    </h6>
-                  </li>
-                  <li class="nav-item">
-                    <h6 class="nav-link bg-transparent px-2 text-success md-0" href="#">Electronique 
-                      <span class="badge badge-pill bg-white border text-muted ml-2 p-1">{{ electronic }}</span>
-                    </h6>
-                  </li>
-                </ul>
-              </div>
-              <div class="col-md-3">
-                <a href="{% url 'create_bill' %}" class="btn btn-primary">Nouvelle facture</a>
-              </div>
-            </div>
-            
-            <table class="table border table-hover bg-white">
-              <thead>
-                <tr role="row">
-                  <th>#</th>
-                  <th>Numéro</th>
-                  <th>Date d'achat</th>
-                  <th>Nom</th>
-                  <th>Téléphone</th>
-                  <th>Adresse</th>
-                  <th>Total</th>
-                  <th>Paiement</th>
-                  <th>Statut</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                {% for bill in bills %}
-                <tr>
-                  <td>{{ forloop.counter }}</td>
-                  <td>{{ bill.number }}</td>
-                  <td>{{ bill.created_at.date }}</td>
-                  <td>{{ bill.customer_name }}</td>
-                  <td>{{ bill.customer_phone }}</td>
-                  <td>{{ bill.customer_address }}</td>
-                  <td>{{ bill.total_price }} $</td>
-                  <td>{{ bill.payment_type }}</td>
-                  <td>
-                    {% if bill.payment_type == 'Impayée' %}
-                        <span class="dot dot-lg bg-danger mr-2"></span>
-                    {% elif bill.payment_type == 'Cash' %}
-                        <span class="dot dot-lg bg-primary mr-2"></span>
-                    {% else %}
-                        <span class="dot dot-lg bg-success mr-2"></span>
-                    {% endif %}
-                  </td>
-                
-                  <td>
-                    <div class="dropdown">
-                      <div class="">
-                        <a class="text-success" href="{% url 'bill' bill.id %}" style="text-decoration: none;"><i class="fe fe-eye mr-2"></i>Voir</a>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-                {% empty %}
-                <tr>
-                  <td colspan="10" class="text-center">Aucune facture disponible</td>
-                </tr>
-                {% endfor %}
-              </tbody>
-            </table>
-          
-            <!-- Pagination -->
-            <nav aria-label="Pagination de la table" class="my-3">
-              <ul class="pagination justify-content-end mb-0">
-                {% if bills.has_previous %}
-                  <li class="page-item">
-                    <a class="page-link" href="?page={{ bills.previous_page_number }}">Précédent</a>
-                  </li>
-                {% endif %}
-                {% for num in bills.paginator.page_range %}
-                  <li class="page-item {% if bills.number == num %}active{% endif %}">
-                    <a class="page-link" href="?page={{ num }}">{{ num }}</a>
-                  </li>
-                {% endfor %}
-                {% if bills.has_next %}
-                  <li class="page-item">
-                    <a class="page-link" href="?page={{ bills.next_page_number }}">Suivant</a>
-                  </li>
-                {% endif %}
-              </ul>
-            </nav>
-        </div> 
-        {% endif %}
-
-    </div>
-</main>
+{% if title == 'Login' %}
+<div class="wrapper vh-100">
+  <div class="row align-items-center h-100">
+    <form class="col-lg-3 col-md-4 col-10 mx-auto text-center">
+      <a class="navbar-brand mx-auto mt-2 flex-fill text-center" href=""></a>
+      <h1 class="h6 mb-3">Sign in</h1>
+      <div class="form-group">
+        <label for="inputEmail" class="sr-only">Email address</label>
+        <input type="email" id="inputEmail" class="form-control form-control-lg" placeholder="Email address" required="" autofocus="">
+      </div>
+      <div class="form-group">
+        <label for="inputPassword" class="sr-only">Password</label>
+        <input type="password" id="inputPassword" class="form-control form-control-lg" placeholder="Password" required="">
+      </div>
+      <div class="checkbox mb-3">
+        <label>
+          <input type="checkbox" value="remember-me"> Stay logged in </label>
+      </div>
+      <button class="btn btn-lg btn-primary btn-block" type="submit">Let me in</button>
+      <p class="mt-5 mb-3 text-muted">© 2020</p>
+    </form>
+  </div>
+</div>
+{% else %}
+  
+{% endif %}
 
 {% endblock %}
