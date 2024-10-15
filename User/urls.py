@@ -8,9 +8,8 @@ urlpatterns = [
     path('login/', login_user, name='login'),
     path('logout/', logout_user, name='logout'),
     path('profile/<int:id>/', profile_id, name='profile'),
-    path('edit/<int:id>/', edit_profile, name='edit_profile'),
+    path('delete/<int:id>/', delete_user, name='delete_user'),
     path('change_password/', change_password, name='change_password'),
     path('users/', all_user, name='users'),
     path('forget_password/', forget_password, name='forget_password'),
-    
 ]

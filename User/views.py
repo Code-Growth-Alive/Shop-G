@@ -195,25 +195,25 @@ def forget_password(request):
 
 
 # Edit profile view
-def edit_profile(request, id):
-    error = ''
-    title = 'Edit User'
-    user = User.objects.get(id=id)
-    if request.method == 'POST':
-        form = UserForm1(request.POST, instance=user)
-        if form.is_valid():
-            form.save()
-            return redirect('all_user')
-        else:
-            error = "There is some empty fields. "
-    else:
-        form = UserForm1(instance=user)
-    context = {
-        'form': form,
-        'error': error,
-        'title': title
-    }
-    return render(request, 'restau/create.html', context)
+# def edit_profile(request, id):
+#    error = ''
+#    title = 'Edit User'
+#    user = User.objects.get(id=id)
+#    if request.method == 'POST':
+#        form = UserForm1(request.POST, instance=user)
+#        if form.is_valid():
+#            form.save()
+#            return redirect('all_user')
+#        else:
+#            error = "There is some empty fields. "
+#    else:
+#        form = UserForm1(instance=user)
+#    context = {
+#        'form': form,
+#        'error': error,
+#        'title': title
+#    }
+#    return render(request, 'restau/create.html', context)
 
 # All user view
 def all_user(request):
