@@ -210,8 +210,8 @@ def edit_profile(request, id):
 
 # All user view
 def all_user(request):
-    title = 'All Employee'
-    users = User.objects.filter(restaurant=request.user.restaurant)
+    title = 'Users'
+    users = User.objects.all()
     context = {'users': users, 'title': title}
     return render(request, 'user/user.html', context)
 

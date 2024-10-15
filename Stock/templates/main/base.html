@@ -45,7 +45,7 @@
                           <span class="fe fe-user fe-16"></span>
                         </a>
                         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-                            <a class="dropdown-item" href="{% url 'error' %}">Profile</a>
+                            <a class="dropdown-item" href="{% url 'profile' %}">Profile</a>
                             {% if request.user.role == 'Admin' %}
                             <a class="dropdown-item" href="{% url 'history' %}">Activities</a>
                             {% endif %}
@@ -92,7 +92,7 @@
                     </p>
                     <ul class="navbar-nav flex-fill w-100 mb-2">
                         <li class="nav-item w-100">
-                            <a class="nav-link" href="{% url 'error' %}"> <i class="fe fe-layers fe-16"></i> <span class="ml-3 item-text">Utilisateurs</span></a>
+                            <a class="nav-link" href="{% url 'users' %}"> <i class="fe fe-layers fe-16"></i> <span class="ml-3 item-text">Utilisateurs</span></a>
                         </li>
                         <li class="nav-item w-100">
                             <a class="nav-link" href="{% url 'inventaire' %}"> <i class="fe fe-file-text fe-16"></i> <span class="ml-3 item-text">Inventaire</span></a>
