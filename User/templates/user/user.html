@@ -82,15 +82,46 @@
         <tbody>
           {% for user in users %}
           <tr>
-            <td>{{ user.get_id }}</td>
+            <td>{{ user.id }}</td>
             <td>{{ user.username }}</td>
             <td>{{ user.email }}</td>
             <td>{{ user.role }}</td>
             <td>
-              <a href="{% url 'profile' user.id %}" class="btn btn-warning">Voir</a>
-              <a href="{% url 'delete_user' user.id %}" class="btn btn-danger">Effacer</a>
+              <a href="{% url 'profile' user.id %}" class="btn btn-info">
+                <i class="fe fe-eye fe-18 mr-2"></i> Voir
+              </a>
+              <!-- Unique modal trigger for each user -->
+              <a href="#" class="btn btn-danger" data-toggle="modal" data-target="#deleteConfirmation{{ user.id }}">
+                <i class="fe fe-trash-2 fe-18 mr-2"></i> Supprimer
+              </a>
             </td>
           </tr>
+
+          <!-- Unique modal for each user -->
+          <div class="modal fade" id="deleteConfirmation{{ user.id }}" tabindex="-1" role="dialog" aria-labelledby="deleteConfirmationLabel{{ user.id }}" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="deleteConfirmationLabel{{ user.id }}">Effacer</h5>
+                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+                <div class="modal-body row">
+                  <div class="col-2">
+                    <i class="fe fe-alert-octagon fe-32 text-danger"></i>
+                  </div>
+                  <div class="col-10">
+                    Êtes-vous sûr de vouloir supprimer {{ user.username }} ?
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn mb-2 btn-secondary" data-dismiss="modal">Non</button>
+                  <a href="{% url 'delete_user' user.id %}" class="btn mb-2 btn-danger">Effacer</a>
+                </div>
+              </div>
+            </div>
+          </div>
           {% endfor %}
         </tbody>
       </table>
