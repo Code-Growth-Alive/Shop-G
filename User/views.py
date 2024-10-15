@@ -114,21 +114,78 @@ def forget_password(request):
             user.save()
             
             # Envoyer un email à l'utilisateur
-            email_subject = 'Votre nouveau mot de passe'
-            email_message = f"Votre nouveau mot de passe est : {new_password}. Veuillez vous connecter avec ce nouveau mot de passe et pensez à le changer après la connexion. Merci!"
-            email = EmailMessage(email_subject, email_message, from_email='contact@codegrowthalive.com', to=[email])
+            email_subject = 'Réinitialisation de votre mot de passe - Shop-G'
+            email_html_message = f"""
+            <html>
+            <body style="font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px;">
+              <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);">
+                <table width="100%" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td style="text-align: center;">
+                      <img src="https://via.placeholder.com/150x50?text=Shop-G+Logo" alt="Shop-G" style="height: 50px;">
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <h2 style="color: #4A90E2; text-align: center; font-size: 24px;">Réinitialisation de mot de passe</h2>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <p style="font-size: 16px; color: #333333;">
+                        Bonjour <strong>{user.username}</strong>,
+                      </p>
+                      <p style="font-size: 16px; color: #333333;">
+                        Vous avez demandé à réinitialiser votre mot de passe. Voici votre nouveau mot de passe :
+                      </p>
+                      <p style="text-align: center; font-size: 18px; font-weight: bold; color: #ffffff; background-color: #4A90E2; padding: 10px; border-radius: 5px; display: inline-block;">
+                        {new_password}
+                      </p>
+                      <p style="font-size: 16px; color: #333333;">
+                        Nous vous recommandons de changer ce mot de passe après votre connexion pour renforcer la sécurité de votre compte.
+                      </p>
+                      <p style="font-size: 16px; color: #333333;">
+                        Si vous n'avez pas fait cette demande, veuillez contacter notre support immédiatement.
+                      </p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="text-align: center; padding-top: 20px;">
+                      <p style="font-size: 16px; color: #333333;">Cordialement,</p>
+                      <p style="font-size: 16px; color: #333333;"><strong>L'équipe Shop-G</strong></p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="text-align: center; padding-top: 30px;">
+                      <p style="font-size: 12px; color: #999999;">© {timezone.now().year} Code, Growth Alive. Tous droits réservés.</p>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            </body>
+            </html>
+            """
+
+            # Send HTML email
+            email = EmailMessage(
+                email_subject,
+                email_html_message,
+                from_email='shop-g@codegrowthalive.com',
+                to=[email]
+            )
+            email.content_subtype = 'html'  # Important to send HTML email
             email.send()
             
             submitted = True
-            
             error = "Le nouveau mot de passe a été envoyé à votre adresse e-mail."
-            return render(request, 'user/login.html', {'error': error, 'submitted': submitted,  'title': title})
+            return render(request, 'user/login.html', {'error': error, 'submitted': submitted, 'title': title})
+        
         except User.DoesNotExist:
-            error = "L'e-mail n'est pas correct."
-            
+            error = "L'adresse e-mail que vous avez saisie n'existe pas dans notre système."
+
     context = {'error': error, 'title': title}
-    
     return render(request, 'user/login.html', context)
+
 
 # Edit profile view
 def edit_profile(request, id):

@@ -14,7 +14,7 @@
       <em>Chez Owen</em>
       <h1 class="h4 mb-3">Connexion</h1>
       {% if error %}
-      <h1 class="h5 my-2 text-danger">{{error}}</h1>
+      <h1 class="h5 my-2 text-danger">{{ error }}</h1>
       {% endif %}
       <div class="form-group">
         <label for="username" class="sr-only">Nom d'utilisateur</label>
@@ -24,20 +24,45 @@
         <label for="inputPassword" class="sr-only">Mot de passe</label>
         <input type="password" name="password" id="inputPassword" class="form-control form-control-lg" placeholder="Mot de passe" required="">
       </div>
-      <a href="" class="text-black text-center mb-2">Mot de passe oublié</a>
+      <a href="{% url 'forget_password' %}" class="text-black text-center mb-2">Mot de passe oublié</a>
       <button class="mt-2 btn-lg btn-primary btn-block" type="submit">Connexion</button>
-      <p class="mt-5 mb-3 text-muted">© <span id="currentYear">2020</span> Code, Growth Alive</p>
+      <p class="mt-5 mb-3 text-muted">© Code, Growth Alive <a href="https://www.codegrowthalive.com">Visit</a></p>
     </form>
   </div>
 </div>
 {% else %}
-  
+<div class="wrapper vh-100">
+  <div class="row align-items-center h-100">
+    <form class="col-lg-3 col-md-4 col-10 mx-auto text-center" method="POST" action="{% url 'forget_password' %}">
+      {% csrf_token %}
+      <img class="navbar-brand mx-auto mt-2 flex-fill text-center" src="{% static 'images/logo.png' %}" style="height: 90px; width: 80px;">
+      <h2 class="h4 mb-1">SUPER ATELIER TECHNIQUE</h2>
+      <em>Chez Owen</em>
+      <h1 class="h4 mb-3">Réinitialiser le mot de passe</h1>
+      {% if error %}
+      <h1 class="h5 my-2 text-danger">{{ error }}</h1>
+      {% endif %}
+      <p class="text-muted">Entrez votre adresse e-mail et nous vous enverrons un e-mail avec les instructions pour réinitialiser votre mot de passe.</p>
+      <div class="form-group">
+        <label for="inputEmail" class="sr-only">Adresse e-mail</label>
+        <input type="email" name="email" id="inputEmail" class="form-control form-control-lg" placeholder="Adresse e-mail" required="" autofocus="">
+      </div>
+      <a href="{% url 'login' %}" class="text-black text-center mb-2">Vous connectez</a>
+      <button class="btn btn-lg btn-primary btn-block" type="submit">Réinitialiser le mot de passe</button>
+      <p class="mt-5 mb-3 text-muted">© Code, Growth Alive <a href="https://www.codegrowthalive.com">Visit</a></p>
+    </form>
+  </div>
+</div>
 {% endif %}
 
 {% endblock %}
 
 <script>
   document.addEventListener("DOMContentLoaded", function() {
-    document.getElementById("currentYear").textContent = new Date().getFullYear();
+    // Correct year display
+    var currentYear = new Date().getFullYear();
+    document.querySelectorAll('#currentYear').forEach(function(element) {
+      element.textContent = currentYear;
+    });
   });
 </script>
