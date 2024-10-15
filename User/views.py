@@ -206,6 +206,8 @@ def cloturer_journee(request):
     )
     email.send()
     
+    logout(request=request)
+    
     return redirect('home')
 
 def historique(request):
