@@ -175,40 +175,125 @@ def cloturer_journee(request):
 
     sujet_email = 'Rapport journalier - Clôture de la journée'
     message_email = f"""
-    Bonjour,
+    <html>
+    <head>
+      <style>
+        body {{
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            margin: 0;
+            padding: 0;
+        }}
+        .container {{
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border: 1px solid #e0e0e0;
+        }}
+        .header {{
+            background-color: #0044cc;
+            color: #ffffff;
+            padding: 10px;
+            text-align: center;
+        }}
+        .content {{
+            padding: 20px;
+            background-color: #ffffff;
+        }}
+        .footer {{
+            background-color: #0044cc;
+            color: #ffffff;
+            padding: 10px;
+            text-align: center;
+            font-size: 12px;
+        }}
+        h2 {{
+            color: #0044cc;
+        }}
+        .section {{
+            margin-bottom: 20px;
+        }}
+        .section-title {{
+            font-weight: bold;
+            margin-bottom: 10px;
+        }}
+        .stat {{
+            padding: 10px;
+            background-color: #f0f8ff;
+            border: 1px solid #0044cc;
+            margin-bottom: 10px;
+        }}
+      </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>Rapport Journalier</h1>
+                <p>Clôture de la journée - {aujourd_hui}</p>
+            </div>
+            <div class="content">
+                <h2>Bonjour,</h2>
+                <p>Voici le rapport détaillé de la journée :</p>
 
-    Voici le rapport détaillé de la journée :
+                <div class="section">
+                    <div class="section-title">Notifications</div>
+                    <div class="stat">
+                        <strong>Succès :</strong> {notifications_tries['success'].count()} notifications de type succès enregistrées aujourd'hui.
+                    </div>
+                    <div class="stat">
+                        <strong>Avertissements :</strong> {notifications_tries['warning'].count()} notifications de type avertissement à surveiller.
+                    </div>
+                    <div class="stat">
+                        <strong>Erreurs :</strong> {notifications_tries['error'].count()} erreurs critiques à résoudre rapidement.
+                    </div>
+                    <div class="stat">
+                        <strong>Infos :</strong> {notifications_tries['info'].count()} informations diverses ont été notifiées.
+                    </div>
+                </div>
 
-    ***Notifications***
-    - Succès : {notifications_tries['success'].count()} notifications de type succès enregistrées aujourd'hui.
-    - Avertissement : {notifications_tries['warning'].count()} notifications de type avertissement à surveiller.
-    - Erreur : {notifications_tries['error'].count()} erreurs critiques à résoudre rapidement.
-    - Info : {notifications_tries['info'].count()} informations diverses ont été notifiées.
+                <div class="section">
+                    <div class="section-title">Statistiques sur les Factures</div>
+                    <div class="stat">
+                        <strong>Nombre total de factures générées aujourd'hui :</strong> {total_factures}.
+                    </div>
+                    <div class="stat">
+                        <strong>Montant total encaissé :</strong> {montant_total} $.
+                    </div>
+                </div>
 
-    ***Statistiques sur les Factures***
-    - Nombre total de factures générées aujourd'hui : {total_factures}.
-    - Montant total encaissé : {montant_total} $.
+                <p>
+                    Nous avons connu une activité régulière aujourd'hui avec un flux important de transactions. Les notifications de succès indiquent des opérations réussies, cependant, nous devons prêter attention aux avertissements et aux erreurs pour améliorer nos processus.
+                </p>
 
-    Nous avons connu une activité régulière aujourd'hui avec un flux important de transactions. Les notifications de succès indiquent des opérations réussies, cependant, nous devons prêter attention aux avertissements et aux erreurs pour améliorer nos processus.
+                <p>Si vous avez des questions concernant ce programme, n'hésitez pas à nous contacter. Ce message est automatique.</p>
 
-    Si vous avez des questions concernant ce programme, n'hesitez pas à nous contacter. Ce message est automatique.
-
-    Cordialement,
-    Shop-G, 
-    ***Code, Growth Alive***
+                <p>Cordialement,</p>
+                <p><strong>Shop-G</strong><br>Code, Growth Alive</p>
+            </div>
+            <div class="footer">
+                <p>© {timezone.now().year} Code, Growth Alive. Tous droits réservés.</p>
+            </div>
+        </div>
+    </body>
+    </html>
     """
     
     email = EmailMessage(
         sujet_email, 
         message_email, 
         from_email='shop-g@codegrowthalive.com', 
-        to=['biringaninedestin@gmail.com']
+        to=['biringaninedestin@gmail.com', 'elieamani2112004@gmail.com', 'akonkwaushindi@gmail.com', 'mahangobenedict4@gmail.com']
     )
+    email.content_subtype = 'html'  # Set the email content as HTML
     email.send()
     
     logout(request=request)
     
     return redirect('home')
+
 
 def historique(request):
     title = "Historique"
