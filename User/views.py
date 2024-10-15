@@ -53,6 +53,7 @@ def logout_user(request):
 @login_required_for_anonymous
 def login_user(request):
     error = ''
+    title = 'Login'
     if request.method == 'POST':
         username = request.POST.get("username")
         password = request.POST.get("password")
@@ -62,7 +63,7 @@ def login_user(request):
             return redirect('home')
         else:
             error = "The password or username is not correct. "
-    return render(request, 'user/login.html', {'error': error})
+    return render(request, 'user/login.html', {'error': error, 'title': title})
 
 # Profile view
 def profile(request):
