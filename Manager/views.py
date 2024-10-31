@@ -73,15 +73,16 @@ def create_bill(request):
             bill_row_forms = request.POST.get('bill_rows')
             bill_rows = json.loads(bill_row_forms)
             for bill_row in bill_rows:
-                item = Piece.objects.get(id=int(bill_row.get('item')))
-                quantity = int(bill_row.get('quantity'))
-                unit_price = int(bill_row.get('unit_price'))
-                if item.qte < quantity:
-                    Notification.objects.create(message=_(f"Le stock pour {item.name} n'est pas suffisant. Même si on en a besoin."), kind="warning")
-                    pass
-                else:
-                    BillRow.objects.create(bill=bill, item=item, quantity=quantity, unit_price=unit_price)
-                    item.remove_stock(qte=quantity)
+                if bill_row.get('item') == 'Choisissez':
+                    item = Piece.objects.get(id=int(bill_row.get('item')))
+                    quantity = int(bill_row.get('quantity')) if bill_row.get('quantity') else 0 
+                    unit_price = int(bill_row.get('unit_price')) if bill_row.get('unit_price') else 0
+                    if item.qte < quantity:
+                        Notification.objects.create(message=_(f"Le stock pour {item.name} n'est pas suffisant. Même si on en a besoin."), kind="warning")
+                        pass
+                    else:
+                        BillRow.objects.create(bill=bill, item=item, quantity=quantity, unit_price=unit_price)
+                        item.remove_stock(qte=quantity)
             Notification.objects.create(message=_(f"La facture: {bill.number} a été créée."), kind="success")
             return redirect('bill', id=bill.id)
     else:

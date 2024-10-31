@@ -223,7 +223,7 @@ def piece_list(request):
         page_number = request.GET.get('page')
         page_obj = paginator.get_page(page_number)
 
-        return render(request, 'stock/stock.html', {'pieces': page_obj, 'title': title, 'categories': categories})
+        return render(request, 'stock/stock.html', {'pieces': pieces, 'title': title, 'categories': categories})
     except:
         redirect('error')
 
