@@ -362,8 +362,8 @@ def cloturer_journee(request):
 
 def historique(request):
     title = "Historique"
-    nots_data = Notification.objects.all()
-    paginator = Paginator(nots_data, 6)
+    nots_data = Notification.objects.filter(state=False)
+    paginator = Paginator(nots_data, 12)
     page_number = request.GET.get('page')
     nots = paginator.get_page(page_number)
     
