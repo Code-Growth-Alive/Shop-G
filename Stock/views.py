@@ -245,10 +245,10 @@ def piece_cat(request, id):
 @login_required(login_url="login")
 def piece_detail(request, id):
     title = 'Détail'
-    piece = Piece.objects.get(id=id)
+    piece = get_object_or_404(Piece, id=id)  # Returns a 404 page if the piece is not found
     categories = Category.objects.all()
     form = PieceForm(instance=piece)
-    return render(request, 'stock/stock.html', {'piece': piece, 'title': title, 'categories': categories, 'form':form})
+    return render(request, 'stock/stock.html', {'piece': piece, 'title': title, 'categories': categories, 'form': form})
 
 @login_required(login_url="login")
 @csrf_exempt
