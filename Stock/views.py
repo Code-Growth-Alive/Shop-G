@@ -238,7 +238,7 @@ def piece_cat(request, id):
         paginator = Paginator(pieces, 10)
         page_number = request.GET.get('page')
         page_obj = paginator.get_page(page_number)
-        return render(request, 'stock/stock.html', {'pieces': page_obj, 'title': title, 'categories': categories, 'cat': cat})
+        return render(request, 'stock/stock.html', {'pieces': pieces, 'title': title, 'categories': categories, 'cat': cat})
     except:
         redirect('error')
 
@@ -349,7 +349,7 @@ def inventaire(request):
     pieces = paginator_2.get_page(page_number)
     form_piece = PieceForm()
     form_category = CategoryForm() 
-    return render(request, 'stock/stock.html', {'pieces': pieces, 'categories': categories, 'title': title, 'form_piece': form_piece, 'form_category': form_category})
+    return render(request, 'stock/stock.html', {'pieces': pieces_data, 'categories': categories, 'title': title, 'form_piece': form_piece, 'form_category': form_category})
 
 def error(request):
     title = 'Erreur'
