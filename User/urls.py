@@ -12,4 +12,5 @@ urlpatterns = [
     path('change_password/', change_password, name='change_password'),
     path('users/', all_user, name='users'),
     path('forget_password/', forget_password, name='forget_password'),
+    path('read_all/', read_all, name='read_all'),
 ]
