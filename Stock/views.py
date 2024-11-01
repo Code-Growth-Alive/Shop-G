@@ -156,7 +156,7 @@ def category_detail(request, id):
         page_number = request.GET.get('page')
         page_obj = paginator.get_page(page_number)
 
-        return render(request, 'stock/stock.html', {'category': category, 'title': title, 'pieces': page_obj})
+        return render(request, 'stock/stock.html', {'category': category, 'title': title, 'pieces': pieces})
     except:
         redirect('error')
 
