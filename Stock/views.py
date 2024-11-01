@@ -244,14 +244,11 @@ def piece_cat(request, id):
 
 @login_required(login_url="login")
 def piece_detail(request, id):
-    try:
-        title = 'Détail'
-        piece = Piece.objects.get(id=id)
-        categories = Category.objects.all()
-        form = PieceForm(instance=piece)
-        return render(request, 'stock/stock.html', {'piece': piece, 'title': title, 'categories': categories, 'form':form})
-    except:
-        redirect('error')
+    title = 'Détail'
+    piece = Piece.objects.get(id=id)
+    categories = Category.objects.all()
+    form = PieceForm(instance=piece)
+    return render(request, 'stock/stock.html', {'piece': piece, 'title': title, 'categories': categories, 'form':form})
 
 @login_required(login_url="login")
 @csrf_exempt
