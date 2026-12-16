@@ -9,10 +9,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-2c*aisre0c-#bf305eh8pb_$8x^lcfupl!2v#s=!wf@v5)qba#'
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-dev-only-change-me')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', 'True').lower() in ('true', '1', 'yes')
 
 ALLOWED_HOSTS = ['*']
 
@@ -132,7 +132,7 @@ EMAIL_PORT = 465
 EMAIL_USE_TLS = False  
 EMAIL_USE_SSL = True  
 EMAIL_HOST_USER = 'shop-g@codegrowthalive.com' 
-EMAIL_HOST_PASSWORD = 'shopgpassword' 
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '') 
 
 # session expire
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
